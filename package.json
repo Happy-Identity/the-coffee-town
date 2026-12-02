@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "npx serve out",
-    "images": "node scripts/download-images.mjs"
+    "images": "node scripts/download-images.mjs",
+    "build:pages": "node scripts/github-pages.mjs && next build && node -e \"require('fs').writeFileSync('out/.nojekyll','')\""
   },
   "dependencies": {
     "next": "^15.5.0",
