@@ -232,3 +232,8 @@ html.lenis, html.lenis body { height: auto; }
 /* 23 — FAQ questions: an old template rule turned them black on hover. Keep them light, warm to gold on hover. */
 .nx-faq summary, summary { color: #f6f1e8; transition: color .3s ease; }
 .nx-faq summary:hover, summary:hover, .nx-faq details[open] > summary { color: #f2c25f; }
+
+/* 24 — scroll progress line along the top edge */
+.ct-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 10000; pointer-events: none;
+  background: linear-gradient(90deg, #e0a43a, #f5cf7a); transform-origin: 0 50%; transform: scaleX(0);
+  box-shadow: 0 0 10px rgba(242,194,95,.45); }

@@ -140,13 +140,22 @@ function startScrollReveals() {
       if (el.getBoundingClientRect().top > vh) el.classList.remove('ct-rv-in', 'is-in');
     });
   };
+  // thin gold progress line at the top: fills as you scroll down, empties as you scroll up
+  let bar = document.querySelector('.ct-progress');
+  if (!bar) { bar = document.createElement('div'); bar.className = 'ct-progress'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar); }
+  const drawBar = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)).toFixed(4) : 0})`;
+  };
   const onScroll = () => {
+    drawBar();
     if (!ticking) { ticking = true; requestAnimationFrame(frame); }
     if (!sweepT) sweepT = setTimeout(sweep, 150);
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
   frame();
+  drawBar();
   document.documentElement.classList.add('ct-rv-ready');
 }
 
