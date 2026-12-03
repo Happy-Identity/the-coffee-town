@@ -8,16 +8,16 @@ import { useEffect, useRef } from 'react';
   stop and it pauses. Text chapters fade in and out at set points of the journey.
 */
 const SETS = {
-  d: { dir: '/assets/film/d/', count: 128 },
-  m: { dir: '/assets/film/m/', count: 103 },
+  d: { dir: '/assets/film/d/', count: 103 },
+  m: { dir: '/assets/film/m/', count: 98 },
 };
 
 // [start, end] of each chapter, as a share of the whole scroll through the section
 const CHAPTERS = [
   [0.0, 0.1],
-  [0.34, 0.54],
-  [0.58, 0.8],
-  [0.86, 1.01],
+  [0.38, 0.62],
+  [0.66, 0.84],
+  [0.87, 1.01],
 ];
 
 export default function ScrollFilm() {
