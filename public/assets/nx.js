@@ -201,9 +201,21 @@
       photos.forEach((p, j) => p.classList.toggle('is-active', j === cur));
       requestAnimationFrame(() => requestAnimationFrame(() => slides[cur] && slides[cur].classList.add('is-in')));
     };
-    $$('[data-step]', s).forEach((b) => b.addEventListener('click', () => show(cur + Number(b.dataset.step))));
-    const watch = new IntersectionObserver((en) => { if (en[0].isIntersecting) { show(cur); watch.disconnect(); } }, { threshold: .3 });
-    watch.observe(s);
+    /* Auto-change: next review every few seconds while the section is on screen;
+       pauses while the visitor hovers or touches it, and restarts the timer after an arrow click. */
+    const AUTO_MS = 6500;
+    let timer = null, onScreen = false, paused = false;
+    const tick = () => { clearTimeout(timer); timer = setTimeout(() => { if (onScreen && !paused && !document.hidden) show(cur + 1); tick(); }, AUTO_MS); };
+    $$('[data-step]', s).forEach((b) => b.addEventListener('click', () => { show(cur + Number(b.dataset.step)); tick(); }));
+    s.addEventListener('mouseenter', () => { paused = true; });
+    s.addEventListener('mouseleave', () => { paused = false; tick(); });
+    s.addEventListener('touchstart', () => { paused = true; }, { passive: true });
+    s.addEventListener('touchend', () => { setTimeout(() => { paused = false; tick(); }, 3000); }, { passive: true });
+    let started = false;
+    new IntersectionObserver((en) => {
+      onScreen = en[0].isIntersecting;
+      if (onScreen && !started) { started = true; show(cur); tick(); }
+    }, { threshold: .3 }).observe(s);
   });
 
   /* 8. A day at NOIRÉ: film strip, time-true ruler, counter and lightbox */
