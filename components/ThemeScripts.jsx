@@ -73,7 +73,7 @@ function startSmoothScroll() {
    own animation (hero, Stay/Coffee reveal, theme reveals) are left alone. */
 function startScrollReveals() {
   const main = document.querySelector('main') || document.body;
-  const SKIP = '.nx-hero, .ct-reveal, .nx-lightbox, [data-nx-reveal], [data-nx-image], .nx-menu, header';
+  const SKIP = '.nx-hero, .ct-reveal, .ct-scene, .ct-stack, .nx-lightbox, [data-nx-reveal], [data-nx-image], .nx-menu, header';
   const targets = [];
   const add = (el, kind) => {
     if (el.closest(SKIP) || el.classList.contains('ct-rv') || el.closest('.ct-rv')) return;
@@ -81,26 +81,72 @@ function startScrollReveals() {
   };
   const scopes = [main, document.querySelector('footer')].filter(Boolean);
   scopes.forEach((sc) => {
-    sc.querySelectorAll('.nx-media, figure:not(.nx-frame)').forEach((el) => add(el, 'ct-rv--img'));
+    sc.querySelectorAll('.nx-media, figure:not(.nx-frame):not(.nx-quote-slide)').forEach((el) => add(el, 'ct-rv--img'));
     sc.querySelectorAll('h1, h2, h3, .nx-eyebrow, .nx-meta, p, li, .nx-btn, .nx-arrowlink, .nx-h3, details, dl > div, form').forEach((el) => add(el, 'ct-rv--up'));
   });
   // stagger items that share a parent
   const groups = new Map();
   targets.forEach((el) => { const k = el.parentElement; const i = groups.get(k) || 0; el.style.setProperty('--rv-i', Math.min(i, 6)); groups.set(k, i + 1); });
+  // Scroll-linked reveals: they play as an element comes up into view and play in reverse
+  // when you scroll back up and it drops out of view again.
   const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('ct-rv-in'); io.unobserve(e.target); } });
+    entries.forEach((e) => {
+      if (e.isIntersecting) e.target.classList.add('ct-rv-in');
+      else if (e.boundingClientRect.top > 0) e.target.classList.remove('ct-rv-in');
+    });
   }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
   targets.forEach((el) => io.observe(el));
-  // safety net for very fast scrolling: anything already scrolled past is always shown
-  let queued = false;
-  const sweep = () => {
-    queued = false;
+
+  // Continuous scroll effects, tied to the scroll position (forward on the way down, backward on the way up)
+  const imgs = targets.filter((el) => el.classList.contains('ct-rv--img'))
+    .map((el) => ({ el, img: el.querySelector('img, video'), all: el.querySelectorAll('img, video') }))
+    .filter((o) => o.img && !o.el.closest('footer, [data-nx-parallax]') && !o.el.querySelector('[data-nx-parallax]'));
+  imgs.forEach((o) => { o.el.classList.add('ct-par'); o.amp = 1; });
+  // the template's own photos (gallery, rooms, bands) get a lighter version of the same drift
+  main.querySelectorAll('.nx-media').forEach((el) => {
+    if (el.classList.contains('ct-par') || el.closest('.nx-hero, .ct-scene, .ct-stack, .nx-day__track, .nx-lightbox, [data-nx-parallax], footer') || el.querySelector('[data-nx-parallax]')) return;
+    const img = el.querySelector('img'); if (!img) return;
+    el.classList.add('ct-par', 'ct-par--soft'); imgs.push({ el, img, all: el.querySelectorAll('img'), amp: 0.55 });
+  });
+  const heroMedia = document.querySelector('.nx-hero__media');
+  const heroCopy = document.querySelector('.nx-hero__word');
+  let ticking = false;
+  const frame = () => {
+    ticking = false;
     const vh = window.innerHeight;
-    const atEnd = window.scrollY + vh >= document.documentElement.scrollHeight - 4;
-    const limit = atEnd ? vh : vh * 0.9;
-    targets.forEach((el) => { if (!el.classList.contains('ct-rv-in') && el.getBoundingClientRect().top < limit) { el.classList.add('ct-rv-in'); io.unobserve(el); } });
+    const vw = window.innerWidth;
+    const amp = vw < 700 ? 0.05 : 0.09;
+    imgs.forEach((o) => {
+      const { el } = o;
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      const c = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2); // -1 … 1 while it crosses the screen
+      const t = `0 ${(-c * amp * o.amp * 100).toFixed(2)}%`;
+      o.all.forEach((m) => { m.style.translate = t; });
+    });
+    if (heroMedia) {
+      const p = Math.min(1, Math.max(0, window.scrollY / vh));
+      heroMedia.style.transform = `translate3d(0, ${(p * 22).toFixed(2)}%, 0) scale(${(1 + p * 0.12).toFixed(4)})`;
+      if (heroCopy) heroCopy.style.translate = `0 ${(-p * 18).toFixed(2)}vh`;
+    }
   };
-  window.addEventListener('scroll', () => { if (!queued) { queued = true; setTimeout(sweep, 120); } }, { passive: true });
+  // a quick flick can jump right past an item; reset anything that is now below the screen so it plays again
+  let sweepT = 0;
+  const sweep = () => {
+    sweepT = 0;
+    const vh = window.innerHeight;
+    document.querySelectorAll('.ct-rv-in, [data-nx-reveal].is-in, [data-nx-image].is-in').forEach((el) => {
+      if (el.closest('.nx-hero')) return;
+      if (el.getBoundingClientRect().top > vh) el.classList.remove('ct-rv-in', 'is-in');
+    });
+  };
+  const onScroll = () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(frame); }
+    if (!sweepT) sweepT = setTimeout(sweep, 150);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  frame();
   document.documentElement.classList.add('ct-rv-ready');
 }
 

@@ -218,8 +218,12 @@
 .ct-rv-ready .ct-rv--up:not(.ct-rv-in) { opacity: 0; transform: translateY(26px); }
 .ct-rv-ready .ct-rv--img { overflow: hidden; }
 .ct-rv-ready .ct-rv--img:not(.ct-rv-in) { opacity: 0; transform: translateY(36px); clip-path: inset(10% 0 0 0); }
-.ct-rv-ready .ct-rv--img img { transition: transform 1.6s cubic-bezier(.22,.61,.36,1); }
-.ct-rv-ready .ct-rv--img:not(.ct-rv-in) img { transform: scale(1.15); }
+/* photo zoom uses the separate `scale` property so it can run alongside the scroll parallax (`translate`) */
+.ct-rv-ready .ct-rv--img img, .ct-rv-ready .ct-rv--img video { transition: scale 1.6s cubic-bezier(.22,.61,.36,1); }
+.ct-rv-ready .ct-rv--img:not(.ct-rv-in) img, .ct-rv-ready .ct-rv--img:not(.ct-rv-in) video { scale: 1.3; }
+.ct-rv-ready .ct-par img, .ct-rv-ready .ct-par video { scale: 1.2; will-change: translate; }
+.ct-rv-ready .ct-par--soft img { scale: 1.12; }
+.nx-hero__media { will-change: transform; transform-origin: 50% 0; }
 /* Lenis smooth scroll */
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }

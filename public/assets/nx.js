@@ -50,11 +50,11 @@
   /* 3. Reveals and counters */
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
-      if (!en.isIntersecting) return;
       const el = en.target;
+      // Scroll-linked: play when it comes up into view, play backwards when it goes back down out of view
+      if (!en.isIntersecting) { if (en.boundingClientRect.top > 0 && !el.closest('.nx-hero')) el.classList.remove('is-in'); return; }
       el.classList.add('is-in');
       if (el.hasAttribute('data-nx-count')) countUp(el);
-      io.unobserve(el);
     });
   }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
   function countUp(el) {
