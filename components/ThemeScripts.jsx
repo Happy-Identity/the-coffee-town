@@ -57,7 +57,7 @@ function startHeroVideo() {
    Phones and tablets keep their own natural touch scrolling. */
 function startSmoothScroll() {
   if (window.__ctLenis || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  const lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 1, smoothWheel: true });
+  const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, smoothWheel: true });
   window.__ctLenis = lenis;
   const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
   requestAnimationFrame(raf);

@@ -93,7 +93,8 @@
   /* 5. Smooth scroll: two-stage wheel glide on mouse wheels, native on touch, trackpads near native */
   let target = scrollY, current = scrollY, gliding = false;
   const maxY = () => document.documentElement.scrollHeight - innerHeight;
-  if (fine && !reduce && !inEditor) {
+  // Wheel smoothing is handled by Lenis (ThemeScripts). Running both made the page shudder, so this one stays off.
+  if (false) {
     window.addEventListener('wheel', (e) => {
       if (e.ctrlKey || document.body.style.overflow === 'hidden' || html.hasAttribute('scroll-lock')) return;
       if (maxY() < 2) return;
@@ -117,6 +118,7 @@
     if (Math.abs(target - current) > 0.5) requestAnimationFrame(glide); else gliding = false;
   }
   function glideTo(y) {
+    if (window.__ctLenis) { window.__ctLenis.scrollTo(y, { duration: 1.1 }); return; }
     if (reduce) { scrollTo(0, y); return; }
     const y0 = scrollY, dist = y - y0, dur = clamp(Math.abs(dist) / innerHeight * 420, 650, 1200), t0 = performance.now();
     gliding = true;
