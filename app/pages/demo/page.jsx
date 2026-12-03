@@ -1,14 +1,14 @@
 import Header from '@/components/Header';
 import Loader from '@/components/Loader';
 import Footer from '@/components/Footer';
-import ScrollFilm from '@/components/home/ScrollFilm';
+import OpenHero from '@/components/home/OpenHero';
 import StackCards from '@/components/home/StackCards';
 import Day from '@/components/home/Day';
 import Quotes from '@/components/home/Quotes';
 import Lake from '@/components/home/Lake';
 
 /*
-  DEMO for the client: the home page with a scroll-controlled film at the top instead of the autoplay video.
+  DEMO for the client: the home page with a hero video that opens from a small window to full screen as you scroll.
   The live home page (app/page.jsx) is unchanged. Not listed in search engines.
 */
 export const metadata = {
@@ -23,7 +23,7 @@ export default function Page() {
       <Loader />
       <div id="header-group"><Header current="/" /></div>
       <main id="MainContent" className="content-for-layout" role="main">
-        <ScrollFilm />
+        <OpenHero />
         <StackCards />
         <Day />
         <Quotes />
