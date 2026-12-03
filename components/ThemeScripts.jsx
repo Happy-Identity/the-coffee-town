@@ -1,5 +1,6 @@
 'use client';
 import { useEffect } from 'react';
+import Lenis from 'lenis';
 
 /*
   1. Starts the home hero video only after the preloader has finished, from the first frame.
@@ -51,11 +52,65 @@ function startHeroVideo() {
   watcher.observe(html, { attributes: true, attributeFilter: ['class'] });
 }
 
+
+/* Smooth scrolling on laptops and desktops (the page glides and eases to a stop).
+   Phones and tablets keep their own natural touch scrolling. */
+function startSmoothScroll() {
+  if (window.__ctLenis || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 1, smoothWheel: true });
+  window.__ctLenis = lenis;
+  const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+  requestAnimationFrame(raf);
+  // keep the lightbox / menu scroll locks working
+  new MutationObserver(() => {
+    const locked = document.body.style.overflow === 'hidden' || document.documentElement.classList.contains('nx-menu-open');
+    locked ? lenis.stop() : lenis.start();
+  }).observe(document.body, { attributes: true, attributeFilter: ['style', 'class'] });
+}
+
+/* Scroll reveals for every page: headings, text, buttons and photos slide up and fade in,
+   one after another, as each section enters the screen. Sections that already have their
+   own animation (hero, Stay/Coffee reveal, theme reveals) are left alone. */
+function startScrollReveals() {
+  const main = document.querySelector('main') || document.body;
+  const SKIP = '.nx-hero, .ct-reveal, .nx-lightbox, [data-nx-reveal], [data-nx-image], .nx-menu, header';
+  const targets = [];
+  const add = (el, kind) => {
+    if (el.closest(SKIP) || el.classList.contains('ct-rv') || el.closest('.ct-rv')) return;
+    el.classList.add('ct-rv', kind); targets.push(el);
+  };
+  const scopes = [main, document.querySelector('footer')].filter(Boolean);
+  scopes.forEach((sc) => {
+    sc.querySelectorAll('.nx-media, figure:not(.nx-frame)').forEach((el) => add(el, 'ct-rv--img'));
+    sc.querySelectorAll('h1, h2, h3, .nx-eyebrow, .nx-meta, p, li, .nx-btn, .nx-arrowlink, .nx-h3, details, dl > div, form').forEach((el) => add(el, 'ct-rv--up'));
+  });
+  // stagger items that share a parent
+  const groups = new Map();
+  targets.forEach((el) => { const k = el.parentElement; const i = groups.get(k) || 0; el.style.setProperty('--rv-i', Math.min(i, 6)); groups.set(k, i + 1); });
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('ct-rv-in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  targets.forEach((el) => io.observe(el));
+  // safety net for very fast scrolling: anything already scrolled past is always shown
+  let queued = false;
+  const sweep = () => {
+    queued = false;
+    const vh = window.innerHeight;
+    const atEnd = window.scrollY + vh >= document.documentElement.scrollHeight - 4;
+    const limit = atEnd ? vh : vh * 0.9;
+    targets.forEach((el) => { if (!el.classList.contains('ct-rv-in') && el.getBoundingClientRect().top < limit) { el.classList.add('ct-rv-in'); io.unobserve(el); } });
+  };
+  window.addEventListener('scroll', () => { if (!queued) { queued = true; setTimeout(sweep, 120); } }, { passive: true });
+  document.documentElement.classList.add('ct-rv-ready');
+}
+
 export default function ThemeScripts() {
   useEffect(() => {
     if (window.__nxLoaded) return;
     window.__nxLoaded = true;
     startHeroVideo();
+    startSmoothScroll();
+    startScrollReveals();
     // Any other autoplay videos: make sure they are muted so browsers allow them to play.
     document.querySelectorAll('video[autoplay]').forEach((v) => { v.muted = true; v.play?.().catch(() => {}); });
     ['/assets/nx.js', '/assets/forms.js'].forEach((src) => {

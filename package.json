@@ -10,6 +10,7 @@
     "build:pages": "node scripts/github-pages.mjs && next build && node -e \"require('fs').writeFileSync('out/.nojekyll','')\""
   },
   "dependencies": {
+    "lenis": "^1.3.30",
     "next": "^15.5.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
