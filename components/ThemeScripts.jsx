@@ -22,7 +22,6 @@ function startHeroVideo() {
   let revealed = false;
   const reveal = () => { if (!revealed) { revealed = true; hero && hero.classList.remove('ct-intro'); } };
 
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { reveal(); return; }
   video.muted = true; // browsers only autoplay muted videos
 
   // Phones / tall screens get their own video (the house first, no text intro):

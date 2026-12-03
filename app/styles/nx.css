@@ -499,7 +499,7 @@
 /* Hide Horizon chrome where NOIRÉ replaces it */
 body:has(.nx-header-wrap) #header-group .header-section, body:has(.nx-header-wrap) .header-announcements { display: none; }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (max-width: 1px) /* animations kept on for all visitors */ {
   .nx *, .nx *::before, .nx *::after, .nx-curtain, .nx-header-wrap, .nx-cursor * { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
   .nx-js [data-nx-reveal], .nx-js [data-nx-image], .nx-js [data-nx-image] > img { opacity: 1; transform: none; clip-path: none; }
   .nx-js.nx-opening .nx-header-wrap { opacity: 1; animation: none; }
@@ -695,7 +695,7 @@ html[scroll-lock]:has(.nx-body) { overflow: hidden !important; }
 .nx-hero__media .nx-hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .nx-hero__media .nx-hero__video--full { mix-blend-mode: normal; opacity: 1; }
 .nx-hero__media .nx-hero__video--overlay { mix-blend-mode: screen; opacity: .35; }
-@media (prefers-reduced-motion: reduce) { .nx-hero__video { display: none; } }
+@media (prefers-reduced-motion: reduce) and (max-width: 1px) /* animations kept on for all visitors */ { .nx-hero__video { display: none; } }
 
 /* ===== Premium buttons everywhere (matches the pill style) ===== */
 .nx-btn { position: relative; isolation: isolate; overflow: hidden; border-radius: 999px; gap: 16px; min-height: 58px; padding: 0 8px 0 30px; letter-spacing: .18em; font-size: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.18); transition: color .5s var(--nx-ease), box-shadow .5s var(--nx-ease), transform .5s var(--nx-ease), border-color .5s var(--nx-ease); }
@@ -1123,7 +1123,7 @@ a.nx-link > span, a.nx-link:hover > span, a.nx-link > span:hover { background: t
 .nx-header .nx-header__reserve:hover::before, .nx-header .nx-header__reserve:focus-visible::before { transform: scaleX(1); transform-origin: left center; }
 .nx-header .nx-header__reserve:hover .nx-reserve__label { color: #0d0c0a; letter-spacing: .22em; }
 .nx-header .nx-header__reserve:hover .nx-reserve__icon { background: #0d0c0a; color: var(--nx-champ); transform: rotate(-45deg); }
-@media (prefers-reduced-motion: reduce) { .nx-header .nx-header__reserve::before, .nx-reserve__icon, .nx-reserve__label { transition: none; } }
+@media (prefers-reduced-motion: reduce) and (max-width: 1px) /* animations kept on for all visitors */ { .nx-header .nx-header__reserve::before, .nx-reserve__icon, .nx-reserve__label { transition: none; } }
 /* Book now: keep the full gold outline (link-underline rules must not remove its bottom border) */
 .nx-header a.nx-header__reserve, .nx-header a.nx-header__reserve:hover { border: 1px solid var(--nx-champ) !important; padding-bottom: 0 !important; background-image: none !important; }
 .nx-header a.nx-header__reserve:hover { border-color: #f5cf7a !important; }
@@ -1256,7 +1256,7 @@ a.nx-link > span, a.nx-link:hover > span, a.nx-link > span:hover { background: t
 @keyframes nx-pin-pulse { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(3.6); opacity: 0; } }
 @keyframes nx-pin-dot { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
 @keyframes nx-pin-ring { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.12); opacity: .75; } }
-@media (prefers-reduced-motion: reduce) { .nx-pin-pulse, .nx-pin-dot, .nx-pin-ring { animation: none; } }
+@media (prefers-reduced-motion: reduce) and (max-width: 1px) /* animations kept on for all visitors */ { .nx-pin-pulse, .nx-pin-dot, .nx-pin-ring { animation: none; } }
 @media (max-width: 749px) { .nx-foot-cta__word .nx-word { font-size: clamp(34px, 10.5vw, 64px) !important; } }
 
 /* ===== Preloader: animated logo on ink, then a soft lift-away ===== */
@@ -1272,7 +1272,7 @@ html.nx-loading, html.nx-loading body { overflow: hidden; }
 @keyframes nx-loader-in { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
 @keyframes nx-loader-glow { 0%, 100% { opacity: .6; transform: scale(.95); } 50% { opacity: 1; transform: scale(1.05); } }
 @keyframes nx-loader-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@media (prefers-reduced-motion: reduce) { .nx-loader__glow, .nx-loader__inner { animation: none; } }
+@media (prefers-reduced-motion: reduce) and (max-width: 1px) /* animations kept on for all visitors */ { .nx-loader__glow, .nx-loader__inner { animation: none; } }
 
 /* Header logo image (+ optional name text) */
 .nx-header__logo.has-image { display: inline-flex; align-items: center; gap: 14px; }
@@ -1288,7 +1288,7 @@ html.nx-loading, html.nx-loading body { overflow: hidden; }
 .nx-loader__glow { width: 420px; height: 420px; margin: -230px 0 0 -210px; }
 @keyframes nx-loader-shine { 0% { background-position: 130% 0; } 60%, 100% { background-position: -30% 0; } }
 @keyframes nx-loader-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-@media (prefers-reduced-motion: reduce) { .nx-loader__logo, .nx-loader__shine { animation: none; } }
+@media (prefers-reduced-motion: reduce) and (max-width: 1px) /* animations kept on for all visitors */ { .nx-loader__logo, .nx-loader__shine { animation: none; } }
 /* Emblem-only crop of the full logo artwork (keeps the round badge, hides the lettering) */
 .nx-header__logo-frame { display: block; position: relative; }
 .nx-header__logo-frame.is-crop { height: var(--logo-h, 56px); width: calc(var(--logo-h, 56px) * .983); overflow: hidden; }

@@ -1,7 +1,9 @@
 /* NOIRÉ motion system (ported from the Framer site's custom code and overrides). */
 (() => {
   const html = document.documentElement;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // The site's animations are gentle, so they play for everyone (the client wants them visible
+  // even on devices with "reduce motion" switched on).
+  const reduce = false;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];

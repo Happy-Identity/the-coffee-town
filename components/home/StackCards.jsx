@@ -61,7 +61,7 @@ export default function StackCards() {
   useEffect(() => {
     const el = root.current;
     if (!el) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = false; // animations play for everyone
     const stay = el.querySelector('.ct-scene--stay');
     const coffee = el.querySelector('.ct-scene--coffee');
 

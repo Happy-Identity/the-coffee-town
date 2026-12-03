@@ -1,5 +1,6 @@
 /*
-  Preloader: plays the gold logo intro video once per browser session, on desktop and mobile.
+  Preloader: plays the gold logo intro video every time the home page opens (first visit,
+  clicking the logo, clicking Home or refreshing), on desktop and mobile.
   - Video: public/assets/coffee-town-intro.mp4 (4 seconds). Poster: public/images/intro-poster.jpg
   - Styles: "Preloader video" in app/styles/fixes.css
   It is plain HTML on purpose: its script removes it before React starts, so React must not manage it.
@@ -14,8 +15,7 @@ const html = `
 <script>
   (function () {
     var el = document.getElementById('NxLoader'); if (!el) return;
-    var seen = false; try { seen = sessionStorage.getItem('nxLoaded') === '1'; } catch (e) {}
-    if (seen || location.search.indexOf('nx-noloader') > -1) { el.remove(); return; }
+    if (location.search.indexOf('nx-noloader') > -1) { el.remove(); return; }
     document.documentElement.classList.add('nx-loading');
     var video = el.querySelector('video'), done = false, LENGTH = 4000, MAX = 7000;
     el.style.setProperty('--nx-loader-time', (LENGTH / 1000) + 's');
