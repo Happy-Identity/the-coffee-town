@@ -224,3 +224,7 @@
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
+
+/* 23 — FAQ questions: an old template rule turned them black on hover. Keep them light, warm to gold on hover. */
+.nx-faq summary, summary { color: #f6f1e8; transition: color .3s ease; }
+.nx-faq summary:hover, summary:hover, .nx-faq details[open] > summary { color: #f2c25f; }
