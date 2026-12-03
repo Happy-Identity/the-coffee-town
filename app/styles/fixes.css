@@ -238,37 +238,28 @@ html.lenis, html.lenis body { height: auto; }
   background: linear-gradient(90deg, #e0a43a, #f5cf7a); transform-origin: 0 50%; transform: scaleX(0);
   box-shadow: 0 0 10px rgba(242,194,95,.45); }
 
-/* 25 — DEMO hero: video window opens to full screen as you scroll (components/home/OpenHero.jsx, /pages/demo/) */
-.ct-open { position: relative; height: 280vh; background: #0b0a09; }
-.ct-open__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #0b0a09; }
-.ct-open__win { position: absolute; inset: 0; overflow: hidden; will-change: clip-path; clip-path: inset(36% 32% 26% 32% round 22px); }
-.ct-open__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.18); will-change: transform; }
-.ct-open__shade { position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(180deg, rgba(11,10,9,.35) 0%, rgba(11,10,9,0) 30%, rgba(11,10,9,0) 50%, rgba(11,10,9,.8) 100%); }
-.ct-open__title { position: absolute; inset: 0; pointer-events: none; text-align: center; color: #f6f1e8; }
-.ct-open__eyebrow { position: absolute; left: 0; right: 0; top: 14vh; justify-content: center; color: #f2c25f; }
-.ct-open__h1 { margin: 0; font-weight: 500; }
-.ct-open__line { position: absolute; left: 0; right: 0; display: block; font-family: var(--nx-serif); font-weight: 500;
-  font-size: clamp(38px, 6vw, 96px); line-height: 1.02; letter-spacing: -.01em; white-space: nowrap; will-change: transform, opacity; }
-.ct-open__line:not(.ct-open__line--em) { top: 19vh; }
-.ct-open__line--em { bottom: 8vh; color: #f5cf7a; }
-.ct-open__line em { font-style: italic; font-weight: 500; }
-.ct-open__cue { position: absolute; right: clamp(20px, 5vw, 72px); bottom: 6vh; display: flex; flex-direction: column; align-items: center; gap: 10px;
-  font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: rgba(246,241,232,.7); }
-.ct-open__cue i { position: relative; width: 1px; height: 46px; background: rgba(246,241,232,.22); overflow: hidden; }
-.ct-open__cue i::after { content: ""; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: #f2c25f; animation: ct-cue 1.8s cubic-bezier(.65,0,.35,1) infinite; }
+/* 25 — DEMO hero: scroll-controlled film (components/home/ScrollFilm.jsx, page /pages/demo/) */
+.ct-film { position: relative; height: 360vh; background: #0b0a09; }
+.ct-film__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+  background: #0b0a09 url(/images/ct-demo-poster.jpg) center / cover no-repeat; }
+.ct-film__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ct-film__shade { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(11,10,9,.5) 0%, rgba(11,10,9,0) 24%, rgba(11,10,9,0) 44%, rgba(11,10,9,.82) 100%); }
+.ct-film__chapter { position: absolute; left: clamp(20px, 6vw, 96px); right: clamp(20px, 6vw, 96px); bottom: clamp(60px, 12vh, 124px);
+  max-width: 760px; color: #f6f1e8; opacity: 0; will-change: opacity, transform; }
+.ct-film__chapter--start { opacity: 1; }
+.ct-film__chapter .nx-eyebrow { color: #f2c25f; margin-bottom: 14px; }
+.ct-film__chapter .nx-display { color: #f6f1e8; text-shadow: 0 2px 28px rgba(0,0,0,.4); font-weight: 500; }
+.ct-film__chapter .nx-display em { color: #f5cf7a; font-style: italic; }
+.ct-film__cue { display: inline-flex; align-items: center; gap: 14px; margin-top: 22px; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: rgba(246,241,232,.85); }
+.ct-film__cue i { position: relative; width: 1px; height: 44px; background: rgba(246,241,232,.25); overflow: hidden; }
+.ct-film__cue i::after { content: ""; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: #f2c25f; animation: ct-cue 1.8s cubic-bezier(.65,0,.35,1) infinite; }
 @keyframes ct-cue { to { top: 100%; } }
-.ct-open__cap { position: absolute; left: clamp(20px, 6vw, 96px); right: clamp(20px, 6vw, 96px); bottom: clamp(48px, 10vh, 110px); max-width: 640px;
-  color: #f6f1e8; opacity: 0; pointer-events: none; will-change: opacity, transform; }
-.ct-open__cap .nx-eyebrow { color: #f2c25f; margin-bottom: 14px; }
-.ct-open__lead { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.6; color: rgba(246,241,232,.9); max-width: 560px; }
-.ct-open__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.ct-film__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.ct-film__bar { position: absolute; left: clamp(20px, 6vw, 96px); right: clamp(20px, 6vw, 96px); bottom: 30px; height: 1px; background: rgba(246,241,232,.18); }
+.ct-film__bar span { position: absolute; inset: 0; background: #e0a43a; transform-origin: 0 50%; transform: scaleX(var(--film-p, 0)); }
 @media (max-aspect-ratio: 4/5) {
-  .ct-open { height: 240vh; }
-  .ct-open__eyebrow { top: 13vh; font-size: 10px; }
-  .ct-open__line { font-size: clamp(30px, 9vw, 44px); }
-  .ct-open__line:not(.ct-open__line--em) { top: 19vh; }
-  .ct-open__line--em { bottom: 16vh; }
-  .ct-open__cue { right: 50%; transform: translateX(50%); bottom: 4vh; }
-  .ct-open__shade { background: linear-gradient(180deg, rgba(11,10,9,.4) 0%, rgba(11,10,9,0) 26%, rgba(11,10,9,.15) 42%, rgba(11,10,9,.9) 100%); }
+  .ct-film { height: 300vh; }
+  .ct-film__chapter { bottom: 66px; }
+  .ct-film__shade { background: linear-gradient(180deg, rgba(11,10,9,.5) 0%, rgba(11,10,9,0) 22%, rgba(11,10,9,.12) 40%, rgba(11,10,9,.9) 100%); }
 }
