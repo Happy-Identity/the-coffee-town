@@ -231,6 +231,40 @@
     track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
     track.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(ci + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(ci - 1); } });
     update();
+
+    /* Auto-scroll: moves to the next moment every few seconds while the section is on screen,
+       pauses while the visitor hovers, touches or drags it, and loops back to the start. */
+    const AUTO_MS = 3800;
+    let timer = null, paused = false, onScreen = false, dragged = false;
+    const next = () => go(ci >= frames.length - 1 ? 0 : ci + 1);
+    const tick = () => { clearTimeout(timer); timer = setTimeout(() => { if (onScreen && !paused && !document.hidden) next(); tick(); }, AUTO_MS); };
+    new IntersectionObserver((en) => { onScreen = en[0].isIntersecting; }, { threshold: 0.35 }).observe(track);
+    track.addEventListener('mouseenter', () => { paused = true; });
+    track.addEventListener('mouseleave', () => { paused = false; tick(); });
+    track.addEventListener('touchstart', () => { paused = true; }, { passive: true });
+    track.addEventListener('touchend', () => { setTimeout(() => { paused = false; tick(); }, 2500); }, { passive: true });
+    tick();
+
+    /* Drag to scroll with the mouse (phones already swipe natively). */
+    let down = false, startX = 0, startLeft = 0;
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; dragged = false; startX = e.clientX; startLeft = track.scrollLeft;
+      track.classList.add('is-grabbing');
+    });
+    addEventListener('pointermove', (e) => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 5) dragged = true;
+      if (dragged) { track.style.scrollSnapType = 'none'; track.scrollLeft = startLeft - dx; e.preventDefault(); }
+    });
+    addEventListener('pointerup', () => {
+      if (!down) return;
+      down = false; track.classList.remove('is-grabbing');
+      if (dragged) { track.style.scrollSnapType = ''; requestAnimationFrame(() => { update(); go(ci); }); tick(); }
+    });
+    track.addEventListener('click', (e) => { if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; } }, true);
+    track.addEventListener('dragstart', (e) => e.preventDefault());
     const lb = $('.nx-lightbox', s);
     if (lb) {
       const img = $('img', lb), cap = $('figcaption', lb), close = $('.nx-lightbox__close', lb);

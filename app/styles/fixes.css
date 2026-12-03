@@ -195,3 +195,17 @@
 @media (max-width: 1199px) { .nx-header__logo-frame .nx-header__logo-img { height: var(--logo-h-m, 44px); } }
 .nx-foot-brand__logo img { width: 100%; height: auto; }
 .nx-foot-brand__logo img { filter: none; }
+
+/* 21. "A day at The Coffee Town": every photo in full colour, bright titles, grab-to-drag cursor. */
+.nx-day .nx-frame { opacity: 1; }
+.nx-day .nx-frame .nx-media img { transition: transform 1.2s cubic-bezier(.22,.61,.36,1), filter .6s; filter: saturate(.92) brightness(.92); }
+.nx-day .nx-frame.is-current .nx-media img { filter: none; }
+.nx-day .nx-frame h3, .nx-day .nx-frame .nx-h3 { color: #f6f1e8; }
+.nx-day .nx-frame.is-current h3, .nx-day .nx-frame.is-current .nx-h3 { color: #f2c25f; }
+.nx-day .nx-frame .nx-meta { color: #e0a43a; }
+.nx-day .nx-frame p { color: rgba(242,237,228,.82); }
+.nx-day__track { cursor: grab; user-select: none; }
+.nx-day__track.is-grabbing { cursor: grabbing; }
+.nx-day__track.is-grabbing .nx-frame button { cursor: grabbing; }
+.nx-day .nx-frame .nx-h3 { font-weight: 500 !important; }
+.nx-day .nx-frame .nx-body-s { color: rgba(242,237,228,.82); }
