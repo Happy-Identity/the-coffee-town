@@ -46,8 +46,10 @@ export default function SeqFilm() {
     const n = set.count;
     const frames = new Array(n);
     let drawn = -1, cur = 0, target = 0, running = false, alive = true;
+    let tween = null; // { from, to, t0, dur } while a scene-to-scene glide is playing
     const clamp = (v) => Math.min(1, Math.max(0, v));
     const ease = (t) => t * t * (3 - 2 * t);
+    const easeIO = (t) => -(Math.cos(Math.PI * t) - 1) / 2; // gentle start and finish, no rush in the middle
 
     const size = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -111,14 +113,23 @@ export default function SeqFilm() {
 
     const tick = () => {
       if (!alive) return;
-      cur += (target - cur) * 0.14; // the film eases toward the scroll position, so it never snaps
+      if (tween) {
+        // timed glide: the film follows its own eased clock at the screen's refresh rate (no lag behind the scroll)
+        const t = Math.min(1, (performance.now() - tween.t0) / tween.dur);
+        cur = tween.from + (tween.to - tween.from) * easeIO(t);
+        draw(cur);
+        if (t < 1) { requestAnimationFrame(tick); return; }
+        target = cur = tween.to; tween = null; running = false;
+        return;
+      }
+      cur += (target - cur) * 0.2;
       if (Math.abs(target - cur) < 0.01) cur = target;
       draw(cur);
       if (cur !== target) requestAnimationFrame(tick); else running = false;
     };
     const update = () => {
       const p = progress();
-      target = Math.min(n - 1, frameAt(p) - 1);
+      if (!tween) target = Math.min(n - 1, frameAt(p) - 1);
       overlays(p);
       if (!running) { running = true; requestAnimationFrame(tick); }
     };
@@ -161,7 +172,6 @@ export default function SeqFilm() {
       ANCHORS.forEach((a, i) => { if (Math.abs(a - p) < Math.abs(ANCHORS[best] - p)) best = i; });
       return best;
     };
-    const easeIO = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     const scrollToY = (y, dur, done) => {
       const lenis = window.__ctLenis;
       if (lenis) { lenis.scrollTo(y, { duration: dur, easing: easeIO, force: true, lock: true, onComplete: done }); return; }
@@ -180,7 +190,10 @@ export default function SeqFilm() {
       clearTimeout(busyTimer);
       const finish = () => { busy = false; cool = performance.now() + 380; };
       busyTimer = setTimeout(finish, 2000);
-      scrollToY(y, 1.35, () => { clearTimeout(busyTimer); finish(); });
+      const DUR = 1.4;
+      tween = { from: cur, to: Math.min(n - 1, frameAt(ANCHORS[i]) - 1), t0: performance.now(), dur: DUR * 1000 };
+      if (!running) { running = true; requestAnimationFrame(tick); }
+      scrollToY(y, DUR, () => { clearTimeout(busyTimer); finish(); });
     };
     // returns true when the gesture was used to change scene (so the page must not scroll by itself)
     const step = (dir) => {
