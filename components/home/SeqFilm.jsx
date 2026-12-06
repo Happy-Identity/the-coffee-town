@@ -6,6 +6,8 @@ import { useEffect, useRef } from 'react';
   The frames (public/assets/seq) come from the client's estate video (cleaned dissolves, day-to-night lined up):
   coffee cherries → sunrise over the estate → the misty plantation → the house by day → the house at night.
   Then the golden emblem settles in with the booking buttons. Scroll up and it all rewinds.
+  One scroll = one scene: inside this section each wheel turn, swipe or arrow key glides the film to the next
+  (or previous) scene and stops there; extra scrolling during the glide is ignored.
   The shown frame glides toward the scroll position, so fast scrolling never jumps.
 */
 const SETS = {
@@ -13,6 +15,8 @@ const SETS = {
   m: { dir: '/assets/seq/m/', count: 159 },
 };
 const FILM_END = 0.86; // the sequence uses this share of the scroll; the emblem finale uses the rest
+// scroll positions (share of the section) where each scene rests; the last one is the emblem finale
+const ANCHORS = [0, 0.21, 0.37, 0.54, 0.755, 1];
 const CAPS = [[0.0, 0.12], [0.15, 0.29], [0.31, 0.45], [0.48, 0.62], [0.68, 0.84]];
 // scroll progress → film frame. Each scene holds on screen (drifting slowly) while you scroll past it, then
 // the film moves on to the next scene. Pairs are [scroll progress, frame number].
@@ -142,6 +146,91 @@ export default function SeqFilm() {
       await Promise.all([worker(), worker(), worker(), worker(), worker(), worker()]);
     })();
 
+    // ---- one scroll = one scene ----
+    let busy = false, cool = 0, busyTimer = 0;
+    const geo = () => {
+      const r = sec.getBoundingClientRect();
+      const top = window.scrollY + r.top;
+      const run = sec.offsetHeight - window.innerHeight;
+      return { r, top, run };
+    };
+    const pinned = () => { const { r } = geo(); return r.top <= 2 && r.bottom >= window.innerHeight - 2; };
+    const sceneIndex = () => {
+      const p = progress();
+      let best = 0;
+      ANCHORS.forEach((a, i) => { if (Math.abs(a - p) < Math.abs(ANCHORS[best] - p)) best = i; });
+      return best;
+    };
+    const easeIO = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const scrollToY = (y, dur, done) => {
+      const lenis = window.__ctLenis;
+      if (lenis) { lenis.scrollTo(y, { duration: dur, easing: easeIO, force: true, lock: true, onComplete: done }); return; }
+      const y0 = window.scrollY, t0 = performance.now();
+      const step = (now) => {
+        const t = Math.min(1, (now - t0) / (dur * 1000));
+        window.scrollTo(0, y0 + (y - y0) * easeIO(t));
+        if (t < 1) requestAnimationFrame(step); else done && done();
+      };
+      requestAnimationFrame(step);
+    };
+    const goScene = (i) => {
+      const { top, run } = geo();
+      const y = Math.round(top + ANCHORS[i] * run);
+      busy = true;
+      clearTimeout(busyTimer);
+      const finish = () => { busy = false; cool = performance.now() + 380; };
+      busyTimer = setTimeout(finish, 2000);
+      scrollToY(y, 1.35, () => { clearTimeout(busyTimer); finish(); });
+    };
+    // returns true when the gesture was used to change scene (so the page must not scroll by itself)
+    const step = (dir) => {
+      if (!pinned()) return false;
+      const i = sceneIndex();
+      const j = i + dir;
+      if (j < 0) return false;                       // above the first scene: let the page scroll normally
+      if (j >= ANCHORS.length) return false;         // past the emblem: carry on down the page
+      goScene(j);
+      return true;
+    };
+    // a new step needs a fresh gesture: wheel/trackpad events keep coming for a while after a flick (momentum),
+    // so only a wheel event that follows a short quiet gap counts as a new scroll
+    let lastWheel = 0, gestureStepped = false;
+    const onWheel = (e) => {
+      const now = performance.now();
+      const fresh = now - lastWheel > 260;
+      lastWheel = now;
+      if (fresh) gestureStepped = false;
+      if (!pinned()) return;
+      const block = () => { e.preventDefault(); e.stopPropagation(); };
+      if (busy || now < cool) { block(); return; }              // a scene is gliding or settling
+      if (!fresh) { if (gestureStepped) block(); return; }      // rest of the same flick: ignore it
+      if (Math.abs(e.deltaY) < 2) return;
+      if (step(e.deltaY > 0 ? 1 : -1)) { gestureStepped = true; block(); }
+    };
+    const onKey = (e) => {
+      const down = ['ArrowDown', 'PageDown', ' '].includes(e.key), up = ['ArrowUp', 'PageUp'].includes(e.key);
+      if (!down && !up) return;
+      if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
+      if (!pinned()) return;
+      if (busy) { e.preventDefault(); return; }
+      if (step(down ? 1 : -1)) e.preventDefault();
+    };
+    let ty = null;
+    const onTouchStart = (e) => { ty = e.touches[0].clientY; };
+    const onTouchMove = (e) => { if (pinned() && ty !== null) { const i = sceneIndex(); const dy = ty - e.touches[0].clientY; if (busy || (dy > 0 && i < ANCHORS.length - 1) || (dy < 0 && i > 0)) e.preventDefault(); } };
+    const onTouchEnd = (e) => {
+      if (ty === null) return;
+      const dy = ty - (e.changedTouches[0] ? e.changedTouches[0].clientY : ty);
+      ty = null;
+      if (busy || Math.abs(dy) < 30) return;
+      step(dy > 0 ? 1 : -1);
+    };
+    window.addEventListener('wheel', onWheel, { passive: false, capture: true });
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: false });
+    window.addEventListener('touchend', onTouchEnd, { passive: true });
+
     size();
     cur = target = Math.min(n - 1, frameAt(progress()) - 1);
     update();
@@ -153,6 +242,12 @@ export default function SeqFilm() {
       document.documentElement.classList.remove('ct-on-film');
       window.removeEventListener('scroll', update);
       window.removeEventListener('resize', onResize);
+      window.removeEventListener('wheel', onWheel, { capture: true });
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchmove', onTouchMove);
+      window.removeEventListener('touchend', onTouchEnd);
+      clearTimeout(busyTimer);
     };
   }, []);
 
