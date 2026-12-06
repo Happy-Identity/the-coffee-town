@@ -40,16 +40,30 @@ export default function SeqFilm() {
       canvas.height = Math.round(canvas.clientHeight * dpr);
       drawn = -1;
     };
-    const ready = (i) => frames[i] && frames[i].complete && frames[i].naturalWidth;
-    const draw = (i) => {
-      let k = -1;
-      for (let d = 0; d < n && k < 0; d++) { if (ready(i - d)) k = i - d; else if (ready(i + d)) k = i + d; }
-      if (k < 0 || k === drawn) return;
-      drawn = k;
-      const im = frames[k], cw = canvas.width, ch = canvas.height;
+    const ready = (i) => i >= 0 && i < n && frames[i] && frames[i].ok;
+    const nearest = (i) => {
+      for (let d = 0; d < n; d++) { if (ready(i - d)) return i - d; if (ready(i + d)) return i + d; }
+      return -1;
+    };
+    const paint = (im, alpha) => {
+      const cw = canvas.width, ch = canvas.height;
       const s = Math.max(cw / im.naturalWidth, ch / im.naturalHeight);
       const w = im.naturalWidth * s, h = im.naturalHeight * s;
+      ctx.globalAlpha = alpha;
       ctx.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h);
+      ctx.globalAlpha = 1;
+    };
+    // draws the film at a fractional position: the frame below, with the next frame blended over it by the
+    // exact fraction, so the motion flows continuously between the stored frames
+    const draw = (pos) => {
+      const key = Math.round(pos * 50) / 50;
+      if (key === drawn) return;
+      const a = Math.floor(pos), t = pos - a;
+      const k = ready(a) ? a : nearest(a);
+      if (k < 0) return;
+      drawn = key;
+      paint(frames[k].im, 1);
+      if (k === a && t > 0.02 && ready(a + 1)) paint(frames[a + 1].im, t);
     };
     const progress = () => {
       const r = sec.getBoundingClientRect();
@@ -82,9 +96,9 @@ export default function SeqFilm() {
 
     const tick = () => {
       if (!alive) return;
-      cur += (target - cur) * 0.12; // the film eases toward the scroll position, so it never snaps
-      if (Math.abs(target - cur) < 0.02) cur = target;
-      draw(Math.round(cur));
+      cur += (target - cur) * 0.14; // the film eases toward the scroll position, so it never snaps
+      if (Math.abs(target - cur) < 0.01) cur = target;
+      draw(cur);
       if (cur !== target) requestAnimationFrame(tick); else running = false;
     };
     const update = () => {
@@ -94,17 +108,26 @@ export default function SeqFilm() {
       if (!running) { running = true; requestAnimationFrame(tick); }
     };
 
+    // every frame is decoded as soon as it arrives (no hiccup when it is first shown)
     const load = (i) => new Promise((res) => {
+      if (frames[i]) { res(); return; }
       const im = new Image();
       im.decoding = 'async';
-      im.onload = im.onerror = () => { res(); if (alive && Math.abs(i - Math.round(cur)) < 3) { drawn = -1; draw(Math.round(cur)); } };
+      frames[i] = { im, ok: false };
+      const done = () => { frames[i].ok = !!im.naturalWidth; res(); if (alive) { drawn = -1; draw(cur); } };
+      im.onload = () => { (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(done); };
+      im.onerror = () => res();
       im.src = `${set.dir}${String(i + 1).padStart(3, '0')}.webp`;
-      frames[i] = im;
     });
+    // load a coarse pass across the whole film first, then fill the gaps, so any scroll position has a frame nearby
+    const order = [];
+    const seen = new Set();
+    [16, 8, 4, 2, 1].forEach((step) => { for (let i = 0; i < n; i += step) if (!seen.has(i)) { seen.add(i); order.push(i); } });
+    if (!seen.has(n - 1)) order.splice(1, 0, n - 1);
     (async () => {
       await load(0);
-      let next = 1;
-      const worker = async () => { while (alive && next < n) { const i = next++; await load(i); } };
+      let next = 0;
+      const worker = async () => { while (alive && next < order.length) { const i = order[next++]; await load(i); } };
       await Promise.all([worker(), worker(), worker(), worker(), worker(), worker()]);
     })();
 
