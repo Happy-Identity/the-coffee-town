@@ -13,7 +13,18 @@ const SETS = {
   m: { dir: '/assets/seq/m/', count: 159 },
 };
 const FILM_END = 0.86; // the sequence uses this share of the scroll; the emblem finale uses the rest
-const CAPS = [[0.0, 0.17], [0.25, 0.37], [0.39, 0.48], [0.51, 0.64], [0.69, 0.86]];
+const CAPS = [[0.0, 0.12], [0.15, 0.29], [0.31, 0.45], [0.48, 0.62], [0.68, 0.84]];
+// scroll progress → film frame. Each scene holds on screen (drifting slowly) while you scroll past it, then
+// the film moves on to the next scene. Pairs are [scroll progress, frame number].
+const KEYS = [[0, 6], [0.07, 12], [0.17, 48], [0.25, 58], [0.33, 72], [0.41, 80], [0.5, 95], [0.58, 103], [0.71, 145], [0.8, 152], [0.86, 158]];
+const frameAt = (p) => {
+  if (p <= KEYS[0][0]) return KEYS[0][1];
+  for (let i = 1; i < KEYS.length; i++) {
+    const [p1, f1] = KEYS[i], [p0, f0] = KEYS[i - 1];
+    if (p <= p1) { const t = (p - p0) / (p1 - p0); const e = t * t * (3 - 2 * t); return f0 + (f1 - f0) * e; }
+  }
+  return KEYS[KEYS.length - 1][1];
+};
 
 export default function SeqFilm() {
   const secRef = useRef(null);
@@ -76,7 +87,7 @@ export default function SeqFilm() {
         if (!el) return;
         const [a, b] = CAPS[i];
         const e = (b - a) * 0.3;
-        const o = i === 0 ? clamp(1 - p / b) : p <= a || p >= b ? 0 : p < a + e ? (p - a) / e : p > b - e ? (b - p) / e : 1;
+        const o = i === 0 ? clamp((b - p) / (b * 0.5)) : p <= a || p >= b ? 0 : p < a + e ? (p - a) / e : p > b - e ? (b - p) / e : 1;
         const eo = ease(o);
         el.style.opacity = eo.toFixed(3);
         el.style.transform = `translate3d(0, ${((1 - eo) * 28).toFixed(1)}px, 0)`;
@@ -103,7 +114,7 @@ export default function SeqFilm() {
     };
     const update = () => {
       const p = progress();
-      target = clamp(p / FILM_END) * (n - 1);
+      target = Math.min(n - 1, frameAt(p) - 1);
       overlays(p);
       if (!running) { running = true; requestAnimationFrame(tick); }
     };
@@ -132,7 +143,7 @@ export default function SeqFilm() {
     })();
 
     size();
-    cur = target = clamp(progress() / FILM_END) * (n - 1);
+    cur = target = Math.min(n - 1, frameAt(progress()) - 1);
     update();
     window.addEventListener('scroll', update, { passive: true });
     const onResize = () => { size(); update(); };
