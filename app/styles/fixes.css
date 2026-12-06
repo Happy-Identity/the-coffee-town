@@ -352,8 +352,18 @@ html.lenis, html.lenis body { height: auto; }
 /* emblem finale: show the whole emblem on wide screens (soft edges over a blurred copy), buttons below it */
 .ct-sf__emblem-bg { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(28px) brightness(.55); }
 @media (min-aspect-ratio: 4/5) {
-  .ct-sf__emblem .ct-pj__img { object-fit: contain; object-position: 50% 40%; top: -3vh;
-    -webkit-mask-image: radial-gradient(ellipse 42% 66% at 50% 46%, #000 60%, transparent 100%);
-            mask-image: radial-gradient(ellipse 42% 66% at 50% 46%, #000 60%, transparent 100%); }
+  /* a box shaped exactly like the emblem picture, fitted between the menu and the buttons; its edges fade out */
+  .ct-sf__emblem picture { position: absolute; display: block; left: 50%; top: 92px; transform: translateX(-50%);
+    height: calc(100% - 92px - clamp(100px, 15vh, 140px)); aspect-ratio: 1672 / 941; max-width: 100%; }
+  .ct-sf__emblem .ct-pj__img { inset: 0; width: 100%; height: 100%; object-fit: cover;
+    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 68%, transparent 100%);
+            mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 68%, transparent 100%); }
 }
+
 @media (max-aspect-ratio: 4/5) { .ct-sf__emblem-bg { display: none; } }
+
+/* menu floats over the film (no solid bar hiding the top of each scene) */
+html.ct-on-film .nx-header.is-solid { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html.ct-on-film .nx-header.is-solid::after { opacity: 0; }
+html.ct-on-film .nx-header::before { content: ''; position: absolute; inset: 0 0 -50px 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(13,12,10,.6), rgba(13,12,10,0)); }

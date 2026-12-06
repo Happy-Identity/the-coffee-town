@@ -17,6 +17,7 @@ const SCENES = [
   { img: 'ct-scene-emblem', alt: 'The Coffee Town golden emblem', from: 0.76, to: 1.0, zoom: [1.06, 0.94], origin: '50% 45%', last: true },
 ];
 const FADE = 0.06;
+const DIP = 0.05; // the night house dims to dark over this much scroll before the emblem appears
 // captions: [start, end] in scroll progress
 const CAPS = [[0.0, 0.17], [0.22, 0.38], [0.43, 0.74], [0.84, 1.01]];
 const SOUND_SRC = '/assets/coffee-town-ambience.m4a';
@@ -45,9 +46,15 @@ export default function StillFilm() {
         const layer = layerRefs.current[i], img = imgRefs.current[i];
         if (!layer || !img) return;
         const next = SCENES[i + 1];
-        const fadeIn = i === 0 ? 1 : ease(clamp((p - s.from) / FADE));
-        const covered = next && p >= next.from + FADE;
+        // the emblem arrives a beat later, after the house has dimmed into darkness (no ghosting)
+        const start = s.last ? s.from + DIP : s.from;
+        const fadeIn = i === 0 ? 1 : ease(clamp((p - start) / FADE));
+        const covered = next && p >= next.from + (next.last ? DIP : 0) + FADE;
         layer.style.opacity = covered ? '0' : fadeIn.toFixed(3);
+        if (next && next.last) {
+          const dim = ease(clamp((p - next.from) / DIP));
+          img.style.filter = dim > 0 ? `brightness(${(1 - 0.92 * dim).toFixed(3)})` : '';
+        }
         const local = clamp((p - s.from) / (s.to - s.from));
         const out = next && !next.soft ? ease(clamp((p - next.from) / FADE)) : 0;
         const z = s.zoom[0] + (s.zoom[1] - s.zoom[0]) * local + 0.06 * out;
@@ -69,6 +76,8 @@ export default function StillFilm() {
         el.style.pointerEvents = eo > 0.5 ? 'auto' : 'none';
       });
       sec.style.setProperty('--pj-p', p.toFixed(4));
+      // while the film fills the screen, the menu floats over it instead of a solid bar
+      document.documentElement.classList.toggle('ct-on-film', r.top <= 1 && r.bottom > window.innerHeight * 0.6);
     };
     const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(render); } };
     render();
@@ -101,6 +110,7 @@ export default function StillFilm() {
     document.addEventListener('visibilitychange', onHide);
 
     return () => {
+      document.documentElement.classList.remove('ct-on-film');
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
       io.disconnect();
