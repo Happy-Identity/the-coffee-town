@@ -4,26 +4,32 @@ import { useEffect, useRef } from 'react';
 /*
   DEMO hero: scroll-controlled film, Apple style.
   Every frame of the estate film (coffee cherries → misty hills at sunrise → the house by day → the house
-  under the moon → the golden logo) is drawn on a canvas. The scroll position sets the frame: scroll down plays forward, scroll up rewinds,
+  under the moon) is drawn on a canvas, then the screen settles into darkness and the real logo rises in.
+  A "Sound" button plays the film's ambience while you are in this section (browsers only allow sound after a click). The scroll position sets the frame: scroll down plays forward, scroll up rewinds,
   stop and it holds. The frame glides toward the scroll position (smoothing), so a fast flick never jumps.
 */
 const SETS = {
-  d: { dir: '/assets/film/d/', count: 179 },
-  m: { dir: '/assets/film/m/', count: 179 },
+  d: { dir: '/assets/film/d/', count: 130 },
+  m: { dir: '/assets/film/m/', count: 130 },
 };
 
 // caption timing, as a share of the scroll through the section
 const CHAPTERS = [
-  [0.0, 0.16],
-  [0.22, 0.4],
-  [0.45, 0.7],
-  [0.82, 1.01],
+  [0.0, 0.18],
+  [0.24, 0.42],
+  [0.47, 0.72],
+  [0.8, 1.01],
 ];
+const FILM_END = 0.8;      // the film plays over the first 80% of the scroll; the logo finale uses the rest
+const SOUND_SRC = '/assets/coffee-town-ambience.m4a';
 
 export default function ScrollFilm() {
   const sectionRef = useRef(null);
   const canvasRef = useRef(null);
   const chapterRefs = useRef([]);
+  const darkRef = useRef(null);
+  const logoRef = useRef(null);
+  const soundRef = useRef(null);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -74,7 +80,7 @@ export default function ScrollFilm() {
       chapterRefs.current.forEach((el, i) => {
         if (!el) return;
         const [a, b] = CHAPTERS[i];
-        const o = i === 0 ? clamp(1 - p / b) : fade(p, a, b);
+        const o = i === 0 ? clamp(1 - p / b) : i === CHAPTERS.length - 1 ? clamp((p - a) / ((b - a) * 0.28)) : fade(p, a, b);
         const e = o * o * (3 - 2 * o);
         el.style.opacity = e.toFixed(3);
         el.style.transform = `translate3d(0, ${((1 - e) * 26).toFixed(1)}px, 0)`;
@@ -82,6 +88,43 @@ export default function ScrollFilm() {
       });
       section.style.setProperty('--film-p', p.toFixed(4));
     };
+
+    const finale = (p) => {
+      const d = clamp((p - (FILM_END - 0.06)) / 0.08);
+      if (darkRef.current) darkRef.current.style.opacity = (d * d * (3 - 2 * d)).toFixed(3);
+      if (logoRef.current) {
+        const t = clamp((p - FILM_END) / 0.12), e = t * t * (3 - 2 * t);
+        logoRef.current.style.opacity = e.toFixed(3);
+        logoRef.current.style.transform = `scale(${(0.86 + 0.14 * e).toFixed(4)})`;
+        logoRef.current.style.filter = `blur(${((1 - e) * 10).toFixed(2)}px)`;
+      }
+    };
+
+    // ambience: only after the visitor turns sound on; plays while this section is on screen
+    let audio = null, soundOn = false, inView = false, fadeTimer = 0;
+    const fadeTo = (v) => {
+      if (!audio) return;
+      clearInterval(fadeTimer);
+      if (v > 0 && audio.paused) audio.play().catch(() => {});
+      fadeTimer = setInterval(() => {
+        const nv = audio.volume + (v - audio.volume) * 0.18;
+        audio.volume = Math.abs(v - nv) < 0.01 ? v : nv;
+        if (audio.volume === v) { clearInterval(fadeTimer); if (v === 0) audio.pause(); }
+      }, 50);
+    };
+    const btn = soundRef.current;
+    const setBtn = () => { if (btn) { btn.setAttribute('aria-pressed', soundOn ? 'true' : 'false'); btn.querySelector('.ct-film__sound-label').textContent = soundOn ? 'Sound on' : 'Sound off'; } };
+    const onSound = () => {
+      soundOn = !soundOn;
+      if (soundOn && !audio) { audio = new Audio(SOUND_SRC); audio.loop = true; audio.volume = 0; }
+      fadeTo(soundOn && inView ? 0.6 : 0);
+      setBtn();
+    };
+    if (btn) btn.addEventListener('click', onSound);
+    const io = new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (soundOn) fadeTo(inView ? 0.6 : 0); }, { threshold: 0.15 });
+    io.observe(section);
+    const onHide = () => { if (soundOn) fadeTo(document.hidden ? 0 : (inView ? 0.6 : 0)); };
+    document.addEventListener('visibilitychange', onHide);
 
     const tick = () => {
       if (!alive) return;
@@ -92,7 +135,8 @@ export default function ScrollFilm() {
     };
     const update = () => {
       const p = progress();
-      target = p * (n - 1);
+      target = clamp(p / FILM_END) * (n - 1);
+      finale(p);
       captions(p);
       if (!running) { running = true; requestAnimationFrame(tick); }
     };
@@ -113,13 +157,18 @@ export default function ScrollFilm() {
     })();
 
     size();
-    cur = target = progress() * (n - 1);
+    cur = target = clamp(progress() / FILM_END) * (n - 1);
     update();
     window.addEventListener('scroll', update, { passive: true });
     const onResize = () => { size(); update(); };
     window.addEventListener('resize', onResize);
     return () => {
       alive = false;
+      io.disconnect();
+      document.removeEventListener('visibilitychange', onHide);
+      if (btn) btn.removeEventListener('click', onSound);
+      clearInterval(fadeTimer);
+      if (audio) audio.pause();
       window.removeEventListener('scroll', update);
       window.removeEventListener('resize', onResize);
     };
@@ -151,12 +200,22 @@ export default function ScrollFilm() {
           <h2 className="nx-display">A two-storey family house, <em>right in the plantation.</em></h2>
         </div>
 
+        <div className="ct-film__dark" ref={darkRef} aria-hidden="true" />
+
         <div className="ct-film__chapter ct-film__chapter--end" ref={ch(3)}>
+          <div className="ct-film__logo" ref={logoRef}>
+            <img src="/images/the-coffee-town-logo.png" alt="The Coffee Town" width="475" height="600" />
+          </div>
           <div className="ct-film__actions">
             <a className="nx-btn" href="/pages/contact?via=whatsapp">Book your stay</a>
             <a className="nx-btn nx-btn--ghost" href="/pages/stay">See the rooms</a>
           </div>
         </div>
+
+        <button type="button" className="ct-film__sound" ref={soundRef} aria-pressed="false" aria-label="Turn the estate ambience sound on or off">
+          <span className="ct-film__bars" aria-hidden="true"><i /><i /><i /><i /></span>
+          <span className="ct-film__sound-label">Sound off</span>
+        </button>
 
         <div className="ct-film__bar" aria-hidden="true"><span /></div>
       </div>
