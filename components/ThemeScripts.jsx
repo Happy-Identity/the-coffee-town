@@ -73,7 +73,7 @@ function startSmoothScroll() {
    own animation (hero, Stay/Coffee reveal, theme reveals) are left alone. */
 function startScrollReveals() {
   const main = document.querySelector('main') || document.body;
-  const SKIP = '.nx-hero, .ct-film, .ct-open, .ct-say, .ct-pj, .ct-reveal, .ct-scene, .ct-stack, .nx-lightbox, [data-nx-reveal], [data-nx-image], .nx-menu, header';
+  const SKIP = '.nx-hero, .ct-vf, .ct-film, .ct-open, .ct-say, .ct-pj, .ct-reveal, .ct-scene, .ct-stack, .nx-lightbox, [data-nx-reveal], [data-nx-image], .nx-menu, header';
   const targets = [];
   const add = (el, kind) => {
     if (el.closest(SKIP) || el.classList.contains('ct-rv') || el.closest('.ct-rv')) return;
