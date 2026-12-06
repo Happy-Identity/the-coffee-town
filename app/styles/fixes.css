@@ -367,3 +367,11 @@ html.ct-on-film .nx-header.is-solid { background: transparent; -webkit-backdrop-
 html.ct-on-film .nx-header.is-solid::after { opacity: 0; }
 html.ct-on-film .nx-header::before { content: ''; position: absolute; inset: 0 0 -50px 0; z-index: -1; pointer-events: none;
   background: linear-gradient(to bottom, rgba(13,12,10,.6), rgba(13,12,10,0)); }
+
+/* 29 — DEMO hero: continuous camera sequence (components/home/SeqFilm.jsx) */
+.ct-seq { height: 480vh; }
+.ct-seq__stage { background: #0b0a09; }
+.ct-seq .ct-film__chapter { z-index: 3; }
+.ct-seq__emblem { z-index: 6; }
+.ct-seq__end { z-index: 7; }
+@media (max-aspect-ratio: 4/5) { .ct-seq { height: 420vh; } }

@@ -1,7 +1,7 @@
 import Header from '@/components/Header';
 import Loader from '@/components/Loader';
 import Footer from '@/components/Footer';
-import StillFilm from '@/components/home/StillFilm';
+import SeqFilm from '@/components/home/SeqFilm';
 import Statement from '@/components/home/Statement';
 import StackCards from '@/components/home/StackCards';
 import Day from '@/components/home/Day';
@@ -24,7 +24,7 @@ export default function Page() {
       <Loader />
       <div id="header-group"><Header current="/" /></div>
       <main id="MainContent" className="content-for-layout" role="main">
-        <StillFilm />
+        <SeqFilm />
         <Statement />
         <StackCards />
         <Day />
