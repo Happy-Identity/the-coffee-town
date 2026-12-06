@@ -1,7 +1,7 @@
 import Header from '@/components/Header';
 import Loader from '@/components/Loader';
 import Footer from '@/components/Footer';
-import PhotoJourney from '@/components/home/PhotoJourney';
+import ScrollFilm from '@/components/home/ScrollFilm';
 import Statement from '@/components/home/Statement';
 import StackCards from '@/components/home/StackCards';
 import Day from '@/components/home/Day';
@@ -9,7 +9,7 @@ import Quotes from '@/components/home/Quotes';
 import Lake from '@/components/home/Lake';
 
 /*
-  DEMO for the client: the home page with a photo journey at the top (photos zoom and dissolve as you scroll, rewind on scroll up), then a big sentence whose words light up as you scroll (and dim again on the way back up).
+  DEMO for the client: the home page with the estate film at the top, played by the scroll (forward on scroll down, rewinds on scroll up), then a big sentence whose words light up as you scroll (and dim again on the way back up).
   The live home page (app/page.jsx) is unchanged. Not listed in search engines.
 */
 export const metadata = {
@@ -24,7 +24,7 @@ export default function Page() {
       <Loader />
       <div id="header-group"><Header current="/" /></div>
       <main id="MainContent" className="content-for-layout" role="main">
-        <PhotoJourney />
+        <ScrollFilm />
         <Statement />
         <StackCards />
         <Day />

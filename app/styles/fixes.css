@@ -284,3 +284,33 @@ html.lenis, html.lenis body { height: auto; }
   .ct-pj__shade { background: linear-gradient(180deg, rgba(11,10,9,.5) 0%, rgba(11,10,9,0) 22%, rgba(11,10,9,.12) 40%, rgba(11,10,9,.9) 100%); }
 }
 @keyframes ct-cue-x { to { left: 100%; } }
+
+/* 27 — DEMO hero: scroll-controlled estate film (client-made video) (components/home/ScrollFilm.jsx, page /pages/demo/) */
+.ct-film { position: relative; height: 360vh; background: #0b0a09; }
+.ct-film__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+  background: #0b0a09 url(/images/ct-film-poster.jpg) center / cover no-repeat; }
+.ct-film__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ct-film__shade { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(11,10,9,.5) 0%, rgba(11,10,9,0) 24%, rgba(11,10,9,0) 44%, rgba(11,10,9,.82) 100%); }
+.ct-film__chapter { position: absolute; left: clamp(20px, 6vw, 96px); right: clamp(20px, 6vw, 96px); bottom: clamp(60px, 12vh, 124px);
+  max-width: 760px; color: #f6f1e8; opacity: 0; will-change: opacity, transform; }
+.ct-film__chapter--start { opacity: 1; }
+.ct-film__chapter .nx-eyebrow { color: #f2c25f; margin-bottom: 14px; }
+.ct-film__chapter .nx-display { color: #f6f1e8; text-shadow: 0 2px 28px rgba(0,0,0,.4); font-weight: 500; }
+.ct-film__chapter .nx-display em { color: #f5cf7a; font-style: italic; }
+.ct-film__cue { display: inline-flex; align-items: center; gap: 14px; margin-top: 22px; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: rgba(246,241,232,.85); }
+.ct-film__cue i { position: relative; width: 1px; height: 44px; background: rgba(246,241,232,.25); overflow: hidden; }
+.ct-film__cue i::after { content: ""; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: #f2c25f; animation: ct-cue 1.8s cubic-bezier(.65,0,.35,1) infinite; }
+@keyframes ct-cue { to { top: 100%; } }
+.ct-film__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.ct-film__bar { position: absolute; left: clamp(20px, 6vw, 96px); right: clamp(20px, 6vw, 96px); bottom: 30px; height: 1px; background: rgba(246,241,232,.18); }
+.ct-film__bar span { position: absolute; inset: 0; background: #e0a43a; transform-origin: 0 50%; transform: scaleX(var(--film-p, 0)); }
+@media (max-aspect-ratio: 4/5) {
+  .ct-film { height: 300vh; }
+  .ct-film__chapter { bottom: 66px; }
+  .ct-film__shade { background: linear-gradient(180deg, rgba(11,10,9,.5) 0%, rgba(11,10,9,0) 22%, rgba(11,10,9,.12) 40%, rgba(11,10,9,.9) 100%); }
+}
+
+.ct-film__chapter--end { left: 0; right: 0; max-width: none; bottom: clamp(18px, 3.2vh, 34px); }
+.ct-film .ct-film__bar { display: none; }
+.ct-film__chapter--end .ct-film__actions { justify-content: center; margin-top: 0; }
