@@ -10,11 +10,11 @@ import { useEffect, useRef } from 'react';
   The shown frame glides toward the scroll position, so fast scrolling never jumps.
 */
 const SETS = {
-  d: { dir: '/assets/seq/d/', count: 142 },
-  m: { dir: '/assets/seq/m/', count: 142 },
+  d: { dir: '/assets/seq/d/', count: 164 },
+  m: { dir: '/assets/seq/m/', count: 164 },
 };
 const FILM_END = 0.84; // the sequence uses this share of the scroll; the emblem finale uses the rest
-const CAPS = [[0.0, 0.16], [0.26, 0.48], [0.56, 0.8]];
+const CAPS = [[0.0, 0.16], [0.27, 0.47], [0.52, 0.8]];
 
 export default function SeqFilm() {
   const secRef = useRef(null);
@@ -83,8 +83,8 @@ export default function SeqFilm() {
 
     const tick = () => {
       if (!alive) return;
-      cur += (target - cur) * 0.16;
-      if (Math.abs(target - cur) < 0.04) cur = target;
+      cur += (target - cur) * 0.09; // softer follow: the film eases into place instead of snapping
+      if (Math.abs(target - cur) < 0.02) cur = target;
       draw(Math.round(cur));
       if (cur !== target) requestAnimationFrame(tick); else running = false;
     };
