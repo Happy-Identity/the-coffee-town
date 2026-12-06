@@ -6,15 +6,15 @@ import { useEffect, useRef } from 'react';
   Scroll once (wheel flick, trackpad swipe, phone swipe or arrow key) and the estate video plays smoothly
   to the next scene and stops; scroll up once and a reversed copy plays smoothly back to the previous scene.
   Nothing is redrawn frame by frame, so it stays as smooth as a normal video.
-  Scenes: coffee cherries → sunrise over the estate → the misty plantation → the house by day →
-  the house at night → the golden emblem with the booking buttons. After the emblem the page scrolls on.
+  Scenes: coffee cherries → the misty estate → the house at dusk → the house at night → the golden emblem
+  (our own emblem animation, not the video's) with the booking buttons. After the emblem the page scrolls on.
 */
 const FWD = '/assets/ct-estate-fwd.mp4';
 const REV = '/assets/ct-estate-rev.mp4';
-const D = 10.566;                          // video length (s)
-const STOPS = [0.7, 3.3, 4.9, 6.8, 10.45]; // where the video rests for each scene
+const D = 5.625;                           // video length (s)
+const STOPS = [0.2, 2.2, 3.6, 5.45];       // where the video rests for each scene
 const SCENES = STOPS.length + 1;           // + the emblem finale
-const GLIDE = 1.9;                         // seconds a scene change takes (long stretches play a little faster)
+const GLIDE = 1.6;                         // seconds a scene change takes (long stretches play a little faster)
 
 export default function VideoScenes() {
   const secRef = useRef(null);
@@ -189,14 +189,10 @@ export default function VideoScenes() {
           <h2 className="nx-display">Arabica at 3,400 ft, <em>wrapped in morning mist.</em></h2>
         </div>
         <div className="ct-vs__cap" data-i="2">
-          <p className="nx-eyebrow">Walk the plantation</p>
-          <h2 className="nx-display">Trails through the coffee, <em>mist on every slope.</em></h2>
-        </div>
-        <div className="ct-vs__cap" data-i="3">
           <p className="nx-eyebrow">Your home on the estate</p>
           <h2 className="nx-display">A two-storey family house, <em>right in the plantation.</em></h2>
         </div>
-        <div className="ct-vs__cap" data-i="4">
+        <div className="ct-vs__cap" data-i="3">
           <p className="nx-eyebrow">Evening on the estate</p>
           <h2 className="nx-display">Golden evenings, <em>moonlit nights.</em></h2>
         </div>

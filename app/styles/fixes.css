@@ -432,7 +432,7 @@ html.ct-on-film .nx-header::before { content: ''; position: absolute; inset: 0 0
 @media (prefers-reduced-motion: reduce) and (max-width: 1px) { .ct-scn__drift { animation: none; } }
 
 /* 32 — DEMO hero: one scroll = one scene, native video playback (components/home/VideoScenes.jsx) */
-.ct-vs { position: relative; height: 600vh; background: #0b0a09; }
+.ct-vs { position: relative; height: 500vh; background: #0b0a09; }
 .ct-vs__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #0b0a09; }
 .ct-vs__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .ct-vs__shade { position: absolute; inset: 0; z-index: 2; pointer-events: none;
