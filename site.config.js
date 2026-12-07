@@ -12,7 +12,7 @@ const siteConfig = {
 
   // Contact buttons (Call / WhatsApp / Instagram / Google). A button only shows once its value is filled in.
   phone: '',            // e.g. '+91 98765 43210'
-  instagram: '',        // full link, e.g. 'https://www.instagram.com/thecoffeetown'
+  instagram: 'https://www.instagram.com/moonlit_homestay_ckm/',
   googleBusiness: '',   // full link to the Google Business Profile
   mapsLink: 'https://maps.app.goo.gl/wgmkVhtFPWyJBXFS8',
 
