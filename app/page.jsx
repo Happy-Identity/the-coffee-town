@@ -1,16 +1,17 @@
 import Header from '@/components/Header';
 import Loader from '@/components/Loader';
 import Footer from '@/components/Footer';
-import Hero from '@/components/home/Hero';
+import ScrubVideo from '@/components/home/ScrubVideo';
+import Statement from '@/components/home/Statement';
 import StackCards from '@/components/home/StackCards';
 import Day from '@/components/home/Day';
 import Quotes from '@/components/home/Quotes';
 import Lake from '@/components/home/Lake';
 
 /*
-  Home page: hero video → pinned Stay/Coffee reveal → A day at The Coffee Town → guest reviews
+  Home page: scroll-controlled estate film (ScrubVideo) → words light up (Statement) → pinned Stay/Coffee reveal → A day at The Coffee Town → guest reviews
   → estate map → footer.
-  Other earlier sections are still in components/home/ (House, Rooms, Experiences, Coffee).
+  Other earlier sections are still in components/home/ (Hero video, House, Rooms, Experiences, Coffee).
   To bring one back, import it here and place it inside <main>.
 */
 
@@ -26,7 +27,8 @@ export default function Page() {
       <Loader />
       <div id="header-group"><Header current="/" /></div>
       <main id="MainContent" className="content-for-layout" role="main">
-        <Hero />
+        <ScrubVideo />
+        <Statement />
         <StackCards />
         <Day />
         <Quotes />
