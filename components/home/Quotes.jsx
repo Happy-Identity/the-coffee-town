@@ -7,6 +7,11 @@ const REVIEWS = [
   { text: 'This place is peaceful between coffee estate, good hospitality and good food. Had a great experience.', name: 'Chandrashekar Chandra', meta: '' },
   { text: 'The stay was absolutely amazing, surrounded by beautiful nature and a peaceful atmosphere. The food was delicious, freshly prepared, and truly satisfying.', name: 'Inayath Zikrulla', meta: '', photo: '/images/reviews/inayath-zikrulla.jpg' },
   { text: 'Stayed at the Dorms here. Very nice stay between the farm. The host Sachin is very helpful and will help you with everything.', name: 'B R Naveen', meta: 'Local Guide', photo: '/images/reviews/br-naveen.jpg' },
+  { text: 'A peaceful stay in between green lush. Absolutely a destination for calm and relaxing stay and the hosts are very accommodating and friendly.', name: 'swrc 7', meta: 'Local Guide', photo: '/images/reviews/swrc-7.jpg' },
+  { text: 'Had a wonderful stay. The property was beautiful and peaceful and surrounded by coffee plantation. Food was delicious. Worth of recommending.', name: 'Jagan Jak', meta: '' },
+  { text: 'This winter, you can experience the refreshing cold weather, enjoy a cozy campfire, and create unforgettable memories with your friends. The hospitality, ambience, and overall experience were truly exceptional.', name: "Prajwal D'souza", meta: '', photo: '/images/reviews/prajwal-dsouza.jpg' },
+  { text: 'Wonderful location, you can feel the peace because of the location surrounded with coffee estate, elegant greenery. Would recommend to friends and relatives.', name: 'ASR Aluminium 12', meta: '' },
+  { text: 'What a wonderful location, full of greenery, awesome atmosphere. If you are planning with friends for a dormitory stay, fun and games, best place.', name: 'shrikanth A.M.', meta: '' },
 ];
 
 /* Section "quotes" (nx-quotes.liquid) */

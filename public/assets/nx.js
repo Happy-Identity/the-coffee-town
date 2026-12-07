@@ -199,7 +199,7 @@
     const show = (n) => {
       cur = (n + slides.length) % slides.length;
       slides.forEach((sl, j) => { sl.hidden = j !== cur; sl.classList.remove('is-in'); });
-      photos.forEach((p, j) => p.classList.toggle('is-active', j === cur));
+      photos.forEach((p, j) => p.classList.toggle('is-active', j === cur % photos.length));
       requestAnimationFrame(() => requestAnimationFrame(() => slides[cur] && slides[cur].classList.add('is-in')));
     };
     /* Auto-change: next review every few seconds while the section is on screen;
