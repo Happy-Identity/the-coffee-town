@@ -25,7 +25,7 @@ export default function Day() {
               {" "}
               <span className="nx-meta" data-day-part="">Morning</span>
               {" "}
-              <span className="nx-meta" data-day-count="" style={{ marginLeft: "auto" }}>01 / 06</span>
+              <span className="nx-meta" data-day-count="" style={{ marginLeft: "auto" }}>01 / 05</span>
             </div>
           </div>
           {" "}
@@ -75,22 +75,6 @@ export default function Day() {
                 <span className="nx-h3" style={{ fontWeight: "300", fontSize: "26px" }}>The plantation</span>
                 {" "}
                 <span className="nx-body-s">A slow walk under silver oak with the planter.</span>
-              </figcaption>
-            </figure>
-            {" "}
-            <figure className="nx-frame nx-frame--portrait" style={{ margin: "0" }} data-time="16:00" data-part="Afternoon">
-              <button type="button" className="nx-card" data-cursor-label="Enlarge +" aria-label="Enlarge: The roastery" data-full={img("Vector-1.png", 2400)} data-alt="" data-caption="16:00 · The roastery">
-                <div className="nx-media ">
-                  <img src={img("Vector-1.png", 2400)} alt="" srcSet={srcset("Vector-1.png", [480,720,960,1280,1600])} width="1860" height="1020" loading="lazy" sizes="(min-width: 990px) 630px, 80vw" />
-                </div>
-              </button>
-              {" "}
-              <figcaption style={{ display: "grid", gap: "8px" }}>
-                <span className="nx-meta">16:00 · Afternoon</span>
-                {" "}
-                <span className="nx-h3" style={{ fontWeight: "300", fontSize: "26px" }}>The roastery</span>
-                {" "}
-                <span className="nx-body-s">{"Cupping the season's lots with the head roaster."}</span>
               </figcaption>
             </figure>
             {" "}
