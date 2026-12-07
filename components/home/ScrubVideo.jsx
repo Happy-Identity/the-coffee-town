@@ -7,15 +7,15 @@ import { useEffect, useRef } from 'react';
   video simply shows the moment that matches the scroll position: scroll down → it moves forward,
   scroll up → it rewinds, stop → it stops. The video is encoded with every frame stored complete
   (all keyframes), so jumping to any moment is instant and smooth.
-  Scenes (homestay first, as the client asked): the house by day → the same house at night → the estate valley →
-  sunrise over the hills → coffee cherries (coffee powder coming soon) → our golden emblem.
+  Scenes (client update 7 Dec): the house by day → the same house at night → coffee cherries (coffee powder coming soon)
+  → the misty plantation and the sunrise hills with no text, flowing straight into our golden emblem.
 */
 const SRC = '/assets/ct-estate-scrub.mp4';
 const SRC_PHONE = '/assets/ct-estate-scrub-m.mp4'; // tall version: the whole building fits, blurred scene above and below
 const D = 9.95;         // video length (s)
 const FILM_END = 0.84;  // the video plays over this share of the scroll; the emblem finale uses the rest
 // captions: [start, end] in scroll progress
-const CAPS = [[0, 0.13], [0.2, 0.32], [0.36, 0.48], [0.52, 0.64], [0.69, 0.84]];
+const CAPS = [[0, 0.13], [0.2, 0.32], [0.36, 0.5]];
 
 export default function ScrubVideo() {
   const secRef = useRef(null);
@@ -124,14 +124,6 @@ export default function ScrubVideo() {
           <h2 className="nx-display">Golden evenings, <em>moonlit nights.</em></h2>
         </div>
         <div className="ct-sv__cap" ref={cap(2)}>
-          <p className="nx-eyebrow">Wake up in the estate</p>
-          <h2 className="nx-display">Mist over the plantation, <em>right outside your window.</em></h2>
-        </div>
-        <div className="ct-sv__cap" ref={cap(3)}>
-          <p className="nx-eyebrow">Around the homestay</p>
-          <h2 className="nx-display">Sunrise over Mullayanagiri, <em>3,400 ft up.</em></h2>
-        </div>
-        <div className="ct-sv__cap" ref={cap(4)}>
           <p className="nx-eyebrow">Estate coffee powder <span className="ct-soon">Coming soon</span></p>
           <h2 className="nx-display">Grown on our estate, <em>soon in your cup.</em></h2>
           <blockquote className="ct-coffee-quote ct-film-quote">“From the best plants to your best mornings and evenings.”</blockquote>

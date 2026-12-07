@@ -3,9 +3,9 @@ import siteConfig from '@/site.config';
 
 /* Real Google reviews of Moonlit Homestay (short excerpts in the guests' own words). To add one, copy a block in REVIEWS. */
 const REVIEWS = [
+  { text: 'The stay was absolutely amazing, surrounded by beautiful nature and a peaceful atmosphere. The food was delicious, freshly prepared, and truly satisfying.', name: 'Inayath Zikrulla', image: '/images/day-night-real.jpg', meta: '', photo: '/images/reviews/inayath-zikrulla.jpg' },
   { text: 'The host Sachin was incredibly warm, welcoming, and attentive throughout our stay. The property is new, very clean, and beautifully maintained.', name: 'Manish Rao', image: '/images/day-morning-mist.jpg', meta: 'Local Guide', photo: '/images/reviews/manish-rao.jpg' },
   { text: 'This place is peaceful between coffee estate, good hospitality and good food. Had a great experience.', name: 'Chandrashekar Chandra', image: '/images/review-estate.jpg', meta: '' },
-  { text: 'The stay was absolutely amazing, surrounded by beautiful nature and a peaceful atmosphere. The food was delicious, freshly prepared, and truly satisfying.', name: 'Inayath Zikrulla', image: '/images/day-night-real.jpg', meta: '', photo: '/images/reviews/inayath-zikrulla.jpg' },
   { text: 'Stayed at the Dorms here. Very nice stay between the farm. The host Sachin is very helpful and will help you with everything.', name: 'B R Naveen', image: '/images/day-evening-real.jpg', meta: 'Local Guide', photo: '/images/reviews/br-naveen.jpg' },
   { text: 'A peaceful stay in between green lush. Absolutely a destination for calm and relaxing stay and the hosts are very accommodating and friendly.', name: 'swrc 7', image: '/images/estate-stay-house-m.jpg', meta: 'Local Guide', photo: '/images/reviews/swrc-7.jpg' },
   { text: 'Had a wonderful stay. The property was beautiful and peaceful and surrounded by coffee plantation. Food was delicious. Worth of recommending.', name: 'Jagan Jak', image: '/images/review-room.jpg', meta: '' },
