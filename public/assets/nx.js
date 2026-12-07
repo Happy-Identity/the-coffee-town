@@ -75,8 +75,7 @@
     if (!header) return;
     const pw = document.querySelector(".page-wrapper"); const y = Math.max(window.scrollY || 0, document.documentElement.scrollTop || 0, pw ? pw.scrollTop : 0);
     header.classList.toggle('is-solid', y > 40 || header.classList.contains('is-open'));
-    if (!header.classList.contains('is-open')) hw.classList.toggle('is-hidden', y > 240 && y > lastY + 2);
-    if (y < lastY - 2) hw.classList.remove('is-hidden');
+    // show/hide by scroll direction is handled in ThemeScripts (startNavDirection)
     lastY = y;
   }
   const toggle = $('.nx-header__toggle'), menu = $('.nx-menu');

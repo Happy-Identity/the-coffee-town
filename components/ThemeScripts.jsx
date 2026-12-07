@@ -55,6 +55,25 @@ function startHeroVideo() {
 
 /* Smooth scrolling on laptops and desktops (the page glides and eases to a stop).
    Phones and tablets keep their own natural touch scrolling. */
+// Navbar: visible while scrolling down, hides when scrolling back up a little, always visible near the top
+function startNavDirection() {
+  if (window.__ctNavDir) return;
+  window.__ctNavDir = true;
+  const root = document.documentElement;
+  let last = window.scrollY, acc = 0;
+  const onScroll = () => {
+    const y = window.scrollY, d = y - last;
+    last = y;
+    const header = document.querySelector('.nx-header');
+    if (y < 120 || (header && header.classList.contains('is-open')) || root.classList.contains('nx-menu-open')) { root.classList.remove('ct-nav-hide'); acc = 0; return; }
+    if ((d > 0 && acc < 0) || (d < 0 && acc > 0)) acc = 0;
+    acc += d;
+    if (acc > 6) root.classList.remove('ct-nav-hide');      // scrolling down → show
+    else if (acc < -24) root.classList.add('ct-nav-hide');  // scrolled back up a little → hide
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+}
+
 function startSmoothScroll() {
   if (window.__ctLenis || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, smoothWheel: true });
@@ -165,6 +184,7 @@ export default function ThemeScripts() {
     window.__nxLoaded = true;
     startHeroVideo();
     startSmoothScroll();
+    startNavDirection();
     startScrollReveals();
     // Any other autoplay videos: make sure they are muted so browsers allow them to play.
     document.querySelectorAll('video[autoplay]').forEach((v) => { v.muted = true; v.play?.().catch(() => {}); });

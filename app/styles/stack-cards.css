@@ -175,3 +175,19 @@
   .ct-scene__fact-value { font-size: 26px; }
 }
 @media (max-height: 820px) and (min-width: 990px) { .ct-scene__facts { display: none; } }
+
+/* phones: keep the stay/coffee cards inside the screen below the menu */
+@media (max-width: 749px) {
+  .ct-scene__inner { padding-top: 96px; padding-bottom: 76px; align-items: flex-end; }
+  .ct-scene__content { gap: 12px; }
+  .ct-scene__eyebrow { gap: 10px; font-size: 11px; }
+  .ct-scene__badge { font-size: 11px !important; padding: 7px 14px 7px 12px !important; }
+  .ct-scene__title { font-size: clamp(32px, 9vw, 42px); }
+  .ct-scene__quote { font-size: 17px; margin-bottom: 0; }
+  .ct-scene__text { font-size: 14.5px; line-height: 1.55; }
+  .ct-scene__facts { display: none; }
+  .ct-scene__actions { gap: 12px 18px; }
+  .ct-reveal__progress { bottom: 22px; }
+  .ct-reveal__num { font-size: 28px; }
+}
+@media (max-width: 749px) and (max-height: 700px) { .ct-scene__text { display: none; } }

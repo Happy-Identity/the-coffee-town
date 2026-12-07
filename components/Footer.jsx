@@ -35,7 +35,7 @@ export default function Footer() {
                 </a>
                 <p className="nx-foot-brand__addr">{siteConfig.address.join(", ")}</p>
                 {" "}
-                <div className="nx-foot-brand__links"><ContactLinks /></div>
+                <div className="nx-foot-brand__links"><ContactLinks hideEmail /></div>
                 {" "}
                 <p className="nx-foot-brand__note">We reply by email or WhatsApp within one working day. WhatsApp is usually answered within a few hours, 8 am – 9 pm.</p>
               </div>
