@@ -3,7 +3,8 @@ import { useEffect, useRef } from 'react';
 
 /*
   Footer sign-off (client request): "Moonlit Homestay" in bold white, and below it the golden line
-  "In the world of CHAOS, enjoy nature, enjoy peace."
+  Client update (7 Dec): "Moonlit Homestay" + the CHAOS line moved to the top of the home page (ScrubVideo);
+  the bottom now carries "A peaceful stay, delicious homemade food and beautiful memories in the heart of Chikmagalur."
   Calm reveal when it scrolls into view: a soft glow and small gold moon fade in, the name is revealed
   left to right with a soft edge while its spacing gently tightens, a gold hairline draws out from the
   centre, then the golden line fades up. Plays once each time it comes into view.
@@ -35,11 +36,10 @@ export default function FooterSignoff() {
           </defs>
           <path d="M40 6a26 26 0 1 0 18 44A22 22 0 0 1 40 6Z" fill="url(#ctMoonGold)" />
         </svg>
-        <p className="ct-signoff__name">Moonlit Homestay</p>
-        <span className="ct-signoff__rule" aria-hidden="true" />
-        <p className="ct-signoff__line">
-          “In the world of <strong>CHAOS</strong>, enjoy nature, enjoy peace.”
+        <p className="ct-signoff__name ct-signoff__name--line">
+          A peaceful stay, delicious homemade food and beautiful memories in the heart of <em>Chikmagalur.</em>
         </p>
+        <span className="ct-signoff__rule" aria-hidden="true" />
       </div>
     </div>
   );

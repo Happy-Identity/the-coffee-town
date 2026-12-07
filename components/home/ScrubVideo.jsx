@@ -115,7 +115,8 @@ export default function ScrubVideo() {
 
         <div className="ct-sv__cap" ref={cap(0)} style={{ opacity: 1 }}>
           <p className="nx-eyebrow">A family homestay · Chikmagalur</p>
-          <h1 className="nx-display"><span className="visually-hidden">The Coffee Town homestay — </span>Your home in the <em>coffee hills.</em></h1>
+          <h1 className="ct-sv__brand"><span className="visually-hidden">The Coffee Town — </span>Moonlit Homestay</h1>
+          <p className="ct-sv__motto">“In the world of <strong>CHAOS</strong>, enjoy nature, enjoy peace.”</p>
           <p className="ct-film__cue"><span>Scroll to explore</span><i aria-hidden="true" /></p>
         </div>
         <div className="ct-sv__cap" ref={cap(1)}>
