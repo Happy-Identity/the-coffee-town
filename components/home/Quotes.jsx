@@ -3,10 +3,10 @@ import siteConfig from '@/site.config';
 
 /* Real Google reviews of Moonlit Homestay (short excerpts in the guests' own words). To add one, copy a block in REVIEWS. */
 const REVIEWS = [
-  { text: 'The host Sachin was incredibly warm, welcoming, and attentive throughout our stay. The property is new, very clean, and beautifully maintained.', name: 'Manish Rao', meta: 'Local Guide' },
+  { text: 'The host Sachin was incredibly warm, welcoming, and attentive throughout our stay. The property is new, very clean, and beautifully maintained.', name: 'Manish Rao', meta: 'Local Guide', photo: '/images/reviews/manish-rao.jpg' },
   { text: 'This place is peaceful between coffee estate, good hospitality and good food. Had a great experience.', name: 'Chandrashekar Chandra', meta: '' },
-  { text: 'The stay was absolutely amazing, surrounded by beautiful nature and a peaceful atmosphere. The food was delicious, freshly prepared, and truly satisfying.', name: 'Inayath Zikrulla', meta: '' },
-  { text: 'Stayed at the Dorms here. Very nice stay between the farm. The host Sachin is very helpful and will help you with everything.', name: 'B R Naveen', meta: 'Local Guide' },
+  { text: 'The stay was absolutely amazing, surrounded by beautiful nature and a peaceful atmosphere. The food was delicious, freshly prepared, and truly satisfying.', name: 'Inayath Zikrulla', meta: '', photo: '/images/reviews/inayath-zikrulla.jpg' },
+  { text: 'Stayed at the Dorms here. Very nice stay between the farm. The host Sachin is very helpful and will help you with everything.', name: 'B R Naveen', meta: 'Local Guide', photo: '/images/reviews/br-naveen.jpg' },
 ];
 
 /* Section "quotes" (nx-quotes.liquid) */
@@ -49,9 +49,14 @@ export default function Quotes() {
                     <blockquote style={{ margin: "0" }}>
                       <p className="nx-quote">{r.text}</p>
                     </blockquote>
-                    <figcaption className="nx-quote-who">
+                    <figcaption className="nx-quote-who ct-review-who">
+                      {r.photo
+                        ? <img className="ct-review-avatar" src={r.photo} alt="" width="56" height="56" loading="lazy" />
+                        : <span className="ct-review-avatar ct-review-avatar--initial" aria-hidden="true">{r.name[0]}</span>}
+                      <span className="ct-review-id">
                       <strong>{r.name}</strong>
                       <span className="nx-body-s ct-review-meta"><span className="ct-stars" aria-label="5 out of 5 stars">★★★★★</span> Google review{r.meta ? ` · ${r.meta}` : ""}</span>
+                      </span>
                     </figcaption>
                   </figure>
                 ))}
