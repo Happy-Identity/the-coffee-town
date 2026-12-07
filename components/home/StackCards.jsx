@@ -35,7 +35,7 @@ const SCENES = [
     badge: 'Coming soon',
     title: 'Estate coffee powder,',
     titleAccent: 'coming soon.',
-    quote: 'From the best plants to your best mornings and evenings.',
+    quote: 'Made from the best beans, by the best hands.',
     text: 'Our own single-origin Arabica coffee powder, hand-picked on the estate at 3,400 ft, sun-dried and roasted in small batches, is coming soon. Leave your details and be the first to know when it is ready.',
     facts: [
       { value: '100%', label: 'Estate grown' },

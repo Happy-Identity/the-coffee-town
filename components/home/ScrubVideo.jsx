@@ -133,6 +133,7 @@ export default function ScrubVideo() {
         <div className="ct-sv__cap" ref={cap(4)}>
           <p className="nx-eyebrow">Estate coffee powder <span className="ct-soon">Coming soon</span></p>
           <h2 className="nx-display">Grown on our estate, <em>soon in your cup.</em></h2>
+          <blockquote className="ct-coffee-quote ct-film-quote">“From the best plants to your best mornings and evenings.”</blockquote>
         </div>
 
         <div className="ct-vs__finale" ref={finRef}>

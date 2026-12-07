@@ -493,3 +493,4 @@ html { background: #0b0a09; } /* no white flash while the page loads */
 .ct-meals p { margin: 0 0 10px; line-height: 1.7; }
 .ct-meals p:last-child { margin-bottom: 0; }
 .ct-meals strong { color: #f2c25f; font-weight: 500; }
+.ct-film-quote { margin: 16px 0 0 !important; font-size: clamp(17px, 1.5vw, 22px) !important; text-shadow: 0 2px 18px rgba(0,0,0,.6); }
