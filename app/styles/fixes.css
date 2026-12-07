@@ -512,3 +512,33 @@ html.ct-nav-hide .nx-header-wrap { transform: translateY(-100%); }
   .ct-sv__cap .nx-eyebrow:has(.ct-soon)::before { display: none; }
   .ct-sv__cap .ct-soon { display: table; margin: 10px 0 0; }
 }
+
+/* 39 — phones / narrow windows: house sits higher, caption below it stays readable */
+@media (max-aspect-ratio: 1/1) {
+  .ct-sv__video { object-position: 50% 72%; }
+  .ct-sv .ct-vs__shade { background: linear-gradient(180deg, rgba(11,10,9,.45) 0%, rgba(11,10,9,0) 20%, rgba(11,10,9,0) 48%, rgba(11,10,9,.88) 78%, rgba(11,10,9,.95) 100%); }
+  .ct-sv__cap { bottom: 48px; }
+  .ct-sv__cap .nx-eyebrow { color: #f5cf7a; text-shadow: 0 1px 10px rgba(0,0,0,.8); }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 720px) {
+  .ct-sv__cap { bottom: 28px; }
+  .ct-sv__cap .nx-eyebrow { font-size: 10.5px; margin-bottom: 8px; }
+  .ct-sv__cap .nx-display { font-size: clamp(26px, 7.5vw, 34px); }
+  .ct-sv__cap .ct-film__cue { margin-top: 12px; }
+}
+/* icons on the contact buttons */
+.ct-cl { gap: 9px; text-transform: none; letter-spacing: .04em; font-size: 13.5px; }
+.ct-cl__icon { width: 17px; height: 17px; flex: none; color: #f2c25f; transition: transform .3s; }
+.ct-cl:hover .ct-cl__icon { transform: scale(1.12); }
+.ct-cl--whatsapp .ct-cl__icon { color: #25d366; }
+.ct-contact-links--icons { gap: 12px; margin-top: 18px; }
+.ct-contact-links--icons .ct-cl { width: 46px; height: 46px; padding: 0; justify-content: center; }
+.ct-contact-links--icons .ct-cl__icon { width: 20px; height: 20px; }
+.nx-menu__foot p { margin: 0; }
+.nx-menu__foot p a { font: inherit !important; display: inline !important; padding: 0 !important; border: 0 !important; color: #f2c25f; }
+.nx-menu__foot .ct-cl { display: inline-flex !important; align-items: center !important; justify-content: center !important; padding: 0 !important;
+  border: 1px solid rgba(242,194,95,.45) !important; border-radius: 50% !important; font-size: 0 !important; line-height: 0 !important; }
+.nx-menu__foot .ct-contact-links { display: flex; }
+.nx-menu__foot p a { white-space: nowrap; }
+.nx-menu__foot .ct-contact-links li { border: 0 !important; }
+.nx-menu__foot .ct-contact-links li::after, .nx-menu__foot .ct-contact-links li::before { display: none !important; }

@@ -1,3 +1,4 @@
+import ContactLinks from '@/components/ContactLinks';
 import { img } from '@/lib/images';
 
 /* Site header (from sections/nx-header.liquid). "current" is the page path, used to highlight the active menu link. */
@@ -88,7 +89,7 @@ export default function Header({ current = '/' }) {
             </li>
           </ul>
           {" "}
-          <p className="nx-menu__foot">Joladalu · Chikmagalur · Karnataka · <a href="tel:+918884440537">+91 88844 40537</a></p>
+          <div className="nx-menu__foot"><p>Joladalu · Chikmagalur · Karnataka · <a href="tel:+918884440537">+91 88844 40537</a></p><ContactLinks iconsOnly only={["instagram","whatsapp","call","map"]} /></div>
         </div>
       </div>
     </>
