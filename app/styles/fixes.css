@@ -530,7 +530,6 @@ html.ct-nav-hide .nx-header-wrap { transform: translateY(-100%); }
 .ct-cl { gap: 9px; text-transform: none; letter-spacing: .04em; font-size: 13.5px; }
 .ct-cl__icon { width: 17px; height: 17px; flex: none; color: #f2c25f; transition: transform .3s; }
 .ct-cl:hover .ct-cl__icon { transform: scale(1.12); }
-.ct-cl--whatsapp .ct-cl__icon { color: #25d366; }
 .ct-contact-links--icons { gap: 12px; margin-top: 18px; }
 .ct-contact-links--icons .ct-cl { width: 46px; height: 46px; padding: 0; justify-content: center; }
 .ct-contact-links--icons .ct-cl__icon { width: 20px; height: 20px; }
@@ -542,3 +541,16 @@ html.ct-nav-hide .nx-header-wrap { transform: translateY(-100%); }
 .nx-menu__foot p a { white-space: nowrap; }
 .nx-menu__foot .ct-contact-links li { border: 0 !important; }
 .nx-menu__foot .ct-contact-links li::after, .nx-menu__foot .ct-contact-links li::before { display: none !important; }
+
+/* contact buttons: one consistent style everywhere (overrides footer/menu link styles) */
+.ct-contact-links .ct-cl { display: inline-flex !important; align-items: center !important; gap: 9px; padding: 9px 16px !important;
+  border: 1px solid rgba(242,194,95,.4) !important; border-radius: 999px !important; background: transparent;
+  font-family: var(--nx-sans) !important; font-size: 13.5px !important; font-weight: 400 !important; letter-spacing: .04em !important;
+  text-transform: none !important; color: #f6f1e8 !important; line-height: 1.2 !important; text-decoration: none !important; }
+.ct-contact-links .ct-cl::after, .ct-contact-links .ct-cl::before { display: none !important; }
+.ct-contact-links .ct-cl:hover { border-color: #f2c25f !important; background: rgba(224,164,58,.12); }
+.ct-contact-links .ct-cl__icon { color: #f2c25f !important; }
+.ct-contact-links li { border: 0 !important; padding: 0 !important; }
+.ct-contact-links--icons .ct-cl { width: 44px; height: 44px; padding: 0 !important; justify-content: center !important; font-size: 0 !important; }
+.ct-contact-links--icons .ct-cl:hover { background: #e0a43a; }
+.ct-contact-links--icons .ct-cl:hover .ct-cl__icon { color: #14110d !important; }
