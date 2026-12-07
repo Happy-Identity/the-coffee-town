@@ -644,3 +644,8 @@ html.ct-nav-hide .nx-header-wrap { transform: translateY(-100%); }
 .ct-sv__cap:has(.ct-sv__brand)::before { content: ""; position: absolute; z-index: -1; left: -12vw; right: -6vw; top: -18vh; bottom: -14vh; pointer-events: none;
   background: radial-gradient(ellipse 60% 55% at 28% 60%, rgba(11,10,9,.62), rgba(11,10,9,0) 72%); }
 @media (max-width: 600px) { .ct-sv__brand { white-space: normal; } .ct-sv__cap:has(.ct-sv__brand)::before { left: -20px; right: -20px; background: radial-gradient(ellipse 90% 60% at 40% 60%, rgba(11,10,9,.6), rgba(11,10,9,0) 75%); } }
+
+/* 45 — real Google reviews in "Notes from our guests" */
+.ct-review-meta { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ct-stars { color: #f2c25f; letter-spacing: .12em; font-size: 13px; }
+.ct-review-all { display: inline-flex; margin-top: 22px; color: #f2c25f; }

@@ -13,7 +13,7 @@ const siteConfig = {
   // Contact buttons (Call / WhatsApp / Instagram / Google). A button only shows once its value is filled in.
   phone: '+91 88844 40537',
   instagram: 'https://www.instagram.com/moonlit_homestay_ckm/',
-  googleBusiness: '',   // full link to the Google Business Profile
+  googleBusiness: 'https://www.google.com/maps/place/Moonlit+Homestay/@13.3216514,75.6982087,17z/data=!4m11!3m10!1s0x3bbb27ae5bba54d9:0x62a97b7ede44cea2!5m2!4m1!1i2!8m2!3d13.3216514!4d75.6982087!9m1!1b1!16s%2Fg%2F11zyjwx56h',   // full link to the Google Business Profile
   mapsLink: 'https://www.google.com/maps?q=13.3215848,75.6986742',
   mapsEmbed: 'https://www.google.com/maps?q=13.3215848,75.6986742&z=15&output=embed',
   address: ['Moonlit Homestay, Mylimane Road', 'Near Government School, Joladalu', 'Chikmagalur, Karnataka 577130'],

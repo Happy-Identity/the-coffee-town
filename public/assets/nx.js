@@ -204,7 +204,7 @@
     };
     /* Auto-change: next review every few seconds while the section is on screen;
        pauses while the visitor hovers or touches it, and restarts the timer after an arrow click. */
-    const AUTO_MS = 4000;
+    const AUTO_MS = 7000; // real reviews are longer, give time to read
     let timer = null, onScreen = false, paused = false;
     const tick = () => { clearTimeout(timer); timer = setTimeout(() => { if (onScreen && !paused && !document.hidden) show(cur + 1); tick(); }, AUTO_MS); };
     $$('[data-step]', s).forEach((b) => b.addEventListener('click', () => { show(cur + Number(b.dataset.step)); tick(); }));
