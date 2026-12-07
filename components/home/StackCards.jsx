@@ -33,9 +33,9 @@ const SCENES = [
     index: '02',
     eyebrow: 'Estate coffee powder',
     badge: 'Coming soon',
-    title: 'From our hills',
-    titleAccent: 'to your cup.',
-    text: 'Single-origin Arabica, hand-picked on our own estate at 3,400 ft, sun-dried and roasted in small batches. Our first harvest is almost ready. Leave your details and be the first to taste it.',
+    title: 'Estate coffee powder,',
+    titleAccent: 'coming soon.',
+    text: 'Our own single-origin Arabica coffee powder, hand-picked on the estate at 3,400 ft, sun-dried and roasted in small batches, is coming soon. Leave your details and be the first to know when it is ready.',
     facts: [
       { value: '100%', label: 'Estate grown' },
       { value: '4th', label: 'Generation growers' },
