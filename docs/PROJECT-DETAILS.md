@@ -76,6 +76,14 @@ Colours: Gold #e0a43a · Light gold #f2c25f / #f5cf7a · Dark background #0b0a09
 Logo:    emblem-navbar.png (top menu) · logo-footer.png (footer)
 
 
+CLIENT CONTACT DETAILS (received 7 Dec)
+- Moonlit Homestay, Mylimane Road, near Government School, Joladalu, Karnataka 577130
+- Call / WhatsApp: +91 88844 40537
+- Email: MoonlitHomestay@gmail.com
+- Instagram: https://www.instagram.com/moonlit_homestay_ckm/
+- Map: https://www.google.com/maps?q=13.3215848,75.6986742
+(all in site.config.js)
+
 STILL NEEDED FROM THE CLIENT
 ----------------------------
 - Official email address and phone / WhatsApp number

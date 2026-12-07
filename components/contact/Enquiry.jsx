@@ -11,12 +11,14 @@ export default function Enquiry() {
               <div data-nx-reveal="" style={{ "--i": "0" }}>
                 <dt className="nx-meta">Address</dt>
                 <dd>
-                  Near Mullayanagiri Hills
-                  <br />
-                  {" Chikmagalur, Karnataka"}
+                  {siteConfig.address.map((l, i) => (<span key={i}>{l}<br /></span>))}
                   <br />
                   <a className="nx-arrowlink" href={siteConfig.mapsLink} target="_blank" rel="noopener" data-no-transition="" style={{ marginTop: "10px" }}><span>Open in Google Maps</span></a>
                 </dd>
+              </div>
+              <div data-nx-reveal="" style={{ "--i": "0" }}>
+                <dt className="nx-meta">Call / WhatsApp</dt>
+                <dd><a href="tel:+918884440537">{siteConfig.phone}</a></dd>
               </div>
               <div data-nx-reveal="" style={{ "--i": "0" }}>
                 <dt className="nx-meta">Email</dt>

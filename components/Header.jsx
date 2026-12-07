@@ -88,7 +88,7 @@ export default function Header({ current = '/' }) {
             </li>
           </ul>
           {" "}
-          <p className="nx-menu__foot">Near Mullayanagiri Hills · Chikmagalur · Karnataka</p>
+          <p className="nx-menu__foot">Joladalu · Chikmagalur · Karnataka · <a href="tel:+918884440537">+91 88844 40537</a></p>
         </div>
       </div>
     </>

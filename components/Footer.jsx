@@ -33,7 +33,7 @@ export default function Footer() {
                 <a className="nx-foot-brand__logo" href="/" style={{ width: "190px" }}>
                   <img src="/images/the-coffee-town-logo.png" alt="The Coffee Town" loading="lazy" width="190" height="240" />
                 </a>
-                <p className="nx-foot-brand__addr">Near Mullayanagiri Hills, Chikmagalur, Karnataka</p>
+                <p className="nx-foot-brand__addr">{siteConfig.address.join(", ")}</p>
                 {" "}
                 <div className="nx-foot-brand__links"><ContactLinks /></div>
                 {" "}
@@ -95,7 +95,7 @@ export default function Footer() {
             <div className="nx-foot-row">
               <div className="nx-foot-map">
                 <div className="nx-foot-map__frame">
-                  <iframe title="Map: Mullayanagiri, Chikmagalur, Karnataka" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Mullayanagiri%2C+Chikmagalur%2C+Karnataka&output=embed"></iframe>
+                  <iframe title="Map: Moonlit Homestay, Joladalu, Chikmagalur" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={siteConfig.mapsEmbed}></iframe>
                 </div>
                 {" "}
                 <a className="nx-arrowlink" href={siteConfig.mapsLink} target="_blank" rel="noopener" data-no-transition="">
