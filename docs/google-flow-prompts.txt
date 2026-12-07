@@ -1,0 +1,99 @@
+THE COFFEE TOWN – GOOGLE FLOW PROMPTS (Frames to Video)
+Make 4 clips. For each clip: upload the START and END image, then copy the JSON below (from { to }) into the prompt box.
+Join the 4 clips in order. No music, no text. Export 1920x1080.
+
+==============================================================
+CLIP 1 – Cherries -> Misty estate
+START image: coffee cherries      END image: misty estate
+==============================================================
+{
+  "shot": "single continuous cinematic drone shot, no cuts",
+  "start_frame": "close-up of ripe red coffee cherries with dew drops on a branch, golden morning light",
+  "end_frame": "wide sunrise view over misty green coffee-estate hills in Chikmagalur, India",
+  "camera": {
+    "movement": "slow push-in toward the cherries, then the camera rises smoothly up and over the branch, pulling back to reveal the misty hills",
+    "speed": "slow and steady",
+    "stabilization": "perfectly smooth gimbal, no shake"
+  },
+  "motion_in_scene": ["dew drops glistening", "soft leaf sway", "morning mist drifting slowly across the valley", "sun rays flickering through leaves"],
+  "lighting": "warm golden sunrise, consistent exposure throughout",
+  "style": "photorealistic, cinematic, natural colours, shallow depth of field at start",
+  "aspect_ratio": "16:9",
+  "duration_seconds": 8,
+  "audio": "none",
+  "avoid": ["cuts", "flashes", "fade to black", "text", "logos", "people", "fast or shaky camera", "warping", "colour shifts"]
+}
+
+==============================================================
+CLIP 2 – Misty estate -> House by day
+START image: misty estate      END image: house golden hour
+==============================================================
+{
+  "shot": "single continuous cinematic drone shot, no cuts",
+  "start_frame": "wide sunrise view over misty coffee-estate hills",
+  "end_frame": "front view of the two-storey estate house with white balcony railing, striped stone walls and yellow side wall, surrounded by trees at golden hour",
+  "camera": {
+    "movement": "slow forward glide down from the hills, low over the coffee plants and through the trees, arriving in front of the house",
+    "speed": "slow and steady",
+    "stabilization": "perfectly smooth gimbal, no shake"
+  },
+  "motion_in_scene": ["mist drifting through the plantation", "leaves moving gently", "warm sun flare through the trees", "house lights softly glowing"],
+  "consistency": "keep the house exactly as in the end frame: same shape, roof, railing, stone stripes and yellow wall",
+  "lighting": "golden hour, warm and soft",
+  "style": "photorealistic, cinematic, natural colours",
+  "aspect_ratio": "16:9",
+  "duration_seconds": 8,
+  "audio": "none",
+  "avoid": ["cuts", "flashes", "text", "people", "cars", "changing the house design", "fast or shaky camera", "warping"]
+}
+
+==============================================================
+CLIP 3 – House by day -> House at night
+START image: house golden hour      END image: house moonlit
+==============================================================
+{
+  "shot": "locked-off time-lapse from day to night, the camera barely moves",
+  "start_frame": "two-storey estate house at golden hour",
+  "end_frame": "the same house at night under a full moon with warm lights on",
+  "camera": {
+    "movement": "very slow gentle push-in only, the house stays in the same position and size",
+    "stabilization": "tripod-steady"
+  },
+  "motion_in_scene": ["sky fading from golden to deep blue", "clouds drifting", "full moon rising", "house lights turning on one by one", "leaves swaying gently"],
+  "consistency": "the house must not move, change shape or change design; only the light changes",
+  "lighting": "smooth transition from golden hour to moonlit night",
+  "style": "photorealistic, cinematic time-lapse",
+  "aspect_ratio": "16:9",
+  "duration_seconds": 8,
+  "audio": "none",
+  "avoid": ["cuts", "flicker", "house moving or changing", "text", "people", "fast camera"]
+}
+
+==============================================================
+CLIP 4 – Night house -> Golden emblem
+START image: house moonlit      END image: golden emblem
+==============================================================
+{
+  "shot": "single continuous cinematic shot, no cuts",
+  "start_frame": "the estate house at night under a full moon",
+  "end_frame": "The Coffee Town golden emblem on a dark textured wall with warm light rays and coffee leaves",
+  "camera": {
+    "movement": "slow push toward the glowing window light, which softly fills the frame with warm golden light that settles into the golden emblem",
+    "speed": "slow and elegant",
+    "stabilization": "perfectly smooth"
+  },
+  "motion_in_scene": ["warm light rays sweeping across the wall", "gentle sparkle on the gold", "coffee leaves moving slightly in the corners"],
+  "consistency": "keep the emblem, its lettering 'THE COFFEE TOWN' and tagline exactly as in the end frame, sharp and readable",
+  "lighting": "deep dark background, rich warm gold highlights",
+  "style": "premium, cinematic, photorealistic",
+  "aspect_ratio": "16:9",
+  "duration_seconds": 8,
+  "audio": "none",
+  "avoid": ["fade to black", "flashes", "distorted or changed lettering", "extra text", "people", "fast camera"]
+}
+
+==============================================================
+TIPS
+- Make 2-3 versions of each clip and keep the smoothest (no cuts, flashes or jumps).
+- Clip 3: if the house moves or changes, throw that version away.
+- Send the final joined video to Claude to build the scroll animation.
