@@ -659,3 +659,14 @@ html.ct-nav-hide .nx-header-wrap { transform: translateY(-100%); }
 .nx-quotes__photo .nx-media img { object-fit: cover; }
 .ct-review-avatar { width: 64px; height: 64px; flex-basis: 64px; }
 @media (max-width: 600px) { .ct-review-avatar { width: 54px; height: 54px; flex-basis: 54px; } }
+
+/* 46 — laptop: darker left side behind "Moonlit Homestay" so the white name never blends into the white house */
+@media (min-width: 601px) {
+  .ct-sv__cap:has(.ct-sv__brand)::before { left: -12vw; right: -40vw; top: -70vh; bottom: -20vh;
+    background:
+      linear-gradient(90deg, rgba(11,10,9,.86) 0%, rgba(11,10,9,.72) 28%, rgba(11,10,9,.38) 52%, rgba(11,10,9,0) 74%),
+      linear-gradient(0deg, rgba(11,10,9,.55) 0%, rgba(11,10,9,0) 45%); }
+  .ct-sv__brand { text-shadow: 0 2px 4px rgba(0,0,0,.55), 0 6px 40px rgba(0,0,0,.6); }
+  .ct-sv__cap .nx-eyebrow { text-shadow: 0 1px 10px rgba(0,0,0,.8); }
+  .ct-sv__motto { text-shadow: 0 1px 3px rgba(0,0,0,.7), 0 2px 18px rgba(0,0,0,.6); }
+}
