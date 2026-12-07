@@ -578,3 +578,23 @@ html.ct-nav-hide .nx-header-wrap { transform: translateY(-100%); }
 .nx-menu__foot .ct-cl { width: auto !important; height: auto !important; border-radius: 999px !important; padding: 9px 16px !important; font-size: 13.5px !important; line-height: 1.2 !important; }
 .ct-contact-links .ct-cl:hover .ct-cl__icon { color: #f2c25f !important; }
 .ct-foot-grid .nx-foot-brand { max-width: 360px; }
+
+/* 41 — consent tick box: clearly visible gold box, glows when it still needs ticking */
+.nx-check { align-items: center; }
+.nx-check input[type="checkbox"] { -webkit-appearance: none; appearance: none; flex: none; width: 24px; height: 24px; margin: 0; cursor: pointer;
+  border: 2px solid #e0a43a; border-radius: 6px; background: rgba(224,164,58,.08); display: grid; place-content: center;
+  box-shadow: 0 0 0 4px rgba(224,164,58,.14); transition: background .2s, box-shadow .2s; }
+.nx-check input[type="checkbox"]::after { content: ""; width: 7px; height: 12px; border: solid #14110d; border-width: 0 3px 3px 0; transform: rotate(45deg) translate(-1px, -1px) scale(0); transition: transform .15s; }
+.nx-check input[type="checkbox"]:checked { background: #e0a43a; box-shadow: 0 0 0 4px rgba(224,164,58,.25); }
+.nx-check input[type="checkbox"]:checked::after { transform: rotate(45deg) translate(-1px, -1px) scale(1); }
+.nx-check input[type="checkbox"]:focus-visible { outline: 2px solid #f5cf7a; outline-offset: 3px; }
+.nx-check input[type="checkbox"]:invalid:not(:focus) { animation: ct-tick 1.6s ease-in-out infinite; }
+@keyframes ct-tick { 50% { box-shadow: 0 0 0 7px rgba(224,164,58,.32); } }
+.nx-check span { color: rgba(246,241,232,.85); }
+
+/* 42 — footer sign-off: Moonlit Homestay + client line */
+.ct-foot-signoff { padding: 44px 0 40px; text-align: center; border-top: 1px solid rgba(242,194,95,.18); }
+.ct-foot-signoff__name { margin: 0; font-family: var(--nx-serif); font-weight: 700; font-size: clamp(30px, 3.6vw, 48px); letter-spacing: .02em; color: #ffffff; }
+.ct-foot-signoff__line { margin: 10px 0 0; font-family: var(--nx-serif); font-style: italic; font-weight: 500; font-size: clamp(17px, 1.7vw, 23px); color: #f2c25f; }
+.nx-check input[type="checkbox"]::after { content: none !important; }
+.nx-check input[type="checkbox"]:checked { background: #e0a43a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%2314110d' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 18px no-repeat; }
