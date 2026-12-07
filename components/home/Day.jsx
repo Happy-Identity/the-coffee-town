@@ -79,9 +79,9 @@ export default function Day() {
             </figure>
             {" "}
             <figure className="nx-frame nx-frame--landscape" style={{ margin: "0" }} data-time="19:00" data-part="Evening">
-              <button type="button" className="nx-card" data-cursor-label="Enlarge +" aria-label="Enlarge: The bonfire" data-full="/images/day-evening-house.jpg" data-alt="The homestay in the evening light" data-caption="19:00 · The bonfire">
+              <button type="button" className="nx-card" data-cursor-label="Enlarge +" aria-label="Enlarge: The bonfire" data-full="/images/day-evening-real.jpg" data-alt="The lit sit-out of Moonlit Homestay at night" data-caption="19:00 · The bonfire">
                 <div className="nx-media ">
-                  <img src="/images/day-evening-house.jpg" alt="The homestay in the evening light" width="1360" height="800" loading="lazy" sizes="(min-width: 990px) 630px, 80vw" />
+                  <img src="/images/day-evening-real.jpg" alt="The lit sit-out of Moonlit Homestay at night" width="1220" height="732" loading="lazy" sizes="(min-width: 990px) 630px, 80vw" />
                 </div>
               </button>
               {" "}
@@ -95,9 +95,9 @@ export default function Day() {
             </figure>
             {" "}
             <figure className="nx-frame nx-frame--portrait" style={{ margin: "0" }} data-time="22:00" data-part="Night">
-              <button type="button" className="nx-card" data-cursor-label="Enlarge +" aria-label="Enlarge: The stars" data-full="/images/day-night-moon.jpg" data-alt="The moon over the estate at night" data-caption="22:00 · The stars">
+              <button type="button" className="nx-card" data-cursor-label="Enlarge +" aria-label="Enlarge: The stars" data-full="/images/day-night-real.jpg" data-alt="Moonlit Homestay at night under a dark blue sky" data-caption="22:00 · The stars">
                 <div className="nx-media ">
-                  <img src="/images/day-night-moon.jpg" alt="The moon over the estate at night" width="690" height="920" loading="lazy" sizes="(min-width: 990px) 630px, 80vw" />
+                  <img src="/images/day-night-real.jpg" alt="Moonlit Homestay at night under a dark blue sky" width="856" height="1126" loading="lazy" sizes="(min-width: 990px) 630px, 80vw" />
                 </div>
               </button>
               {" "}
@@ -116,7 +116,6 @@ export default function Day() {
               <button type="button" aria-current="true">07:00</button>
               <button type="button" aria-current="false">08:30</button>
               <button type="button" aria-current="false">10:00</button>
-              <button type="button" aria-current="false">16:00</button>
               <button type="button" aria-current="false">19:00</button>
               <button type="button" aria-current="false">22:00</button>
             </div>
