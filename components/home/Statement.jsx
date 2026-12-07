@@ -62,9 +62,6 @@ export default function Statement() {
             </span>
           ))}
         </p>
-        <div className="ct-say__foot" ref={footRef}>
-          <a className="nx-arrowlink" href="/pages/our-story"><span>Read our full story</span></a>
-        </div>
       </div>
     </section>
   );
