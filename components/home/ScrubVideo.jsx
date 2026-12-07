@@ -8,14 +8,14 @@ import { useEffect, useRef } from 'react';
   scroll up → it rewinds, stop → it stops. The video is encoded with every frame stored complete
   (all keyframes), so jumping to any moment is instant and smooth.
   Scenes (client update 7 Dec): the house by day → the same house at night → coffee cherries (coffee powder coming soon)
-  → the misty plantation and the sunrise hills with no text, flowing straight into our golden emblem.
+  → our golden emblem. The misty plantation and sunrise hills scenes were removed at the client's request.
 */
 const SRC = '/assets/ct-estate-scrub.mp4';
 const SRC_PHONE = '/assets/ct-estate-scrub-m.mp4'; // tall version: the whole building fits, blurred scene above and below
 const D = 9.95;         // video length (s)
 const FILM_END = 0.84;  // the video plays over this share of the scroll; the emblem finale uses the rest
 // captions: [start, end] in scroll progress
-const CAPS = [[0, 0.13], [0.2, 0.32], [0.36, 0.5]];
+const CAPS = [[0, 0.16], [0.25, 0.44], [0.5, 0.84]];
 
 export default function ScrubVideo() {
   const secRef = useRef(null);
