@@ -22,6 +22,7 @@ export default function ScrubVideo() {
   const vidRef = useRef(null);
   const capRefs = useRef([]);
   const finRef = useRef(null);
+  const brandShadeRef = useRef(null); // dark shade behind 'Moonlit Homestay', fades with the first caption
 
   useEffect(() => {
     const sec = secRef.current, vid = vidRef.current;
@@ -76,6 +77,7 @@ export default function ScrubVideo() {
         const e = (b - a) * 0.3;
         const o = i === 0 ? clamp((b - p) / (b * 0.5)) : p <= a || p >= b ? 0 : p < a + e ? (p - a) / e : p > b - e ? (b - p) / e : 1;
         const eo = ease(o);
+        if (i === 0 && brandShadeRef.current) brandShadeRef.current.style.opacity = eo.toFixed(3);
         el.style.opacity = eo.toFixed(3);
         el.style.transform = `translate3d(0, ${((1 - eo) * 24).toFixed(1)}px, 0)`;
       });
@@ -112,6 +114,7 @@ export default function ScrubVideo() {
       <div className="ct-sv__stage">
         <video className="ct-sv__video" ref={vidRef} muted playsInline preload="auto" aria-hidden="true" />
         <div className="ct-vs__shade" aria-hidden="true" />
+        <div className="ct-sv__brandshade" ref={brandShadeRef} aria-hidden="true" />
 
         <div className="ct-sv__cap" ref={cap(0)} style={{ opacity: 1 }}>
           <p className="nx-eyebrow">A family homestay · Chikmagalur</p>

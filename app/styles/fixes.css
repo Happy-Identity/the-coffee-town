@@ -670,3 +670,13 @@ html.ct-nav-hide .nx-header-wrap { transform: translateY(-100%); }
   .ct-sv__cap .nx-eyebrow { text-shadow: 0 1px 10px rgba(0,0,0,.8); }
   .ct-sv__motto { text-shadow: 0 1px 3px rgba(0,0,0,.7), 0 2px 18px rgba(0,0,0,.6); }
 }
+
+/* 47 — a real shade layer (not a pseudo-element) behind the opening name, so it shows on every browser */
+.ct-sv__cap:has(.ct-sv__brand)::before { display: none !important; }
+.ct-sv__brandshade { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 1;
+  background:
+    linear-gradient(90deg, rgba(11,10,9,.9) 0%, rgba(11,10,9,.78) 30%, rgba(11,10,9,.45) 55%, rgba(11,10,9,0) 78%),
+    linear-gradient(0deg, rgba(11,10,9,.7) 0%, rgba(11,10,9,0) 50%); }
+@media (max-width: 600px) {
+  .ct-sv__brandshade { background: linear-gradient(0deg, rgba(11,10,9,.92) 0%, rgba(11,10,9,.75) 38%, rgba(11,10,9,0) 62%); }
+}
