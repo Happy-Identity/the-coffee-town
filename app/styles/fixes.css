@@ -554,3 +554,23 @@ html.ct-nav-hide .nx-header-wrap { transform: translateY(-100%); }
 .ct-contact-links--icons .ct-cl { width: 44px; height: 44px; padding: 0 !important; justify-content: center !important; font-size: 0 !important; }
 .ct-contact-links--icons .ct-cl:hover { background: #e0a43a; }
 .ct-contact-links--icons .ct-cl:hover .ct-cl__icon { color: #14110d !important; }
+
+/* 40 — footer redesign: balanced columns, smaller logo, calm typography */
+.ct-foot-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, .9fr) minmax(0, .9fr) minmax(0, 1.25fr) !important; gap: 40px 64px !important;
+  padding-block: 72px 56px !important; align-items: start; }
+.ct-foot-grid .nx-foot-brand { gap: 20px; max-width: 320px; }
+.ct-foot-grid .nx-foot-brand__logo { width: 120px !important; display: block; }
+.ct-foot-tagline { margin: 0; font-family: var(--nx-serif); font-style: italic; font-size: 19px; line-height: 1.45; color: rgba(246,241,232,.82); }
+.ct-foot-grid .nx-foot-col__title { margin: 0 0 22px; font-size: 11px; font-weight: 500; letter-spacing: .26em; text-transform: uppercase; color: #e0a43a; }
+.ct-foot-grid .nx-foot-col ul { gap: 13px; }
+.ct-foot-grid .nx-foot-col a { font-family: var(--nx-sans) !important; font-size: 15px !important; font-weight: 300 !important; letter-spacing: .01em !important;
+  text-transform: none !important; line-height: 1.5; color: rgba(246,241,232,.74) !important; }
+.ct-foot-grid .nx-foot-col a:hover { color: #f6f1e8 !important; }
+.ct-foot-soon small { display: inline-block; margin-left: 8px; padding: 2px 8px; border: 1px solid rgba(242,194,95,.5); border-radius: 999px;
+  font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: #f2c25f; vertical-align: 2px; }
+.ct-foot-contact a { overflow-wrap: anywhere; }
+.ct-foot-note { margin: 18px 0 0; font-size: 13px; color: rgba(246,241,232,.5); }
+@media (max-width: 989px) {
+  .ct-foot-grid { grid-template-columns: 1fr 1fr !important; gap: 44px 32px !important; padding-block: 56px 40px !important; }
+  .ct-foot-grid .nx-foot-brand, .ct-foot-grid .ct-foot-contact { grid-column: 1 / -1; max-width: none; }
+}

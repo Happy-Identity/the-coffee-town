@@ -28,67 +28,41 @@ export default function Footer() {
           </div>
           {" "}
           <div className="nx-wrap">
-            <div className="nx-foot-grid">
+            <div className="nx-foot-grid ct-foot-grid">
               <div className="nx-foot-brand">
-                <a className="nx-foot-brand__logo" href="/" style={{ width: "190px" }}>
+                <a className="nx-foot-brand__logo" href="/" aria-label="The Coffee Town, home">
                   <img src="/images/the-coffee-town-logo.png" alt="The Coffee Town" loading="lazy" width="190" height="240" />
                 </a>
-                <p className="nx-foot-brand__addr">{siteConfig.address.join(", ")}</p>
-                {" "}
+                <p className="ct-foot-tagline">A family homestay on a coffee estate in the hills of Chikmagalur.</p>
                 <div className="nx-foot-brand__links"><ContactLinks iconsOnly only={["call","whatsapp","instagram","google","map"]} /></div>
-                {" "}
-                <p className="nx-foot-brand__note">We reply by email or WhatsApp within one working day. WhatsApp is usually answered within a few hours, 8 am – 9 pm.</p>
               </div>
-              {" "}
               <div className="nx-foot-col">
                 <p className="nx-foot-col__title">Stay</p>
-                {" "}
                 <ul>
-                  <li>
-                    <a href="/pages/stay">{"Rooms & stays"}</a>
-                  </li>
-                  <li>
-                    <a href="/pages/booking-cancellation-policy">{"Booking & cancellation"}</a>
-                  </li>
-                  <li>
-                    <a href="/pages/contact">Plan your stay</a>
-                  </li>
+                  <li><a href="/pages/stay">{"Rooms & prices"}</a></li>
+                  <li><a href="/pages/rooms/couple-room">Couple Room</a></li>
+                  <li><a href="/pages/rooms/family-room">Family Room</a></li>
+                  <li><a href="/pages/rooms/dormitory">Dormitory</a></li>
+                  <li><a href="/pages/booking-cancellation-policy">{"Booking & cancellation"}</a></li>
                 </ul>
               </div>
-              {" "}
               <div className="nx-foot-col">
                 <p className="nx-foot-col__title">The Estate</p>
-                {" "}
                 <ul>
-                  <li>
-                    <a href="/pages/our-story">Our story</a>
-                  </li>
-                  <li>
-                    <a href="/pages/gallery">Gallery</a>
-                  </li>
-                  <li>
-                    <a href="/pages/coffee">
-                      <span className="nx-foot-link__main">Estate coffee</span>
-                      <small className="nx-foot-link__note">coming soon</small>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="/pages/contact">Contact</a>
-                  </li>
+                  <li><a href="/pages/our-story">Our story</a></li>
+                  <li><a href="/pages/gallery">Gallery</a></li>
+                  <li><a href="/pages/coffee" className="ct-foot-soon">Coffee powder <small>Coming soon</small></a></li>
+                  <li><a href="/pages/contact">Contact</a></li>
                 </ul>
               </div>
-              {" "}
-              <div className="nx-foot-col">
-                <p className="nx-foot-col__title">Follow</p>
-                {" "}
+              <div className="nx-foot-col ct-foot-contact">
+                <p className="nx-foot-col__title">Get in touch</p>
                 <ul>
-                  {siteConfig.instagram && (<li><a href={siteConfig.instagram} target="_blank" rel="noopener" data-no-transition="">Instagram</a></li>)}
-                  {siteConfig.googleBusiness && (<li><a href={siteConfig.googleBusiness} target="_blank" rel="noopener" data-no-transition="">Google reviews</a></li>)}
-                  {siteConfig.email && (<li><a href={`mailto:${siteConfig.email}`}>Email us</a></li>)}
-                  <li>
-                    <a href={siteConfig.mapsLink} target="_blank" rel="noopener" data-no-transition="">Directions</a>
-                  </li>
+                  <li><a href={`tel:+${siteConfig.whatsapp}`}>{siteConfig.phone}</a></li>
+                  <li><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></li>
+                  <li><a href={siteConfig.mapsLink} target="_blank" rel="noopener" data-no-transition="">{siteConfig.address.join(', ')}</a></li>
                 </ul>
+                <p className="ct-foot-note">WhatsApp replies 8 am – 9 pm</p>
               </div>
             </div>
             {" "}
