@@ -11,14 +11,16 @@ export default function Hero() {
           </div>
           {" "}
           <div className="nx-wrap nx-page-hero__inner">
-            <p className="nx-eyebrow" data-nx-reveal="" style={{ color: "var(--nx-on-dark)" }}>Estate coffee · Coming soon</p>
+            <p className="nx-eyebrow" data-nx-reveal="" style={{ color: "var(--nx-on-dark)" }}>Estate coffee powder · Coming soon</p>
             {" "}
             <h1 className="nx-title" data-nx-reveal="" style={{ "--i": "1" }}>
               {"From the valley "}
               <em>to your cup.</em>
             </h1>
             {" "}
-            <p className="nx-body-l" data-nx-reveal="" style={{ "--i": "2" }}>Single-origin Chikmagalur coffee, grown at 3,400 ft on our own estate and roasted in small batches. Our online coffee shop is coming soon.</p>
+            <blockquote className="ct-coffee-quote" data-nx-reveal="" style={{ "--i": "2" }}>“Made from the best beans, by the best hands.”</blockquote>
+            {" "}
+            <p className="nx-body-l" data-nx-reveal="" style={{ "--i": "3" }}>Single-origin Chikmagalur coffee, grown at 3,400 ft on our own estate and roasted in small batches. Our online coffee shop is coming soon.</p>
           </div>
         </section>
       </div>

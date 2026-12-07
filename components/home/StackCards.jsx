@@ -35,6 +35,7 @@ const SCENES = [
     badge: 'Coming soon',
     title: 'Estate coffee powder,',
     titleAccent: 'coming soon.',
+    quote: 'From the best plants to your best mornings and evenings.',
     text: 'Our own single-origin Arabica coffee powder, hand-picked on the estate at 3,400 ft, sun-dried and roasted in small batches, is coming soon. Leave your details and be the first to know when it is ready.',
     facts: [
       { value: '100%', label: 'Estate grown' },
@@ -113,6 +114,7 @@ export default function StackCards() {
                 <h2 className="ct-scene__title" style={{ '--i': 1 }}>
                   {s.title} <em>{s.titleAccent}</em>
                 </h2>
+                {s.quote && <blockquote className="ct-scene__quote" style={{ '--i': 2 }}>“{s.quote}”</blockquote>}
                 <p className="ct-scene__text" style={{ '--i': 2 }}>{s.text}</p>
                 <ul className="ct-scene__facts" style={{ '--i': 3 }}>
                   {s.facts.map((f) => (
