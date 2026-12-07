@@ -1,6 +1,7 @@
 import { img, srcset } from '@/lib/images';
 import siteConfig from '@/site.config';
 import ContactLinks from '@/components/ContactLinks';
+import FooterSignoff from '@/components/FooterSignoff';
 
 /* Site footer (from sections/nx-footer.liquid). */
 export default function Footer() {
@@ -105,12 +106,7 @@ export default function Footer() {
             </p>
           </div>
           {" "}
-          <div className="ct-foot-signoff">
-            <div className="nx-wrap">
-              <p className="ct-foot-signoff__name">Moonlit Homestay</p>
-              <p className="ct-foot-signoff__line">“In the world of CHAOS, enjoy nature, enjoy peace.”</p>
-            </div>
-          </div>
+          <FooterSignoff />
           <div className="nx-foot-bottom">
             <div className="nx-wrap">
               <span>© 2026 The Coffee Town — Coffee-estate homestay, Chikmagalur</span>
