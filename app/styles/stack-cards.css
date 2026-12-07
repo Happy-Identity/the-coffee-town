@@ -163,3 +163,15 @@
 @media (prefers-reduced-motion: reduce) and (max-width: 1px) /* animations kept on for all visitors */ {
   .ct-scene__content > * { opacity: 1; transform: none; transition: none; }
 }
+
+/* fit both cards comfortably below the menu on laptop screens up to ~900px tall (quote added Dec 2026) */
+@media (max-height: 920px) and (min-width: 990px) {
+  .ct-scene__inner { padding-top: 112px; padding-bottom: 48px; }
+  .ct-scene__content { gap: 14px; max-width: 720px; }
+  .ct-scene__title { font-size: clamp(36px, 3.7vw, 54px); }
+  .ct-scene__quote { font-size: clamp(18px, 1.5vw, 22px); }
+  .ct-scene__text { font-size: 16px; line-height: 1.6; max-width: 60ch; }
+  .ct-scene__facts { padding-top: 14px; }
+  .ct-scene__fact-value { font-size: 26px; }
+}
+@media (max-height: 820px) and (min-width: 990px) { .ct-scene__facts { display: none; } }
