@@ -456,7 +456,7 @@ html.ct-on-film .nx-header::before { content: ''; position: absolute; inset: 0 0
 /* 33 — DEMO hero: video follows the scroll, page never blocked (components/home/ScrubVideo.jsx) */
 .ct-sv { position: relative; height: 520vh; background: #0b0a09; }
 .ct-sv__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #0b0a09 url(/images/ct-scene-cherries.webp) center / cover no-repeat; }
-@media (max-aspect-ratio: 1/1) { .ct-sv__stage { background: #0b0a09 url(/images/ct-scene-cherries-m.webp) center / cover no-repeat; } }
+@media (max-aspect-ratio: 1/1) { .ct-sv__stage { background: #0b0a09; } }
 .ct-sv__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .ct-sv__cap { position: absolute; z-index: 3; left: clamp(20px, 6vw, 96px); right: clamp(20px, 6vw, 96px); bottom: clamp(64px, 12vh, 128px);
   max-width: 780px; color: #f6f1e8; opacity: 0; will-change: opacity, transform; }
