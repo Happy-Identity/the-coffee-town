@@ -26,17 +26,26 @@ export default function ScrubVideo() {
     const sec = secRef.current, vid = vidRef.current;
     if (!sec || !vid) return;
     vid.muted = true; vid.playsInline = true;
+    let target = 0, cur = 0, shown = -1, raf = 0, alive = true;
     // phones get the tall version so the building is not cut off at the sides
-    const phone = window.matchMedia('(max-aspect-ratio: 4/5)').matches;
-    vid.src = phone ? SRC_PHONE : SRC;
-    vid.load();
+    // any screen narrower than it is wide (phones, narrow windows) gets the tall version; switches live on resize
+    const mq = window.matchMedia('(max-aspect-ratio: 1/1)');
+    const pick = () => {
+      const want = mq.matches ? SRC_PHONE : SRC;
+      if (vid.getAttribute('src') === want) return;
+      const keep = vid.currentTime || 0;
+      vid.setAttribute('src', want);
+      vid.load();
+      vid.addEventListener('loadedmetadata', () => { try { vid.currentTime = keep; } catch (e) {} shown = -1; }, { once: true });
+    };
+    pick();
+    if (mq.addEventListener) mq.addEventListener('change', pick); else mq.addListener(pick);
     // some phones (iPhone) only load a video once it has been asked to play: start it and pause straight away
     const p0 = vid.play();
     if (p0 && p0.then) p0.then(() => vid.pause()).catch(() => {});
     else vid.pause();
     const clamp = (v) => Math.min(1, Math.max(0, v));
     const ease = (t) => t * t * (3 - 2 * t);
-    let target = 0, cur = 0, shown = -1, raf = 0, alive = true;
 
     const progress = () => {
       const r = sec.getBoundingClientRect();
@@ -88,6 +97,7 @@ export default function ScrubVideo() {
     return () => {
       alive = false;
       cancelAnimationFrame(raf);
+      if (mq.removeEventListener) mq.removeEventListener('change', pick); else mq.removeListener(pick);
       document.documentElement.classList.remove('ct-on-film');
       window.removeEventListener('scroll', update);
       window.removeEventListener('resize', update);
