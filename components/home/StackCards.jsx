@@ -24,6 +24,7 @@ const SCENES = [
       { value: '3,400 ft', label: 'Above sea level' },
     ],
     image: '/images/estate-stay-house.jpg',
+    imageMobile: '/images/estate-stay-house-m.jpg', // client's real photo, phones only
     imageAlt: 'The Coffee Town homestay in the morning mist',
     primary: { label: 'Explore rooms', href: '/pages/stay' },
     secondary: { label: 'Book on WhatsApp', href: '/pages/contact?via=whatsapp' },
@@ -101,7 +102,10 @@ export default function StackCards() {
         {SCENES.map((s) => (
           <article key={s.id} id={s.id} className={`ct-scene ct-scene--${s.id}`}>
             <div className="ct-scene__media">
-              <img src={s.image} alt={s.imageAlt} />
+              <picture>
+                {s.imageMobile && <source media="(max-width: 749px)" srcSet={s.imageMobile} />}
+                <img src={s.image} alt={s.imageAlt} />
+              </picture>
             </div>
             <div className="ct-scene__shade" aria-hidden="true" />
             <div className="ct-scene__inner">
