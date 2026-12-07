@@ -34,7 +34,7 @@ export default function Footer() {
                   <img src="/images/the-coffee-town-logo.png" alt="The Coffee Town" loading="lazy" width="190" height="240" />
                 </a>
                 <p className="ct-foot-tagline">A family homestay on a coffee estate in the hills of Chikmagalur.</p>
-                <div className="nx-foot-brand__links"><ContactLinks iconsOnly only={["call","whatsapp","instagram","google","map"]} /></div>
+                <div className="nx-foot-brand__links"><ContactLinks only={["call","whatsapp","instagram","google","map"]} /></div>
               </div>
               <div className="nx-foot-col">
                 <p className="nx-foot-col__title">Stay</p>

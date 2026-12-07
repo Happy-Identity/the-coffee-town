@@ -89,7 +89,7 @@ export default function Header({ current = '/' }) {
             </li>
           </ul>
           {" "}
-          <div className="nx-menu__foot"><p>Joladalu · Chikmagalur · Karnataka · <a href="tel:+918884440537">+91 88844 40537</a></p><ContactLinks iconsOnly only={["instagram","whatsapp","call","map"]} /></div>
+          <div className="nx-menu__foot"><p>Joladalu · Chikmagalur · Karnataka · <a href="tel:+918884440537">+91 88844 40537</a></p><ContactLinks only={["call","whatsapp","instagram","map"]} /></div>
         </div>
       </div>
     </>

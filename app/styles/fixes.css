@@ -574,3 +574,7 @@ html.ct-nav-hide .nx-header-wrap { transform: translateY(-100%); }
   .ct-foot-grid { grid-template-columns: 1fr 1fr !important; gap: 44px 32px !important; padding-block: 56px 40px !important; }
   .ct-foot-grid .nx-foot-brand, .ct-foot-grid .ct-foot-contact { grid-column: 1 / -1; max-width: none; }
 }
+/* labelled pills everywhere (footer + phone menu), icon stays gold on hover */
+.nx-menu__foot .ct-cl { width: auto !important; height: auto !important; border-radius: 999px !important; padding: 9px 16px !important; font-size: 13.5px !important; line-height: 1.2 !important; }
+.ct-contact-links .ct-cl:hover .ct-cl__icon { color: #f2c25f !important; }
+.ct-foot-grid .nx-foot-brand { max-width: 360px; }
