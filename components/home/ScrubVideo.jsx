@@ -10,6 +10,7 @@ import { useEffect, useRef } from 'react';
   Scenes: coffee cherries → misty estate → the house at dusk → the house at night → our golden emblem.
 */
 const SRC = '/assets/ct-estate-scrub.mp4';
+const SRC_PHONE = '/assets/ct-estate-scrub-m.mp4'; // tall version: the whole building fits, blurred scene above and below
 const D = 5.6;          // usable video length (s)
 const FILM_END = 0.84;  // the video plays over this share of the scroll; the emblem finale uses the rest
 // captions: [start, end] in scroll progress
@@ -24,7 +25,15 @@ export default function ScrubVideo() {
   useEffect(() => {
     const sec = secRef.current, vid = vidRef.current;
     if (!sec || !vid) return;
-    vid.muted = true; vid.playsInline = true; vid.pause();
+    vid.muted = true; vid.playsInline = true;
+    // phones get the tall version so the building is not cut off at the sides
+    const phone = window.matchMedia('(max-aspect-ratio: 4/5)').matches;
+    vid.src = phone ? SRC_PHONE : SRC;
+    vid.load();
+    // some phones (iPhone) only load a video once it has been asked to play: start it and pause straight away
+    const p0 = vid.play();
+    if (p0 && p0.then) p0.then(() => vid.pause()).catch(() => {});
+    else vid.pause();
     const clamp = (v) => Math.min(1, Math.max(0, v));
     const ease = (t) => t * t * (3 - 2 * t);
     let target = 0, cur = 0, shown = -1, raf = 0, alive = true;
@@ -90,7 +99,7 @@ export default function ScrubVideo() {
   return (
     <section className="ct-sv" ref={secRef} id="top" aria-label="The Coffee Town: a journey through the estate">
       <div className="ct-sv__stage">
-        <video className="ct-sv__video" ref={vidRef} src={SRC} muted playsInline preload="auto" aria-hidden="true" />
+        <video className="ct-sv__video" ref={vidRef} muted playsInline preload="auto" aria-hidden="true" />
         <div className="ct-vs__shade" aria-hidden="true" />
 
         <div className="ct-sv__cap" ref={cap(0)} style={{ opacity: 1 }}>
