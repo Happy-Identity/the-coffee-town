@@ -3,15 +3,15 @@ import siteConfig from '@/site.config';
 
 /* Real Google reviews of Moonlit Homestay (short excerpts in the guests' own words). To add one, copy a block in REVIEWS. */
 const REVIEWS = [
-  { text: 'The host Sachin was incredibly warm, welcoming, and attentive throughout our stay. The property is new, very clean, and beautifully maintained.', name: 'Manish Rao', meta: 'Local Guide', photo: '/images/reviews/manish-rao.jpg' },
-  { text: 'This place is peaceful between coffee estate, good hospitality and good food. Had a great experience.', name: 'Chandrashekar Chandra', meta: '' },
-  { text: 'The stay was absolutely amazing, surrounded by beautiful nature and a peaceful atmosphere. The food was delicious, freshly prepared, and truly satisfying.', name: 'Inayath Zikrulla', meta: '', photo: '/images/reviews/inayath-zikrulla.jpg' },
-  { text: 'Stayed at the Dorms here. Very nice stay between the farm. The host Sachin is very helpful and will help you with everything.', name: 'B R Naveen', meta: 'Local Guide', photo: '/images/reviews/br-naveen.jpg' },
-  { text: 'A peaceful stay in between green lush. Absolutely a destination for calm and relaxing stay and the hosts are very accommodating and friendly.', name: 'swrc 7', meta: 'Local Guide', photo: '/images/reviews/swrc-7.jpg' },
-  { text: 'Had a wonderful stay. The property was beautiful and peaceful and surrounded by coffee plantation. Food was delicious. Worth of recommending.', name: 'Jagan Jak', meta: '' },
-  { text: 'This winter, you can experience the refreshing cold weather, enjoy a cozy campfire, and create unforgettable memories with your friends. The hospitality, ambience, and overall experience were truly exceptional.', name: "Prajwal D'souza", meta: '', photo: '/images/reviews/prajwal-dsouza.jpg' },
-  { text: 'Wonderful location, you can feel the peace because of the location surrounded with coffee estate, elegant greenery. Would recommend to friends and relatives.', name: 'ASR Aluminium 12', meta: '' },
-  { text: 'What a wonderful location, full of greenery, awesome atmosphere. If you are planning with friends for a dormitory stay, fun and games, best place.', name: 'shrikanth A.M.', meta: '' },
+  { text: 'The host Sachin was incredibly warm, welcoming, and attentive throughout our stay. The property is new, very clean, and beautifully maintained.', name: 'Manish Rao', image: '/images/day-morning-mist.jpg', meta: 'Local Guide', photo: '/images/reviews/manish-rao.jpg' },
+  { text: 'This place is peaceful between coffee estate, good hospitality and good food. Had a great experience.', name: 'Chandrashekar Chandra', image: '/images/review-estate.jpg', meta: '' },
+  { text: 'The stay was absolutely amazing, surrounded by beautiful nature and a peaceful atmosphere. The food was delicious, freshly prepared, and truly satisfying.', name: 'Inayath Zikrulla', image: '/images/day-night-real.jpg', meta: '', photo: '/images/reviews/inayath-zikrulla.jpg' },
+  { text: 'Stayed at the Dorms here. Very nice stay between the farm. The host Sachin is very helpful and will help you with everything.', name: 'B R Naveen', image: '/images/day-evening-real.jpg', meta: 'Local Guide', photo: '/images/reviews/br-naveen.jpg' },
+  { text: 'A peaceful stay in between green lush. Absolutely a destination for calm and relaxing stay and the hosts are very accommodating and friendly.', name: 'swrc 7', image: '/images/estate-stay-house-m.jpg', meta: 'Local Guide', photo: '/images/reviews/swrc-7.jpg' },
+  { text: 'Had a wonderful stay. The property was beautiful and peaceful and surrounded by coffee plantation. Food was delicious. Worth of recommending.', name: 'Jagan Jak', image: '/images/review-room.jpg', meta: '' },
+  { text: 'This winter, you can experience the refreshing cold weather, enjoy a cozy campfire, and create unforgettable memories with your friends. The hospitality, ambience, and overall experience were truly exceptional.', name: "Prajwal D'souza", image: '/images/review-house.jpg', meta: '', photo: '/images/reviews/prajwal-dsouza.jpg' },
+  { text: 'Wonderful location, you can feel the peace because of the location surrounded with coffee estate, elegant greenery. Would recommend to friends and relatives.', name: 'ASR Aluminium 12', image: '/images/estate-stay-house-m.jpg', meta: '' },
+  { text: 'What a wonderful location, full of greenery, awesome atmosphere. If you are planning with friends for a dormitory stay, fun and games, best place.', name: 'shrikanth A.M.', image: '/images/review-estate.jpg', meta: '' },
 ];
 
 /* Section "quotes" (nx-quotes.liquid) */
@@ -41,10 +41,9 @@ export default function Quotes() {
             <div className="nx-quotes__frame">
               <div className="nx-quotes__photo">
                 <div className="nx-media">
-                  <img src={img("day-morning-mist.jpg")} alt="" width="1600" height="1080" loading="lazy" className="is-active" />
-                  <img src={img("Vector-4.png", 900)} alt="" width="1200" height="720" loading="lazy" />
-                  <img src={img("WhatsApp_Image_2026-11-28_at_10.41.06_PM.jpg")} alt="" width="1600" height="747" loading="lazy" />
-                  <img src={img("day-morning-mist.jpg")} alt="" width="1600" height="1080" loading="lazy" />
+                  {REVIEWS.map((r, i) => (
+                    <img key={r.name} src={r.image} alt="" loading="lazy" className={i === 0 ? "is-active" : undefined} />
+                  ))}
                 </div>
               </div>
               {" "}
