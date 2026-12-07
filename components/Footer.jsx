@@ -1,4 +1,6 @@
 import { img, srcset } from '@/lib/images';
+import siteConfig from '@/site.config';
+import ContactLinks from '@/components/ContactLinks';
 
 /* Site footer (from sections/nx-footer.liquid). */
 export default function Footer() {
@@ -33,7 +35,7 @@ export default function Footer() {
                 </a>
                 <p className="nx-foot-brand__addr">Near Mullayanagiri Hills, Chikmagalur, Karnataka</p>
                 {" "}
-                <div className="nx-foot-brand__links"></div>
+                <div className="nx-foot-brand__links"><ContactLinks /></div>
                 {" "}
                 <p className="nx-foot-brand__note">We reply by email or WhatsApp within one working day. WhatsApp is usually answered within a few hours, 8 am – 9 pm.</p>
               </div>
@@ -80,11 +82,11 @@ export default function Footer() {
                 <p className="nx-foot-col__title">Follow</p>
                 {" "}
                 <ul>
+                  {siteConfig.instagram && (<li><a href={siteConfig.instagram} target="_blank" rel="noopener" data-no-transition="">Instagram</a></li>)}
+                  {siteConfig.googleBusiness && (<li><a href={siteConfig.googleBusiness} target="_blank" rel="noopener" data-no-transition="">Google reviews</a></li>)}
+                  {siteConfig.email && (<li><a href={`mailto:${siteConfig.email}`}>Email us</a></li>)}
                   <li>
-                    <a href="https://www.instagram.com/" target="_blank" rel="noopener" data-no-transition="">Instagram</a>
-                  </li>
-                  <li>
-                    <a href="https://www.google.com/maps/search/?api=1&query=Mullayanagiri+Chikmagalur" target="_blank" rel="noopener" data-no-transition="">Directions</a>
+                    <a href={siteConfig.mapsLink} target="_blank" rel="noopener" data-no-transition="">Directions</a>
                   </li>
                 </ul>
               </div>
@@ -96,7 +98,7 @@ export default function Footer() {
                   <iframe title="Map: Mullayanagiri, Chikmagalur, Karnataka" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Mullayanagiri%2C+Chikmagalur%2C+Karnataka&output=embed"></iframe>
                 </div>
                 {" "}
-                <a className="nx-arrowlink" href="https://www.google.com/maps/search/?api=1&query=Mullayanagiri%2C+Chikmagalur%2C+Karnataka" target="_blank" rel="noopener" data-no-transition="">
+                <a className="nx-arrowlink" href={siteConfig.mapsLink} target="_blank" rel="noopener" data-no-transition="">
                   <span>Get directions</span>
                 </a>
               </div>

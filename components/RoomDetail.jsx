@@ -1,5 +1,5 @@
 import { img, srcset } from '@/lib/images';
-import { ROOMS, inr } from '@/lib/rooms';
+import { ROOMS, inr, MEALS } from '@/lib/rooms';
 
 /* One room page (Couple Room, Family Room, Dormitory). Content comes from lib/rooms.js. */
 export default function RoomDetail({ slug }) {
@@ -15,7 +15,7 @@ export default function RoomDetail({ slug }) {
           </div>
           {" "}
           <div className="nx-wrap nx-detail-hero__inner">
-            <p className="nx-eyebrow" style={{ color: "var(--nx-on-dark)" }} data-nx-reveal="">{`${r.cat === 'Dorm' ? 'Group stay' : 'Room'} · ${r.guests}`}</p>
+            <p className="nx-eyebrow" style={{ color: "var(--nx-on-dark)" }} data-nx-reveal="">{`${r.count} · ${r.guests}`}</p>
             {" "}
             <h1 className="nx-title" data-nx-reveal="" style={{ "--i": "1" }}>{r.name}</h1>
             {" "}
@@ -52,6 +52,11 @@ export default function RoomDetail({ slug }) {
                 {" "}
                 <div className="nx-rte" style={{ marginTop: "56px" }} data-nx-reveal="">
                   <ul>{r.features.map((f) => <li key={f}>{f}</li>)}</ul>
+                </div>
+                <div className="ct-meals" data-nx-reveal="">
+                  <p className="nx-eyebrow">Food plan includes</p>
+                  <p><strong>Breakfast:</strong> {MEALS.breakfast}.</p>
+                  <p><strong>Dinner:</strong> {MEALS.dinner}.</p>
                 </div>
               </div>
               {" "}

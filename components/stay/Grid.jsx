@@ -25,7 +25,7 @@ export default function Grid() {
                   </div>
                   {" "}
                   <div className="nx-room-card__meta">
-                    <span className="nx-meta">{r.guestsShort}</span>
+                    <span className="nx-meta">{r.count} · {r.guestsShort}</span>
                     <span className="nx-body-s">
                       {"From "}
                       <span className="nx-price" style={{ fontSize: "22px", color: "var(--fg)" }}>{" "}{inr(r.withFood)}</span>

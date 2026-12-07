@@ -8,7 +8,13 @@ const siteConfig = {
   whatsappMessage: 'Hi! I would like to book a stay at The Coffee Town.',
 
   // Where enquiries and "notify me" sign-ups go when WhatsApp isn't used.
-  email: '',
+  email: 'MoonlitHomestay@gmail.com',
+
+  // Contact buttons (Call / WhatsApp / Instagram / Google). A button only shows once its value is filled in.
+  phone: '',            // e.g. '+91 98765 43210'
+  instagram: '',        // full link, e.g. 'https://www.instagram.com/thecoffeetown'
+  googleBusiness: '',   // full link to the Google Business Profile
+  mapsLink: 'https://maps.app.goo.gl/wgmkVhtFPWyJBXFS8',
 
   // Optional: a free Formspree form ID (https://formspree.io), e.g. "xyzabcd".
   // When set, the enquiry form and the email sign-ups are emailed to you automatically.

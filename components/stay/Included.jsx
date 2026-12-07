@@ -23,8 +23,8 @@ export default function Included() {
             <div className="nx-amen">
               <div data-nx-reveal="" style={{ "--i": "0" }}>
                 <i></i>
-                <h3 className="nx-h3">Malnad breakfast</h3>
-                <p className="nx-body-s">A fresh Malnad breakfast and estate filter coffee every morning.</p>
+                <h3 className="nx-h3">{"Breakfast & dinner"}</h3>
+                <p className="nx-body-s">Two kinds of breakfast, and a veg and non-veg dinner: chicken dry and chicken curry, roti / ghee rice / kadubu, rice, rasam, curd and a sweet. (With the food plan.)</p>
               </div>
               {" "}
               <div data-nx-reveal="" style={{ "--i": "1" }}>
@@ -35,8 +35,8 @@ export default function Included() {
               {" "}
               <div data-nx-reveal="" style={{ "--i": "2" }}>
                 <i></i>
-                <h3 className="nx-h3">{"Bonfire & stargazing"}</h3>
-                <p className="nx-body-s">Bonfire nights and a stargazing sit-out on the lawn.</p>
+                <h3 className="nx-h3">{"Campfire, music & games"}</h3>
+                <p className="nx-body-s">Campfire evenings with music and games on the lawn.</p>
               </div>
               {" "}
               <div data-nx-reveal="" style={{ "--i": "3" }}>

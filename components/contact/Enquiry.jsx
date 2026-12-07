@@ -1,3 +1,5 @@
+import siteConfig from '@/site.config';
+import ContactLinks from '@/components/ContactLinks';
 /* Section "enquiry" (nx-contact.liquid) */
 export default function Enquiry() {
   return (
@@ -12,7 +14,17 @@ export default function Enquiry() {
                   Near Mullayanagiri Hills
                   <br />
                   {" Chikmagalur, Karnataka"}
+                  <br />
+                  <a className="nx-arrowlink" href={siteConfig.mapsLink} target="_blank" rel="noopener" data-no-transition="" style={{ marginTop: "10px" }}><span>Open in Google Maps</span></a>
                 </dd>
+              </div>
+              <div data-nx-reveal="" style={{ "--i": "0" }}>
+                <dt className="nx-meta">Email</dt>
+                <dd><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></dd>
+              </div>
+              <div data-nx-reveal="" style={{ "--i": "0" }}>
+                <dt className="nx-meta">Reach us</dt>
+                <dd><ContactLinks hideEmail /></dd>
               </div>
               <div data-nx-reveal="" style={{ "--i": "1" }}>
                 <dt className="nx-meta">Getting here</dt>
