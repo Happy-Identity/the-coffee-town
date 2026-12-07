@@ -15,15 +15,16 @@ ABOUT THE BUSINESS (content used on the site)
 - The Coffee Town: a 4th-generation coffee-estate homestay near Mullayanagiri, Chikmagalur.
 - A real two-storey family house inside the plantation.
   (Words never used on the site: bungalow, cottage, villa, glass, pool, deck.)
-- Rooms:
-    Estate Double   ₹6,800
-    Cosy Couple     ₹8,400
-    Group Hall      ₹11,500 (sleeps 4)
+- Rooms (per person; "with food" = breakfast and dinner):
+    Couple Room   ₹1,500 with food · ₹1,000 stay only · max 2 guests · minimum charge ₹2,000
+    Family Room   ₹1,400 with food · ₹900 stay only · 3–4 guests · minimum charge ₹2,700
+    Dormitory     ₹1,300 with food · ₹800 stay only · 6–15 guests · minimum charge ₹4,800
+  (edit in lib/rooms.js – every room card and room page reads from there)
 - Bookings: through WhatsApp.
 - Coffee: "coming soon".
 
 
-HOME PAGE – SCROLL FILM (top of the page)
+HOME PAGE – SCROLL FILM (top of the page) – homestay first, coffee last (client request, 7 Dec)
 -----------------------------------------
 How it works: the film follows the scroll. Scroll down = camera flies forward through the estate,
 scroll up = it rewinds, stop = it pauses. Laptops and phones get their own version.

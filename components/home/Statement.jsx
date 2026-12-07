@@ -8,10 +8,10 @@ import { useEffect, useRef } from 'react';
 */
 const TEXT = [
   { w: 'For' }, { w: 'four', g: 1 }, { w: 'generations,', g: 1 }, { w: 'our' }, { w: 'family' }, { w: 'has' },
-  { w: 'grown' }, { w: 'coffee' }, { w: 'on' }, { w: 'the' }, { w: 'slopes' }, { w: 'of' }, { w: 'Mullayanagiri.', g: 1 },
-  { w: 'Stay' }, { w: 'in' }, { w: 'the' }, { w: 'house' }, { w: 'among' }, { w: 'the' }, { w: 'plants,' },
-  { w: 'wake' }, { w: 'to' }, { w: 'the' }, { w: 'mist,', g: 1 }, { w: 'and' }, { w: 'drink' }, { w: 'your' },
-  { w: 'coffee' }, { w: 'where', g: 1 }, { w: 'it', g: 1 }, { w: 'grows.', g: 1 },
+  { w: 'lived' }, { w: 'among' }, { w: 'the' }, { w: 'coffee' }, { w: 'of' }, { w: 'Mullayanagiri.', g: 1 },
+  { w: 'Now' }, { w: 'our' }, { w: 'home' }, { w: 'is' }, { w: 'yours:' }, { w: 'wake' }, { w: 'to' }, { w: 'the' },
+  { w: 'mist,', g: 1 }, { w: 'eat' }, { w: 'at' }, { w: 'our' }, { w: 'table,' }, { w: 'and' }, { w: 'stay', g: 1 },
+  { w: 'where', g: 1 }, { w: 'it', g: 1 }, { w: 'grows.', g: 1 },
 ];
 
 export default function Statement() {

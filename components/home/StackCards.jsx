@@ -17,10 +17,10 @@ const SCENES = [
     eyebrow: 'Stay at the estate',
     title: 'Stay inside',
     titleAccent: 'the estate.',
-    text: 'Three calm rooms in our two-storey family homestay, wrapped in coffee and mist near Mullayanagiri. Fresh linen, a balcony for the first cup and a Malnad breakfast cooked at home every morning.',
+    text: 'A couple room, a family room and a dormitory for groups, in our two-storey family homestay wrapped in coffee and mist near Mullayanagiri. Breakfast and dinner are cooked at home, or choose a stay-only booking.',
     facts: [
-      { value: '3', label: 'Rooms & hall' },
-      { value: '₹6,800', label: 'From / night' },
+      { value: '3', label: 'Room types' },
+      { value: '₹1,300', label: 'From / person' },
       { value: '3,400 ft', label: 'Above sea level' },
     ],
     image: '/images/estate-stay-house.jpg',
@@ -31,7 +31,7 @@ const SCENES = [
   {
     id: 'coffee',
     index: '02',
-    eyebrow: 'Estate coffee',
+    eyebrow: 'Estate coffee powder',
     badge: 'Coming soon',
     title: 'From our hills',
     titleAccent: 'to your cup.',

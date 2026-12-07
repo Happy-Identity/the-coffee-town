@@ -7,15 +7,15 @@ import { useEffect, useRef } from 'react';
   video simply shows the moment that matches the scroll position: scroll down → it moves forward,
   scroll up → it rewinds, stop → it stops. The video is encoded with every frame stored complete
   (all keyframes), so jumping to any moment is instant and smooth.
-  Scenes (rendered from the client's sharp stills): coffee cherries → sunrise over the hills → the misty valley →
-  the house by day → the same house at night → our golden emblem.
+  Scenes (homestay first, as the client asked): the house by day → the same house at night → the estate valley →
+  sunrise over the hills → coffee cherries (coffee powder coming soon) → our golden emblem.
 */
 const SRC = '/assets/ct-estate-scrub.mp4';
 const SRC_PHONE = '/assets/ct-estate-scrub-m.mp4'; // tall version: the whole building fits, blurred scene above and below
 const D = 9.95;         // video length (s)
 const FILM_END = 0.84;  // the video plays over this share of the scroll; the emblem finale uses the rest
 // captions: [start, end] in scroll progress
-const CAPS = [[0, 0.13], [0.19, 0.32], [0.36, 0.48], [0.52, 0.64], [0.7, 0.84]];
+const CAPS = [[0, 0.13], [0.2, 0.32], [0.36, 0.48], [0.52, 0.64], [0.69, 0.84]];
 
 export default function ScrubVideo() {
   const secRef = useRef(null);
@@ -114,25 +114,25 @@ export default function ScrubVideo() {
         <div className="ct-vs__shade" aria-hidden="true" />
 
         <div className="ct-sv__cap" ref={cap(0)} style={{ opacity: 1 }}>
-          <p className="nx-eyebrow">A 4th-generation coffee estate · Chikmagalur</p>
-          <h1 className="nx-display"><span className="visually-hidden">The Coffee Town — </span>Grown on the slopes of <em>Mullayanagiri.</em></h1>
+          <p className="nx-eyebrow">A family homestay · Chikmagalur</p>
+          <h1 className="nx-display"><span className="visually-hidden">The Coffee Town homestay — </span>Your home in the <em>coffee hills.</em></h1>
           <p className="ct-film__cue"><span>Scroll to explore</span><i aria-hidden="true" /></p>
         </div>
         <div className="ct-sv__cap" ref={cap(1)}>
-          <p className="nx-eyebrow">Into the estate</p>
-          <h2 className="nx-display">Arabica at 3,400 ft, <em>wrapped in morning mist.</em></h2>
+          <p className="nx-eyebrow">Evenings at the homestay</p>
+          <h2 className="nx-display">Golden evenings, <em>moonlit nights.</em></h2>
         </div>
         <div className="ct-sv__cap" ref={cap(2)}>
-          <p className="nx-eyebrow">Walk the plantation</p>
-          <h2 className="nx-display">Trails through the coffee, <em>mist on every slope.</em></h2>
+          <p className="nx-eyebrow">Wake up in the estate</p>
+          <h2 className="nx-display">Mist over the plantation, <em>right outside your window.</em></h2>
         </div>
         <div className="ct-sv__cap" ref={cap(3)}>
-          <p className="nx-eyebrow">Your home on the estate</p>
-          <h2 className="nx-display">A two-storey family house, <em>right in the plantation.</em></h2>
+          <p className="nx-eyebrow">Around the homestay</p>
+          <h2 className="nx-display">Sunrise over Mullayanagiri, <em>3,400 ft up.</em></h2>
         </div>
         <div className="ct-sv__cap" ref={cap(4)}>
-          <p className="nx-eyebrow">Evening on the estate</p>
-          <h2 className="nx-display">Golden evenings, <em>moonlit nights.</em></h2>
+          <p className="nx-eyebrow">Estate coffee powder <span className="ct-soon">Coming soon</span></p>
+          <h2 className="nx-display">Grown on our estate, <em>soon in your cup.</em></h2>
         </div>
 
         <div className="ct-vs__finale" ref={finRef}>

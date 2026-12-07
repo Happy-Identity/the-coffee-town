@@ -28,50 +28,50 @@ export default function Rooms() {
                 {" "}
                 <div className="nx-rooms__viewport" data-nx-native-scroll="">
                   <div className="nx-rooms__track">
-                    <a className="nx-card nx-room" href="/pages/rooms/estate-double-room" data-cursor-label="View room" data-nx-reveal="" style={{ "--i": "0" }}>
+                    <a className="nx-card nx-room" href="/pages/rooms/family-room" data-cursor-label="View room" data-nx-reveal="" style={{ "--i": "0" }}>
                       <div className="nx-media nx-scrim">
-                        <img src={img("WhatsApp_Image_2026-11-28_at_10.41.06_PM.jpg", 2400)} alt="Estate Double Room" srcSet={srcset("WhatsApp_Image_2026-11-28_at_10.41.06_PM.jpg", [480,720,960,1280,1600])} width="1600" height="747" loading="lazy" sizes="340px" />
+                        <img src={img("WhatsApp_Image_2026-11-28_at_10.41.06_PM.jpg", 2400)} alt="Family Room" srcSet={srcset("WhatsApp_Image_2026-11-28_at_10.41.06_PM.jpg", [480,720,960,1280,1600])} width="1600" height="747" loading="lazy" sizes="340px" />
                       </div>
                       {" "}
                       <div className="nx-room__body">
-                        <h3 className="nx-card-title">Estate Double Room</h3>
+                        <h3 className="nx-card-title">Family Room</h3>
                         {" "}
                         <p className="nx-room__price">
                           {"From "}
-                          <span className="nx-price">{" ₹6,800"}</span>
-                          {" / night"}
+                          <span className="nx-price">{" ₹1,400"}</span>
+                          {" / person"}
                         </p>
                       </div>
                     </a>
                     {" "}
-                    <a className="nx-card nx-room" href="/pages/rooms/cosy-couple-room" data-cursor-label="View room" data-nx-reveal="" style={{ "--i": "1" }}>
+                    <a className="nx-card nx-room" href="/pages/rooms/couple-room" data-cursor-label="View room" data-nx-reveal="" style={{ "--i": "1" }}>
                       <div className="nx-media nx-scrim">
-                        <img src={img("WhatsApp_Image_2026-11-28_at_10.41.08_PM.jpg", 2400)} alt="Cosy Couple Room" srcSet={srcset("WhatsApp_Image_2026-11-28_at_10.41.08_PM.jpg", [480,720,960,1280])} width="1280" height="597" loading="lazy" sizes="340px" />
+                        <img src={img("WhatsApp_Image_2026-11-28_at_10.41.08_PM.jpg", 2400)} alt="Couple Room" srcSet={srcset("WhatsApp_Image_2026-11-28_at_10.41.08_PM.jpg", [480,720,960,1280])} width="1280" height="597" loading="lazy" sizes="340px" />
                       </div>
                       {" "}
                       <div className="nx-room__body">
-                        <h3 className="nx-card-title">Cosy Couple Room</h3>
+                        <h3 className="nx-card-title">Couple Room</h3>
                         {" "}
                         <p className="nx-room__price">
                           {"From "}
-                          <span className="nx-price">{" ₹8,400"}</span>
-                          {" / night"}
+                          <span className="nx-price">{" ₹1,500"}</span>
+                          {" / person"}
                         </p>
                       </div>
                     </a>
                     {" "}
-                    <a className="nx-card nx-room" href="/pages/rooms/group-hall" data-cursor-label="View room" data-nx-reveal="" style={{ "--i": "2" }}>
+                    <a className="nx-card nx-room" href="/pages/rooms/dormitory" data-cursor-label="View room" data-nx-reveal="" style={{ "--i": "2" }}>
                       <div className="nx-media nx-scrim">
-                        <img src={img("WhatsApp_Image_2026-11-28_at_10.41.07_PM.jpg", 2400)} alt="Group Hall" srcSet={srcset("WhatsApp_Image_2026-11-28_at_10.41.07_PM.jpg", [480,720,960,1280,1600])} width="1600" height="746" loading="lazy" sizes="340px" />
+                        <img src={img("WhatsApp_Image_2026-11-28_at_10.41.07_PM.jpg", 2400)} alt="Dormitory" srcSet={srcset("WhatsApp_Image_2026-11-28_at_10.41.07_PM.jpg", [480,720,960,1280,1600])} width="1600" height="746" loading="lazy" sizes="340px" />
                       </div>
                       {" "}
                       <div className="nx-room__body">
-                        <h3 className="nx-card-title">Group Hall</h3>
+                        <h3 className="nx-card-title">Dormitory</h3>
                         {" "}
                         <p className="nx-room__price">
                           {"From "}
-                          <span className="nx-price">{" ₹11,500"}</span>
-                          {" / night"}
+                          <span className="nx-price">{" ₹1,300"}</span>
+                          {" / person"}
                         </p>
                       </div>
                     </a>

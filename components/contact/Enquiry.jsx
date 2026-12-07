@@ -76,9 +76,9 @@ export default function Enquiry() {
                   <label htmlFor="NxRm">Room (optional)</label>
                   <select id="NxRm" name="contact[room]" data-param="room">
                     <option value="">Any room</option>
-                    <option>Estate Double Room</option>
-                    <option>Cosy Couple Room</option>
-                    <option>Group Hall</option>
+                    <option>Couple Room</option>
+                    <option>Family Room</option>
+                    <option>Dormitory</option>
                   </select>
                 </div>
                 {" "}
