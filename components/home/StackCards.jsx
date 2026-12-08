@@ -2,7 +2,7 @@
 import { useEffect, useRef } from 'react';
 
 /*
-  Home page: "Estate coffee" (first, right after Our story, client request 8 Dec) and "Stay" as one pinned, full-screen scene.
+  Home page: "Stay" then "Estate coffee" (client, 8 Dec) as one pinned, full-screen scene.
   The first card sits underneath (class ct-scene--stay = 'under' role), the second rises over it (ct-scene--coffee = 'over' role).
   While you scroll through this section the screen stays still and:
     1. the Stay scene is shown (its text fades in),
@@ -13,8 +13,26 @@ import { useEffect, useRef } from 'react';
 */
 const SCENES = [
   {
-    id: 'coffee',
+    id: 'stay',
     index: '01',
+    eyebrow: 'Stay at the estate',
+    title: 'Stay inside',
+    titleAccent: 'the estate.',
+    text: 'A couple room, a family room and a dormitory for groups, in our two-storey family homestay wrapped in coffee and mist near Mullayanagiri. Breakfast and dinner are cooked at home, or choose a stay-only booking.',
+    facts: [
+      { value: '3', label: 'Room types' },
+      { value: '₹1,300', label: 'From / person' },
+      { value: '3,400 ft', label: 'Above sea level' },
+    ],
+    image: '/images/estate-stay-house.jpg',
+    imageMobile: '/images/estate-stay-house-m.jpg', // client's real photo, phones only
+    imageAlt: 'The Coffee Town homestay in the morning mist',
+    primary: { label: 'Explore rooms', href: '/pages/stay' },
+    secondary: { label: 'Book on WhatsApp', href: '/pages/contact?via=whatsapp' },
+  },
+  {
+    id: 'coffee',
+    index: '02',
     eyebrow: 'Estate coffee powder',
     badge: 'Coming soon',
     title: 'Estate coffee powder,',
@@ -36,24 +54,6 @@ const SCENES = [
       href: '/pages/contact?via=whatsapp',
       waText: 'Hi! Please let me know when The Coffee Town estate coffee is available.',
     },
-  },
-  {
-    id: 'stay',
-    index: '02',
-    eyebrow: 'Stay at the estate',
-    title: 'Stay inside',
-    titleAccent: 'the estate.',
-    text: 'A couple room, a family room and a dormitory for groups, in our two-storey family homestay wrapped in coffee and mist near Mullayanagiri. Breakfast and dinner are cooked at home, or choose a stay-only booking.',
-    facts: [
-      { value: '3', label: 'Room types' },
-      { value: '₹1,300', label: 'From / person' },
-      { value: '3,400 ft', label: 'Above sea level' },
-    ],
-    image: '/images/estate-stay-house.jpg',
-    imageMobile: '/images/estate-stay-house-m.jpg', // client's real photo, phones only
-    imageAlt: 'The Coffee Town homestay in the morning mist',
-    primary: { label: 'Explore rooms', href: '/pages/stay' },
-    secondary: { label: 'Book on WhatsApp', href: '/pages/contact?via=whatsapp' },
   },
 ];
 
