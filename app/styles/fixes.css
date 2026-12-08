@@ -999,3 +999,10 @@ html.ct-nav-hide .nx-header-wrap { transform: translateY(-100%); }
   .ct-ex__card .ct-ex__meta { margin-top: auto !important; }
   .ct-ex__btns { margin-top: 0 !important; }
 }
+
+/* 60 — old phone menu kept; less empty space above the links and slightly smaller link text so everything fits */
+@media (max-width: 989px) {
+  .nx-menu { justify-content: flex-start !important; padding-top: 100px !important; padding-bottom: 28px !important; }
+  .nx-menu a { font-size: clamp(28px, 7.6vw, 40px) !important; padding: 11px 0 !important; }
+  .nx-menu__foot { margin-top: 26px !important; }
+}
