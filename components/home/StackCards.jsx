@@ -2,7 +2,8 @@
 import { useEffect, useRef } from 'react';
 
 /*
-  Home page: "Stay" and "Estate coffee" as one pinned, full-screen scene.
+  Home page: "Estate coffee" (first, right after Our story, client request 8 Dec) and "Stay" as one pinned, full-screen scene.
+  The first card sits underneath (class ct-scene--stay = 'under' role), the second rises over it (ct-scene--coffee = 'over' role).
   While you scroll through this section the screen stays still and:
     1. the Stay scene is shown (its text fades in),
     2. the Coffee scene wipes UP over it like a rising curtain (thin gold edge on top),
@@ -12,8 +13,33 @@ import { useEffect, useRef } from 'react';
 */
 const SCENES = [
   {
-    id: 'stay',
+    id: 'coffee',
     index: '01',
+    eyebrow: 'Estate coffee powder',
+    badge: 'Coming soon',
+    title: 'Estate coffee powder,',
+    titleAccent: 'coming soon.',
+    quote: 'Made from the best beans, by the best hands.',
+    quoteTop: 'From the best plants to your best mornings and evenings.', // moved here from the opening film (client, 8 Dec)
+    text: 'Our own single-origin Arabica coffee powder, hand-picked on the estate at 3,400 ft, sun-dried and roasted in small batches, is coming soon. Leave your details and be the first to know when it is ready.',
+    facts: [
+      { value: '100%', label: 'Estate grown' },
+      { value: '4th', label: 'Generation growers' },
+      { value: 'Small', label: 'Batch roasted' },
+    ],
+    image: '/images/estate-coffee-cherries-hd.jpg',
+    imageMobile: '/images/estate-coffee-cherries-m.jpg',
+    imageAlt: 'Ripe coffee cherries on the estate',
+    primary: { label: 'Get notified', href: '/pages/coffee#NxNotify' },
+    secondary: {
+      label: 'Notify me on WhatsApp',
+      href: '/pages/contact?via=whatsapp',
+      waText: 'Hi! Please let me know when The Coffee Town estate coffee is available.',
+    },
+  },
+  {
+    id: 'stay',
+    index: '02',
     eyebrow: 'Stay at the estate',
     title: 'Stay inside',
     titleAccent: 'the estate.',
@@ -28,30 +54,6 @@ const SCENES = [
     imageAlt: 'The Coffee Town homestay in the morning mist',
     primary: { label: 'Explore rooms', href: '/pages/stay' },
     secondary: { label: 'Book on WhatsApp', href: '/pages/contact?via=whatsapp' },
-  },
-  {
-    id: 'coffee',
-    index: '02',
-    eyebrow: 'Estate coffee powder',
-    badge: 'Coming soon',
-    title: 'Estate coffee powder,',
-    titleAccent: 'coming soon.',
-    quote: 'Made from the best beans, by the best hands.',
-    quoteTop: 'From the best plants to your best mornings and evenings.', // moved here from the opening film (client, 8 Dec)
-    text: 'Our own single-origin Arabica coffee powder, hand-picked on the estate at 3,400 ft, sun-dried and roasted in small batches, is coming soon. Leave your details and be the first to know when it is ready.',
-    facts: [
-      { value: '100%', label: 'Estate grown' },
-      { value: '4th', label: 'Generation growers' },
-      { value: 'Small', label: 'Batch roasted' },
-    ],
-    image: '/images/estate-coffee-cherries.jpg',
-    imageAlt: 'Ripe coffee cherries on the estate',
-    primary: { label: 'Get notified', href: '/pages/coffee#NxNotify' },
-    secondary: {
-      label: 'Notify me on WhatsApp',
-      href: '/pages/contact?via=whatsapp',
-      waText: 'Hi! Please let me know when The Coffee Town estate coffee is available.',
-    },
   },
 ];
 
@@ -100,8 +102,8 @@ export default function StackCards() {
   return (
     <section className="ct-reveal" ref={root} aria-label="Stay and estate coffee">
       <div className="ct-reveal__sticky">
-        {SCENES.map((s) => (
-          <article key={s.id} id={s.id} className={`ct-scene ct-scene--${s.id}`}>
+        {SCENES.map((s, i) => (
+          <article key={s.id} id={s.id} className={`ct-scene ct-scene--${i === 0 ? 'stay' : 'coffee'} ct-scene--is-${s.id}`}>
             <div className="ct-scene__media">
               <picture>
                 {s.imageMobile && <source media="(max-width: 749px)" srcSet={s.imageMobile} />}
