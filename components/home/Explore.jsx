@@ -159,20 +159,21 @@ export default function Explore() {
                       transform={`translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})`} style={{ '--d': `${0.5 + i * 0.07}s` }}
                       onClick={() => on && goTo(p.id)} onMouseEnter={() => on && setActive(p.id)}>
                       <g className="ct-ex__pinbody"><g className="ct-ex__pinscale">
-                        <circle className="ct-ex__pinhit" r="20" />
-                        <circle className="ct-ex__pinhalo" r="16" />
-                        <circle className="ct-ex__pindot" r="7" />
-                        <text className="ct-ex__pinlabel" y="-16">{p.name.split(/[,(&]/)[0].trim()}</text>
+                        <circle className="ct-ex__pinhit" r="24" />
+                        <circle className="ct-ex__pinhalo" r="22" />
+                        <circle className="ct-ex__pindot" r="13" />
+                        <g className="ct-ex__pinicon" transform="translate(-8 -8) scale(.6667)" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">{ICONS[p.cat]}</g>
+                        <text className="ct-ex__pinlabel" y="-22">{p.name.split(/[,(&]/)[0].trim()}</text>
                       </g></g>
                     </g>
                   );
                 })}
                 {/* the homestay */}
-                <g className="ct-ex__home" transform={`translate(${home.x.toFixed(1)} ${home.y.toFixed(1)})`}><g className="ct-ex__pinscale">
-                  <circle className="ct-ex__homepulse" r="14" />
-                  <circle r="11" fill="#0b0a09" stroke="#f2c25f" strokeWidth="2" />
-                  <path d="M40 6a26 26 0 1 0 18 44A22 22 0 0 1 40 6Z" fill="#f2c25f" transform="translate(-7 -7) scale(.22)" />
-                  <text className="ct-ex__homelabel" y="32">Moonlit Homestay</text>
+                <g className="ct-ex__home" transform={`translate(${home.x.toFixed(1)} ${home.y.toFixed(1)})`}><g className="ct-ex__pinscale ct-ex__homescale">
+                  <circle className="ct-ex__homepulse" r="26" />
+                  <circle className="ct-ex__homebase" r="26" />
+                  <image href="/images/ct-logo-emblem.png" x="-33" y="-31" width="66" height="58" preserveAspectRatio="xMidYMid meet" />
+                  <text className="ct-ex__homelabel" y="44">Moonlit Homestay</text>
                 </g></g>
                 {/* compass */}
                 <g className="ct-ex__compass" transform={`translate(${VIEW.w - 48} 48)`}>

@@ -840,3 +840,19 @@ html.ct-nav-hide .nx-header-wrap { transform: translateY(-100%); }
 }
 .ct-ex__pinhit { fill: transparent; pointer-events: all; } .ct-ex__pin.is-dim .ct-ex__pinhit { pointer-events: none; }
 @media (max-width: 899px) { .ct-ex__list { align-items: start; } .ct-ex__btns { margin-top: 0; } }
+
+/* 50 — map: logo as the homestay marker, icon badges for the places */
+.ct-ex__pindot { fill: #e0a43a; stroke: #0b0a09; stroke-width: 2.5; }
+.ct-ex__pin.is-active .ct-ex__pindot { fill: #f5cf7a; r: 13; }
+.ct-ex__pinicon { color: #0b0a09; pointer-events: none; }
+.ct-ex__pinscale { transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
+.ct-ex__pin:hover .ct-ex__pinscale, .ct-ex__pin.is-active .ct-ex__pinscale { transform: scale(1.18); }
+.ct-ex__homebase { fill: #0b0a09; stroke: rgba(242,194,95,.75); stroke-width: 1.5; }
+.ct-ex__homepulse { stroke-width: 1.5; }
+.ct-ex__home image { }
+.ct-ex__homelabel { font-size: 15px; }
+@media (max-width: 899px) {
+  .ct-ex__pinscale { transform: scale(1.35); }
+  .ct-ex__pin:hover .ct-ex__pinscale, .ct-ex__pin.is-active .ct-ex__pinscale { transform: scale(1.6); }
+  .ct-ex__homescale { transform: scale(1.45) !important; }
+}
