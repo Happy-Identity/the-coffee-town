@@ -1,0 +1,255 @@
+'use client';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import siteConfig from '@/site.config';
+import { HOME, CATEGORIES, PLACES, TOWNS, DAYS, MORE_DAYS, directions, project, VIEW, PX_PER_KM } from '@/lib/places';
+
+/*
+  "Explore Chikmagalur" (client request 8 Dec): places to visit around Moonlit Homestay, placed right after the logo
+  at the end of the opening film.
+  - A dark-and-gold map drawn from the real coordinates: the homestay in the middle, distance rings, the Baba Budan
+    hills, and a gold pin for every place. When the section comes into view the rings open out and the pins drop in.
+  - Filter chips (All / Peaks / Waterfalls / Lakes & wildlife / Temples).
+  - Laptop: the map stays in view on the left while the place cards scroll on the right; pointing at a card lights its
+    pin and draws the road line from the homestay. Clicking a pin brings its card into view.
+  - Phone: the map on top, then cards you swipe sideways; the card in the middle lights its pin. Tapping a pin
+    swipes to its card.
+  - Every card has a "Directions" button (Google Maps from the homestay) and an "Ask Sachin" WhatsApp button.
+  - Below: a realistic 2-day plan, best time to visit and how to reach.
+*/
+
+const ICONS = {
+  peak: <path d="M3 19 9.5 8l3.2 5.2L15 10l6 9H3Z" />,
+  falls: <path d="M7 4h10M8 4v6c0 3-2 4-2 7M12 4v13M16 4v6c0 3 2 4 2 7M5 20c2-1.2 4-1.2 7 0s5 1.2 7 0" />,
+  lake: <path d="M3 10c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0M3 15c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0" />,
+  temple: <path d="M12 3v2M9 8h6l-1-3h-4L9 8Zm-2 4h10l-1.5-4h-7L7 12Zm-2 8h14M6 20v-8h12v8M10 20v-4h4v4" />,
+};
+const Icon = ({ cat }) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{ICONS[cat]}</svg>
+);
+const kmLabel = (p) => (p.km ? `${p.approx ? '≈ ' : ''}${p.km} km` : p.near);
+const byId = Object.fromEntries(PLACES.map((p) => [p.id, p]));
+
+// a gentle curve from the homestay to a place (looks like a road on the map)
+const curve = (a, b) => {
+  const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+  const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+  const k = Math.min(60, len * 0.18);
+  return `M${a.x.toFixed(1)} ${a.y.toFixed(1)} Q${(mx - (dy / len) * k).toFixed(1)} ${(my + (dx / len) * k).toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+};
+
+export default function Explore() {
+  const secRef = useRef(null);
+  const listRef = useRef(null);
+  const cardRefs = useRef({});
+  const [cat, setCat] = useState('all');
+  const [active, setActive] = useState(PLACES[0].id);
+  const [inView, setInView] = useState(false);
+
+  const home = useMemo(() => project(HOME.lat, HOME.lng), []);
+  const pts = useMemo(() => Object.fromEntries(PLACES.map((p) => [p.id, project(p.lat, p.lng)])), []);
+  const shown = PLACES.filter((p) => cat === 'all' || p.cat === cat);
+  const wa = (p) => `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(`Hi Sachin, we're staying at Moonlit Homestay and would like to visit ${p.name}. Can you help us plan it?`)}`;
+
+  // play the map intro when the section comes into view
+  useEffect(() => {
+    const el = secRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setInView(true); io.disconnect(); } }, { threshold: 0.15 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // phones: the card in the middle of the swipe row is the active one
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const mq = window.matchMedia('(max-width: 899px)');
+    let io;
+    const setup = () => {
+      if (io) io.disconnect();
+      if (!mq.matches) return;
+      io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.dataset.id); });
+      }, { root: list, threshold: 0.6 });
+      list.querySelectorAll('.ct-ex__card').forEach((c) => io.observe(c));
+    };
+    setup();
+    mq.addEventListener ? mq.addEventListener('change', setup) : mq.addListener(setup);
+    return () => { if (io) io.disconnect(); mq.removeEventListener ? mq.removeEventListener('change', setup) : mq.removeListener(setup); };
+  }, [cat]);
+
+  // keep the active place inside the current filter
+  useEffect(() => {
+    if (!shown.find((p) => p.id === active) && shown[0]) setActive(shown[0].id);
+  }, [cat]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const goTo = (id) => {
+    setActive(id);
+    const card = cardRefs.current[id];
+    const list = listRef.current;
+    if (!card || !list) return;
+    if (window.matchMedia('(max-width: 899px)').matches) {
+      list.scrollTo({ left: card.offsetLeft - (list.clientWidth - card.clientWidth) / 2, behavior: 'smooth' });
+    } else {
+      const y = card.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.35;
+      if (window.__ctLenis) window.__ctLenis.scrollTo(y); else window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+  };
+
+  const a = byId[active];
+  const ap = a && pts[a.id];
+
+  return (
+    <section className={`ct-ex${inView ? ' is-in' : ''}`} ref={secRef} id="explore" aria-labelledby="ct-ex-title">
+      <div className="nx-wrap">
+        <header className="ct-ex__head">
+          <p className="nx-eyebrow">Around Moonlit Homestay</p>
+          <h2 id="ct-ex-title" className="ct-ex__title">Explore <em>Chikmagalur</em> from our doorstep.</h2>
+          <p className="ct-ex__lede">Peaks, waterfalls, lakes and thousand-year-old temples, all within a day trip. Distances are by road from the homestay.</p>
+        </header>
+
+        <div className="ct-ex__chips" role="tablist" aria-label="Filter places">
+          {CATEGORIES.map((c) => (
+            <button key={c.id} type="button" role="tab" aria-selected={cat === c.id} className={`ct-ex__chip${cat === c.id ? ' is-on' : ''}`} onClick={() => setCat(c.id)}>
+              {c.id !== 'all' && <Icon cat={c.id} />}{c.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="ct-ex__grid">
+          {/* ---------- the map ---------- */}
+          <div className="ct-ex__mapwrap">
+            <figure className="ct-ex__map" aria-label="Map of places around Moonlit Homestay">
+              <svg viewBox={`0 0 ${VIEW.w} ${VIEW.h}`} role="img" aria-hidden="true">
+                <defs>
+                  <radialGradient id="ctExGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0" stopColor="#e0a43a" stopOpacity=".22" />
+                    <stop offset="1" stopColor="#e0a43a" stopOpacity="0" />
+                  </radialGradient>
+                  <pattern id="ctExDots" width="22" height="22" patternUnits="userSpaceOnUse">
+                    <circle cx="1.5" cy="1.5" r="1" fill="#f2c25f" opacity=".08" />
+                  </pattern>
+                </defs>
+                <rect width={VIEW.w} height={VIEW.h} fill="url(#ctExDots)" />
+                <circle cx={home.x} cy={home.y} r="230" fill="url(#ctExGlow)" />
+                {/* distance rings (straight-line) */}
+                {[10, 25, 50].map((km, i) => (
+                  <g key={km} className="ct-ex__ring" style={{ '--d': `${i * 0.15}s` }}>
+                    <circle cx={home.x} cy={home.y} r={km * PX_PER_KM} />
+                    <text x={home.x + km * PX_PER_KM * 0.7071 + 4} y={home.y - km * PX_PER_KM * 0.7071 - 4}>{km} km</text>
+                  </g>
+                ))}
+                {/* the Baba Budan hills: a ridge line through the peaks */}
+                <path className="ct-ex__ridge" d={(() => {
+                  const r = [[13.36, 75.67], [13.390972, 75.72139], [13.421, 75.763], [13.47, 75.80], [13.547, 75.758], [13.56, 75.70]].map(([la, ln]) => project(la, ln));
+                  const f = (v) => v.toFixed(0);
+                  // smooth line through the peaks: a quadratic start, then smooth continuations
+                  const mid = { x: (r[0].x + r[1].x) / 2, y: (r[0].y + r[1].y) / 2 };
+                  return `M${f(r[0].x)} ${f(r[0].y)} Q${f(mid.x)} ${f(mid.y + 14)} ${f(r[1].x)} ${f(r[1].y)} ` + r.slice(2).map((q) => `T${f(q.x)} ${f(q.y)}`).join(' ');
+                })()} />
+                {TOWNS.map((t) => { const p = project(t.lat, t.lng); return <text key={t.name} className={`ct-ex__town${t.ridge ? ' is-ridge' : ''}`} x={p.x} y={p.y}>{t.name}</text>; })}
+                {/* route line to the active place */}
+                {ap && <path key={active} className="ct-ex__route" d={curve(home, ap)} pathLength="1" />}
+                {/* pins */}
+                {PLACES.map((p, i) => {
+                  const q = pts[p.id];
+                  const on = cat === 'all' || p.cat === cat;
+                  return (
+                    <g key={p.id} className={`ct-ex__pin${p.id === active ? ' is-active' : ''}${on ? '' : ' is-dim'}`}
+                      transform={`translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})`} style={{ '--d': `${0.5 + i * 0.07}s` }}
+                      onClick={() => on && goTo(p.id)} onMouseEnter={() => on && setActive(p.id)}>
+                      <g className="ct-ex__pinbody"><g className="ct-ex__pinscale">
+                        <circle className="ct-ex__pinhit" r="20" />
+                        <circle className="ct-ex__pinhalo" r="16" />
+                        <circle className="ct-ex__pindot" r="7" />
+                        <text className="ct-ex__pinlabel" y="-16">{p.name.split(/[,(&]/)[0].trim()}</text>
+                      </g></g>
+                    </g>
+                  );
+                })}
+                {/* the homestay */}
+                <g className="ct-ex__home" transform={`translate(${home.x.toFixed(1)} ${home.y.toFixed(1)})`}><g className="ct-ex__pinscale">
+                  <circle className="ct-ex__homepulse" r="14" />
+                  <circle r="11" fill="#0b0a09" stroke="#f2c25f" strokeWidth="2" />
+                  <path d="M40 6a26 26 0 1 0 18 44A22 22 0 0 1 40 6Z" fill="#f2c25f" transform="translate(-7 -7) scale(.22)" />
+                  <text className="ct-ex__homelabel" y="32">Moonlit Homestay</text>
+                </g></g>
+                {/* compass */}
+                <g className="ct-ex__compass" transform={`translate(${VIEW.w - 48} 48)`}>
+                  <circle r="22" />
+                  <path d="M0 -17 5 0 0 17 -5 0Z" />
+                  <text y="-26">N</text>
+                </g>
+              </svg>
+              {a && (
+                <figcaption className="ct-ex__mapcap" aria-live="polite">
+                  <span className="ct-ex__mapcap-ic"><Icon cat={a.cat} /></span>
+                  <span><strong>{a.name}</strong><em>{kmLabel(a)}{a.km ? ' by road' : ''}</em></span>
+                </figcaption>
+              )}
+            </figure>
+          </div>
+
+          {/* ---------- the cards ---------- */}
+          <ol className="ct-ex__list" ref={listRef}>
+            {shown.map((p) => (
+              <li key={p.id} data-id={p.id} ref={(el) => { cardRefs.current[p.id] = el; }}
+                className={`ct-ex__card${p.id === active ? ' is-active' : ''}`}
+                onMouseEnter={() => setActive(p.id)} onFocus={() => setActive(p.id)}>
+                <div className="ct-ex__cardtop">
+                  <span className="ct-ex__ic"><Icon cat={p.cat} /></span>
+                  <span className="ct-ex__km">{kmLabel(p)}</span>
+                </div>
+                <h3 className="ct-ex__name">{p.name}</h3>
+                <p className="ct-ex__text">{p.text}</p>
+                <p className="ct-ex__meta">
+                  <span>{p.time}</span>
+                  {p.tip && <span className="ct-ex__tip">{p.tip}</span>}
+                </p>
+                <div className="ct-ex__btns">
+                  <a className="ct-ex__btn" href={directions(p)} target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z" /><circle cx="12" cy="10" r="2.5" /></svg>
+                    Directions
+                  </a>
+                  <a className="ct-ex__btn ct-ex__btn--ghost" href={wa(p)} target="_blank" rel="noopener noreferrer">Ask Sachin</a>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        {/* ---------- plan, best time, how to reach ---------- */}
+        <div className="ct-ex__plan">
+          <div className="ct-ex__days">
+            <h3 className="ct-ex__h3">Two easy days from the homestay</h3>
+            {DAYS.map((d) => (
+              <div className="ct-ex__day" key={d.label}>
+                <p className="ct-ex__dayhead"><span>{d.label}</span>{d.title}<em>{d.km}</em></p>
+                <ol className="ct-ex__stops">
+                  <li className="is-home">Moonlit Homestay</li>
+                  {d.stops.map((id) => (
+                    <li key={id}><button type="button" onClick={() => { setCat('all'); setTimeout(() => goTo(id), 30); }}>{byId[id].name.split(/[,(]/)[0].trim()}</button></li>
+                  ))}
+                  <li className="is-home">{d.end}</li>
+                </ol>
+              </div>
+            ))}
+            <p className="ct-ex__more">{MORE_DAYS}</p>
+          </div>
+          <div className="ct-ex__facts">
+            <div className="ct-ex__fact">
+              <h3 className="ct-ex__h3">Best time to visit</h3>
+              <p><strong>September to March:</strong> cool, clear days for the peaks and long drives.</p>
+              <p><strong>June to September:</strong> the monsoon, when the waterfalls are at their fullest. Some hill roads close on red-alert days.</p>
+            </div>
+            <div className="ct-ex__fact">
+              <h3 className="ct-ex__h3">Good to know</h3>
+              <p>Mullayanagiri and Baba Budangiri need an <a href="https://chikkamagaluru.nic.in/en/tourism/" target="_blank" rel="noopener noreferrer">online booking</a> before you drive up. We are happy to help you book.</p>
+              <p>Chikkamagaluru town ≈ 10 km · Mangaluru airport ≈ 148 km · Bengaluru ≈ 260 km by road.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
