@@ -13,7 +13,7 @@ import { HOME, CATEGORIES, PLACES, TOWNS, DAYS, MORE_DAYS, directions, project, 
     pin and draws the road line from the homestay. Clicking a pin brings its card into view.
   - Phone: the map on top, then cards you swipe sideways; the card in the middle lights its pin. Tapping a pin
     swipes to its card.
-  - Every card has a "Directions" button (Google Maps from the homestay) and an "Ask Sachin" WhatsApp button.
+  - Every card has a "Directions" button (Google Maps from the homestay) and a "Plan this trip" WhatsApp button.
   - Below: a realistic 2-day plan, best time to visit and how to reach.
 */
 
@@ -53,7 +53,7 @@ export default function Explore() {
   const home = useMemo(() => project(HOME.lat, HOME.lng), []);
   const pts = useMemo(() => Object.fromEntries(PLACES.map((p) => [p.id, project(p.lat, p.lng)])), []);
   const shown = PLACES.filter((p) => cat === 'all' || p.cat === cat);
-  const wa = (p) => `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(`Hi Sachin, we're staying at Moonlit Homestay and would like to visit ${p.name}. Can you help us plan it?`)}`;
+  const wa = (p) => `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(`Hello, we'd like to visit ${p.name} during our stay at Moonlit Homestay. Could you help us plan it?`)}`;
 
   // play the map intro when the section comes into view
   useEffect(() => {
@@ -271,7 +271,10 @@ export default function Explore() {
                     <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z" /><circle cx="12" cy="10" r="2.5" /></svg>
                     Directions
                   </a>
-                  <a className="ct-ex__btn ct-ex__btn--ghost" href={wa(p)} target="_blank" rel="noopener noreferrer">Ask Sachin</a>
+                  <a className="ct-ex__btn ct-ex__btn--ghost" href={wa(p)} target="_blank" rel="noopener noreferrer" aria-label={`Plan a trip to ${p.name} on WhatsApp`}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+                    Plan this trip
+                  </a>
                 </div>
               </li>
             ))}
