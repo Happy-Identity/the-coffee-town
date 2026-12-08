@@ -990,3 +990,4 @@ html.ct-nav-hide .nx-header-wrap { transform: translateY(-100%); }
 .ct-sv { height: 420vh; }
 @media (max-aspect-ratio: 4/5) { .ct-sv { height: 300vh; } }
 @media (max-width: 749px) { .ct-say { height: 180vh; } .ct-reveal { height: 230vh !important; } }
+.ct-signoff.is-typed .ct-signoff__rule { transition-duration: 1s; transition-delay: 0s; }

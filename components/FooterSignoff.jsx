@@ -12,8 +12,8 @@ import { useEffect, useRef, useState } from 'react';
 const PLAIN = 'A peaceful stay, delicious homemade food and beautiful memories in the heart of ';
 const GOLD = 'Chikmagalur.';
 const FULL = PLAIN + GOLD;
-const START_MS = 700;  // after the moon appears
-const CHAR_MS = 42;    // typing speed
+const START_MS = 350;  // after the moon appears
+const CHAR_MS = 24;    // typing speed (ms per letter)
 
 export default function FooterSignoff() {
   const ref = useRef(null);
@@ -37,17 +37,17 @@ export default function FooterSignoff() {
     el && el.classList.add('is-in');
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) { setN(FULL.length); el && el.classList.add('is-typed'); return; }
-    let i = 0, timer = 0;
-    const tick = () => {
-      i += 1;
-      setN(i);
+    // smooth typing: driven by the screen's own refresh (requestAnimationFrame), so letters appear at an even pace
+    let raf = 0, t0 = 0, last = -1;
+    const tick = (now) => {
+      if (!t0) t0 = now + START_MS;
+      const i = Math.max(0, Math.min(FULL.length, Math.floor((now - t0) / CHAR_MS)));
+      if (i !== last) { last = i; setN(i); }
       if (i >= FULL.length) { el && el.classList.add('is-typed'); return; }
-      // a short pause after commas feels like real typing
-      const ch = FULL[i - 1];
-      timer = setTimeout(tick, ch === ',' ? CHAR_MS * 6 : CHAR_MS);
+      raf = requestAnimationFrame(tick);
     };
-    timer = setTimeout(tick, START_MS);
-    return () => clearTimeout(timer);
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
   }, [inView]);
 
   const plainShown = PLAIN.slice(0, Math.min(n, PLAIN.length));

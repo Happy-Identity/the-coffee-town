@@ -186,7 +186,7 @@
 /* Rooms track (pinned, scrubbed by vertical scroll) */
 .nx-rooms { position: relative; }
 .nx-rooms__runway { height: var(--runway, 300vh); }
-.nx-rooms__stage { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+.nx-rooms__stage { position: sticky; top: 0; height: 100svh; height: 100lvh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
 .nx-rooms__row { display: grid; grid-template-columns: 400px 1fr; gap: 72px; align-items: center; padding-left: max(var(--nx-gutter), calc((100vw - var(--nx-max)) / 2)); }
 .nx-rooms__intro { display: grid; gap: 30px; justify-items: start; }
 .nx-rooms__viewport { overflow: hidden; }
@@ -226,7 +226,7 @@
 
 /* Experience selector (chapter scroll) */
 .nx-exp__runway { height: var(--runway, 320vh); }
-.nx-exp__stage { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; }
+.nx-exp__stage { position: sticky; top: 0; height: 100svh; height: 100lvh; display: flex; align-items: center; }
 .nx-exp__grid { display: grid; grid-template-columns: 588px 1fr; gap: 72px; align-items: center; }
 .nx-exp__photos { position: relative; aspect-ratio: 588 / 704; overflow: hidden; }
 .nx-exp__photo { position: absolute; inset: 0; opacity: 0; transition: opacity .9s var(--nx-ease); }
