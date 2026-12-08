@@ -56,9 +56,10 @@ export default function Explore() {
 
   // play the map intro when the section comes into view
   useEffect(() => {
-    const el = secRef.current;
+    // start when the map itself is on screen (the section is very tall, so a share of the section is not reliable)
+    const el = secRef.current && secRef.current.querySelector('.ct-ex__map');
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setInView(true); io.disconnect(); } }, { threshold: 0.15 });
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setInView(true); io.disconnect(); } }, { threshold: 0.2 });
     io.observe(el);
     return () => io.disconnect();
   }, []);
