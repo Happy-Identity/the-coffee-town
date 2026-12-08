@@ -915,3 +915,25 @@ html.ct-nav-hide .nx-header-wrap { transform: translateY(-100%); }
 @media (max-width: 899px) {
   .ct-ex__pinscale, .ct-ex__pin:hover .ct-ex__pinscale, .ct-ex__pin.is-active .ct-ex__pinscale { transform: scale(var(--z, 1)); }
 }
+
+/* 53 — simple filters on phones: five buttons that all fit on screen; a swipe hint above the cards */
+.ct-ex__chipshort, .ct-ex__swipe { display: none; }
+.ct-ex__chip:first-child svg { display: none; }
+.ct-ex__chipcount { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px;
+  background: rgba(242,194,95,.16); color: #f2c25f; font: 600 10px/1 var(--nx-sans); letter-spacing: 0; }
+.ct-ex__chip.is-on .ct-ex__chipcount { background: rgba(11,10,9,.18); color: #0b0a09; }
+@media (max-width: 899px) {
+  .ct-ex__chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; overflow: visible; margin-left: 0; margin-right: 0; padding: 0; }
+  .ct-ex__chip { position: relative; flex-direction: column; justify-content: center; gap: 6px; padding: 12px 2px 10px; border-radius: 14px; min-height: 66px;
+    font: 600 11px/1 var(--nx-sans); letter-spacing: .04em; text-transform: none; }
+  .ct-ex__chip svg, .ct-ex__chip:first-child svg { display: block; width: 22px; height: 22px; }
+  .ct-ex__chipfull { display: none; }
+  .ct-ex__chipshort { display: block; font-size: 12px; }
+  .ct-ex__chipcount { position: absolute; top: -7px; right: -4px; min-width: 18px; height: 18px; font-size: 10px; background: #1b1812; border: 1px solid rgba(242,194,95,.5); }
+  .ct-ex__chip.is-on .ct-ex__chipcount { background: #0b0a09; color: #f2c25f; border-color: #e0a43a; }
+  .ct-ex__swipe { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin: 14px 0 -4px; color: #f2c25f;
+    font: 600 11px/1 var(--nx-sans); letter-spacing: .14em; text-transform: uppercase; }
+  .ct-ex__swipe svg { width: 18px; height: 18px; animation: ct-ex-nudge 1.4s ease-in-out infinite; }
+  @keyframes ct-ex-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
+}
+@media (max-width: 360px) { .ct-ex__chipshort { font-size: 11px; } .ct-ex__chips { gap: 6px; } }

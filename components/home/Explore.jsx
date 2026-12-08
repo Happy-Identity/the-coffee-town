@@ -22,6 +22,7 @@ const ICONS = {
   falls: <path d="M7 4h10M8 4v6c0 3-2 4-2 7M12 4v13M16 4v6c0 3 2 4 2 7M5 20c2-1.2 4-1.2 7 0s5 1.2 7 0" />,
   lake: <path d="M3 10c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0M3 15c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0" />,
   temple: <path d="M12 3v2M9 8h6l-1-3h-4L9 8Zm-2 4h10l-1.5-4h-7L7 12Zm-2 8h14M6 20v-8h12v8M10 20v-4h4v4" />,
+  all: <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11ZM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" />,
 };
 const Icon = ({ cat }) => (
   <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{ICONS[cat]}</svg>
@@ -156,7 +157,10 @@ export default function Explore() {
         <div className="ct-ex__chips" role="tablist" aria-label="Filter places">
           {CATEGORIES.map((c) => (
             <button key={c.id} type="button" role="tab" aria-selected={cat === c.id} className={`ct-ex__chip${cat === c.id ? ' is-on' : ''}`} onClick={() => setCat(c.id)}>
-              {c.id !== 'all' && <Icon cat={c.id} />}{c.label}
+              <Icon cat={c.id} />
+              <span className="ct-ex__chipfull">{c.label}</span>
+              <span className="ct-ex__chipshort">{c.short}</span>
+              <span className="ct-ex__chipcount">{c.id === 'all' ? PLACES.length : PLACES.filter((p) => p.cat === c.id).length}</span>
             </button>
           ))}
         </div>
@@ -243,6 +247,10 @@ export default function Explore() {
           </div>
 
           {/* ---------- the cards ---------- */}
+          <p className="ct-ex__swipe" aria-hidden="true">
+            <span>Swipe to see more</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </p>
           <ol className="ct-ex__list" ref={listRef}>
             {shown.map((p) => (
               <li key={p.id} data-id={p.id} ref={(el) => { cardRefs.current[p.id] = el; }}
