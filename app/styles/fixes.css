@@ -892,3 +892,26 @@ html.ct-nav-hide .nx-header-wrap { transform: translateY(-100%); }
   .ct-ex__town { font-size: calc(15px * var(--z, 1)); }
   .ct-ex__town.is-ridge { font-size: calc(11px * var(--z, 1)); }
 }
+
+/* 52 — calmer map: small gold dots; only the active (or pointed-at) place grows into an icon badge with its name.
+   Everything is visible from the start; the drop-in plays as an extra when the map comes into view. */
+.ct-ex__pinbody, .ct-ex__ring circle, .ct-ex__ring text, .ct-ex__ridge { opacity: 1; transform: none; transition: none; }
+.ct-ex.is-in .ct-ex__pinbody { animation: ct-ex-drop .8s cubic-bezier(.34,1.56,.64,1) var(--d) both; }
+.ct-ex.is-in .ct-ex__ring circle { animation: ct-ex-ring 1.6s cubic-bezier(.22,.61,.36,1) var(--d) both; }
+.ct-ex.is-in .ct-ex__ridge { animation: ct-ex-fade 1.5s ease .4s both; }
+@keyframes ct-ex-drop { from { opacity: 0; transform: translateY(-22px); } to { opacity: 1; transform: none; } }
+@keyframes ct-ex-ring { from { opacity: 0; transform: scale(.25); } to { opacity: 1; transform: none; } }
+@keyframes ct-ex-fade { from { opacity: 0; } to { opacity: 1; } }
+.ct-ex__pin.is-dim .ct-ex__pinbody { opacity: .18 !important; animation: none; }
+.ct-ex__pindot, .ct-ex__pin.is-active .ct-ex__pindot { r: 13; }
+.ct-ex__pindot { fill: #e0a43a; stroke: #0b0a09; stroke-width: 3; filter: drop-shadow(0 0 6px rgba(242,194,95,.45)); }
+.ct-ex__badge { transform: scale(.42); transition: transform .45s cubic-bezier(.34,1.56,.64,1); }
+.ct-ex__pinicon { opacity: 0; transition: opacity .25s ease; }
+.ct-ex__pin:hover .ct-ex__badge, .ct-ex__pin.is-active .ct-ex__badge { transform: scale(1); }
+.ct-ex__pin:hover .ct-ex__pinicon, .ct-ex__pin.is-active .ct-ex__pinicon { opacity: 1; transition-delay: .08s; }
+.ct-ex__pin.is-active .ct-ex__pindot { fill: #f5cf7a; }
+.ct-ex__pinhalo { r: 20; }
+.ct-ex__pinscale, .ct-ex__pin:hover .ct-ex__pinscale, .ct-ex__pin.is-active .ct-ex__pinscale { transform: none; }
+@media (max-width: 899px) {
+  .ct-ex__pinscale, .ct-ex__pin:hover .ct-ex__pinscale, .ct-ex__pin.is-active .ct-ex__pinscale { transform: scale(var(--z, 1)); }
+}

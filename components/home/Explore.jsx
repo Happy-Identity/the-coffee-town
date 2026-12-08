@@ -206,8 +206,10 @@ export default function Explore() {
                       <g className="ct-ex__pinbody"><g className="ct-ex__pinscale">
                         <circle className="ct-ex__pinhit" r="24" />
                         <circle className="ct-ex__pinhalo" r="22" />
-                        <circle className="ct-ex__pindot" r="13" />
-                        <g className="ct-ex__pinicon" transform="translate(-8 -8) scale(.6667)" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">{ICONS[p.cat]}</g>
+                        <g className="ct-ex__badge">
+                          <circle className="ct-ex__pindot" r="13" />
+                          <g className="ct-ex__pinicon" transform="translate(-8 -8) scale(.6667)" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">{ICONS[p.cat]}</g>
+                        </g>
                         <text className="ct-ex__pinlabel" y="-22">{p.short || p.name}</text>
                       </g></g>
                     </g>
