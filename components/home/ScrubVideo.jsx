@@ -23,6 +23,8 @@ export default function ScrubVideo() {
   const vidRef = useRef(null);
   const capRefs = useRef([]);
   const finRef = useRef(null);
+  const dayRef = useRef(null);   // phones: two real photos crossfade instead of the video (much lighter, follows the finger)
+  const nightRef = useRef(null);
   const brandShadeRef = useRef(null); // dark shade behind 'Moonlit Homestay', fades with the first caption
 
   useEffect(() => {
@@ -33,8 +35,12 @@ export default function ScrubVideo() {
     // phones get the tall version so the building is not cut off at the sides
     // any screen narrower than it is wide (phones, narrow windows) gets the tall version; switches live on resize
     const mq = window.matchMedia('(max-aspect-ratio: 1/1)');
+    let photo = false;
     const pick = () => {
-      const want = mq.matches ? SRC_PHONE : SRC;
+      photo = mq.matches;
+      sec.classList.toggle('is-photo', photo);
+      if (photo) { if (vid.getAttribute('src')) { vid.removeAttribute('src'); vid.load(); } return; }
+      const want = SRC;
       if (vid.getAttribute('src') === want) return;
       const keep = vid.currentTime || 0;
       vid.setAttribute('src', want);
@@ -44,9 +50,11 @@ export default function ScrubVideo() {
     pick();
     if (mq.addEventListener) mq.addEventListener('change', pick); else mq.addListener(pick);
     // some phones (iPhone) only load a video once it has been asked to play: start it and pause straight away
-    const p0 = vid.play();
-    if (p0 && p0.then) p0.then(() => vid.pause()).catch(() => {});
-    else vid.pause();
+    if (!photo) {
+      const p0 = vid.play();
+      if (p0 && p0.then) p0.then(() => vid.pause()).catch(() => {});
+      else vid.pause();
+    }
     const clamp = (v) => Math.min(1, Math.max(0, v));
     const ease = (t) => t * t * (3 - 2 * t);
 
@@ -89,9 +97,17 @@ export default function ScrubVideo() {
       const p = progress();
       target = clamp(p / FILM_END) * D;
       overlays(p);
+      if (photo) {
+        const f = clamp(p / FILM_END);
+        const n = ease(clamp((f - 0.3) / 0.3)); // day → night
+        const z = (1 + 0.08 * f).toFixed(4);
+        if (nightRef.current) nightRef.current.style.opacity = n.toFixed(3);
+        if (dayRef.current) dayRef.current.style.transform = `scale(${z})`;
+        if (nightRef.current) nightRef.current.style.transform = `scale(${z})`;
+      }
       const r = sec.getBoundingClientRect();
       document.documentElement.classList.toggle('ct-on-film', r.top <= 1 && r.bottom > window.innerHeight * 0.6);
-      if (!raf) raf = requestAnimationFrame(loop);
+      if (!raf && !photo) raf = requestAnimationFrame(loop);
     };
 
     vid.addEventListener('loadedmetadata', update);
@@ -114,6 +130,8 @@ export default function ScrubVideo() {
     <section className="ct-sv" ref={secRef} id="top" aria-label="The Coffee Town: a journey through the estate">
       <div className="ct-sv__stage">
         <video className="ct-sv__video" ref={vidRef} muted playsInline preload="auto" aria-hidden="true" />
+        <img className="ct-sv__photo" ref={dayRef} src="/images/hero-day-m.jpg" alt="" aria-hidden="true" decoding="async" />
+        <img className="ct-sv__photo" ref={nightRef} src="/images/hero-night-m.jpg" alt="" aria-hidden="true" decoding="async" style={{ opacity: 0 }} />
         <div className="ct-vs__shade" aria-hidden="true" />
         <div className="ct-sv__brandshade" ref={brandShadeRef} aria-hidden="true" />
 

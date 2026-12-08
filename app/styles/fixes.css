@@ -981,3 +981,12 @@ html.ct-nav-hide .nx-header-wrap { transform: translateY(-100%); }
 .ct-ex__plan { grid-template-columns: 1fr; }
 .ct-ex__facts { grid-template-columns: 1fr 1fr; gap: clamp(16px, 2vw, 24px); }
 @media (max-width: 899px) { .ct-ex__facts { grid-template-columns: 1fr; } }
+
+/* 57 — lighter, shorter opening on phones: two real photos crossfade (no video seeking), and less scrolling everywhere */
+.ct-sv__photo { display: none; }
+.ct-sv.is-photo .ct-sv__video { display: none; }
+.ct-sv.is-photo .ct-sv__photo { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%;
+  will-change: transform, opacity; transform-origin: 50% 60%; }
+.ct-sv { height: 420vh; }
+@media (max-aspect-ratio: 4/5) { .ct-sv { height: 300vh; } }
+@media (max-width: 749px) { .ct-say { height: 180vh; } .ct-reveal { height: 230vh !important; } }
