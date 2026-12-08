@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import siteConfig from '@/site.config';
-import { HOME, CATEGORIES, PLACES, TOWNS, DAYS, MORE_DAYS, directions, project, VIEW, PX_PER_KM } from '@/lib/places';
+import { HOME, CATEGORIES, PLACES, TOWNS, directions, project, VIEW, PX_PER_KM } from '@/lib/places';
 
 /*
   "Explore Chikmagalur" (client request 8 Dec): places to visit around Moonlit Homestay, placed right after the logo
@@ -14,7 +14,7 @@ import { HOME, CATEGORIES, PLACES, TOWNS, DAYS, MORE_DAYS, directions, project, 
   - Phone: the map on top, then cards you swipe sideways; the card in the middle lights its pin. Tapping a pin
     swipes to its card.
   - Every card has a "Directions" button (Google Maps from the homestay) and a "Plan this trip" WhatsApp button.
-  - Below: a realistic 2-day plan, best time to visit and how to reach.
+  - Below: best time to visit and good-to-know (the 2-day plan was removed at the client's request, 8 Dec).
 */
 
 const ICONS = {
@@ -283,22 +283,6 @@ export default function Explore() {
 
         {/* ---------- plan, best time, how to reach ---------- */}
         <div className="ct-ex__plan">
-          <div className="ct-ex__days">
-            <h3 className="ct-ex__h3">Two easy days from the homestay</h3>
-            {DAYS.map((d) => (
-              <div className="ct-ex__day" key={d.label}>
-                <p className="ct-ex__dayhead"><span>{d.label}</span>{d.title}<em>{d.km}</em></p>
-                <ol className="ct-ex__stops">
-                  <li className="is-home">Moonlit Homestay</li>
-                  {d.stops.map((id) => (
-                    <li key={id}><button type="button" onClick={() => { setCat('all'); setTimeout(() => goTo(id), 30); }}>{byId[id].name.split(/[,(]/)[0].trim()}</button></li>
-                  ))}
-                  <li className="is-home">{d.end}</li>
-                </ol>
-              </div>
-            ))}
-            <p className="ct-ex__more">{MORE_DAYS}</p>
-          </div>
           <div className="ct-ex__facts">
             <div className="ct-ex__fact">
               <h3 className="ct-ex__h3">Best time to visit</h3>

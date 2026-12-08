@@ -977,3 +977,7 @@ html.ct-nav-hide .nx-header-wrap { transform: translateY(-100%); }
   .ct-ex__chip svg { width: 15px; height: 15px; }
 }
 @media (max-width: 370px) { .ct-ex__chip, .ct-ex__chip.is-on { padding: 9px 11px; font-size: 12.5px; } .ct-ex__chips { gap: 7px 6px; } }
+/* 56 — 2-day plan removed: the two info boxes sit side by side */
+.ct-ex__plan { grid-template-columns: 1fr; }
+.ct-ex__facts { grid-template-columns: 1fr 1fr; gap: clamp(16px, 2vw, 24px); }
+@media (max-width: 899px) { .ct-ex__facts { grid-template-columns: 1fr; } }
