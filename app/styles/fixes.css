@@ -954,3 +954,26 @@ html.ct-nav-hide .nx-header-wrap { transform: translateY(-100%); }
   .ct-ex__chip.is-on::after { transform: scaleX(1); }
 }
 @media (max-width: 899px) { .ct-ex__chip, .ct-ex__chip.is-on { letter-spacing: .11em; } } @media (max-width: 370px) { .ct-ex__chip, .ct-ex__chip.is-on { letter-spacing: .06em; } .ct-ex__chipshort { font-size: 9.5px; } }
+
+/* 55 — phone filters, option C chosen by the client: gold outline pills with icon + full name, wrapping onto two rows */
+@media (max-width: 899px) {
+  .ct-ex__chips { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; border: 0; overflow: visible; margin-left: 0; margin-right: 0; }
+  .ct-ex__chip, .ct-ex__chip.is-on { flex: 0 0 auto; flex-direction: row; gap: 8px; min-height: 0; padding: 11px 16px; border-radius: 999px;
+    border: 1px solid rgba(242,194,95,.4); background: transparent; color: #f6f1e8; font: 500 14px/1 var(--nx-sans); letter-spacing: .01em; text-transform: none; }
+  .ct-ex__chip + .ct-ex__chip { border-left: 1px solid rgba(242,194,95,.4); }
+  .ct-ex__chip::after { display: none; }
+  .ct-ex__chip svg, .ct-ex__chip:first-child svg { width: 17px; height: 17px; color: #f2c25f; stroke-width: 1.6; filter: none; transform: none; }
+  .ct-ex__chip:first-child svg { display: none; }
+  .ct-ex__chipfull { display: inline; }
+  .ct-ex__chipshort { display: none; }
+  .ct-ex__chip.is-on { background: #e0a43a; border-color: #e0a43a; color: #0b0a09; font-weight: 600; }
+  .ct-ex__chip.is-on + .ct-ex__chip { border-left-color: rgba(242,194,95,.4); }
+  .ct-ex__chip.is-on svg { color: #0b0a09; filter: none; }
+}
+@media (max-width: 370px) { .ct-ex__chip, .ct-ex__chip.is-on { padding: 10px 13px; font-size: 13px; gap: 6px; } }
+@media (max-width: 899px) {
+  .ct-ex__chips { gap: 8px 7px; }
+  .ct-ex__chip, .ct-ex__chip.is-on { padding: 10px 13px; font-size: 13.5px; gap: 6px; }
+  .ct-ex__chip svg { width: 15px; height: 15px; }
+}
+@media (max-width: 370px) { .ct-ex__chip, .ct-ex__chip.is-on { padding: 9px 11px; font-size: 12.5px; } .ct-ex__chips { gap: 7px 6px; } }
