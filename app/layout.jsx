@@ -18,7 +18,7 @@ export const viewport = { width: 'device-width', initialScale: 1, viewportFit: '
 // Same start-up script as the Shopify theme (snippets/nx-head.liquid)
 const headScript = "document.documentElement.classList.add('nx-js');\n  try { if (sessionStorage.getItem('nx-arrival')) { document.documentElement.classList.add('nx-arrival'); sessionStorage.removeItem('nx-arrival'); } } catch (e) {}";
 const waScript = 'window.nxWA = ' + JSON.stringify({ n: siteConfig.whatsapp.replace(/\D/g, ''), m: siteConfig.whatsappMessage }) +
-  '; window.siteConfig = ' + JSON.stringify({ email: siteConfig.email, formspreeId: siteConfig.formspreeId }) + ';';
+  '; window.siteConfig = ' + JSON.stringify({ email: siteConfig.email, formspreeId: siteConfig.formspreeId, googleSheetUrl: siteConfig.googleSheetUrl || '' }) + ';';
 
 export default function RootLayout({ children }) {
   return (

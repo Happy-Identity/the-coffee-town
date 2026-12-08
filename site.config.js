@@ -21,5 +21,9 @@ const siteConfig = {
   // Optional: a free Formspree form ID (https://formspree.io), e.g. "xyzabcd".
   // When set, the enquiry form and the email sign-ups are emailed to you automatically.
   formspreeId: '',
+
+  // Google Sheet web app link (see docs/google-sheet-form/STEPS.md). When set, "Notify me" and newsletter
+  // sign-ups are saved to the Google Sheet and an email alert is sent. Looks like https://script.google.com/macros/s/.../exec
+  googleSheetUrl: '',
 };
 export default siteConfig;

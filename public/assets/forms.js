@@ -28,6 +28,16 @@
           .then(() => done(form, ok), () => done(form, ok));
         return;
       }
+      // Google Sheet (set googleSheetUrl in site.config.js): sign-ups are saved to the sheet and emailed to the homestay
+      if (cfg.googleSheetUrl && form.id !== 'NxEnquiry') {
+        const body = new URLSearchParams();
+        body.append('email', String(data.get('contact[email]') || '').trim());
+        body.append('form', form.id === 'NxNotify' ? 'Coffee powder - notify me' : 'Newsletter');
+        body.append('page', location.href);
+        fetch(cfg.googleSheetUrl, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
+        done(form, form.id === 'NxNotify' ? 'Thank you! We will let you know as soon as our coffee is ready.' : 'Thank you! You are on our list.');
+        return;
+      }
       // No Formspree: "Notify me" and newsletter sign-ups go to the homestay's WhatsApp (reliable, nothing to set up)
       const waNum = String((window.nxWA && window.nxWA.n) || cfg.whatsapp || '').replace(/\D/g, '');
       if (waNum && form.id !== 'NxEnquiry') {
