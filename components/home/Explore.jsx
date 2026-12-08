@@ -291,7 +291,7 @@ export default function Explore() {
             </div>
             <div className="ct-ex__fact">
               <h3 className="ct-ex__h3">Good to know</h3>
-              <p>Mullayanagiri and Baba Budangiri need an <a href="https://chikkamagaluru.nic.in/en/tourism/" target="_blank" rel="noopener noreferrer">online booking</a> before you drive up. We are happy to help you book.</p>
+              <p>Mullayanagiri and Datta Peeta (Baba Budangiri) need an <a href="https://chikkamagaluru.nic.in/en/tourism/" target="_blank" rel="noopener noreferrer">online booking</a> before you drive up. We are happy to help you book.</p>
               <p>Chikkamagaluru town ≈ 10 km · Mangaluru airport ≈ 148 km · Bengaluru ≈ 260 km by road.</p>
             </div>
           </div>
