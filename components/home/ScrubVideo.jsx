@@ -7,7 +7,8 @@ import { useEffect, useRef } from 'react';
   video simply shows the moment that matches the scroll position: scroll down → it moves forward,
   scroll up → it rewinds, stop → it stops. The video is encoded with every frame stored complete
   (all keyframes), so jumping to any moment is instant and smooth.
-  Scenes (client update 7 Dec): the house by day → the same house at night → coffee cherries (coffee powder coming soon)
+  Scenes (client update 8 Dec): the house by day → the same house at night → our golden emblem. The coffee powder
+  scene moved out of the film to the coffee card after "Our story" (StackCards). Earlier: day → night → coffee cherries
   → our golden emblem. The misty plantation and sunrise hills scenes were removed at the client's request.
 */
 const SRC = '/assets/ct-estate-scrub.mp4';
@@ -15,7 +16,7 @@ const SRC_PHONE = '/assets/ct-estate-scrub-m.mp4'; // tall version: the whole bu
 const D = 9.95;         // video length (s)
 const FILM_END = 0.84;  // the video plays over this share of the scroll; the emblem finale uses the rest
 // captions: [start, end] in scroll progress
-const CAPS = [[0, 0.16], [0.25, 0.44], [0.5, 0.84]];
+const CAPS = [[0, 0.3], [0.44, 0.84]];
 
 export default function ScrubVideo() {
   const secRef = useRef(null);
@@ -126,12 +127,6 @@ export default function ScrubVideo() {
           <p className="nx-eyebrow">Evenings at the homestay</p>
           <h2 className="nx-display">Golden evenings, <em>moonlit nights.</em></h2>
         </div>
-        <div className="ct-sv__cap" ref={cap(2)}>
-          <p className="nx-eyebrow">Estate coffee powder <span className="ct-soon">Coming soon</span></p>
-          <h2 className="nx-display">Grown on our estate, <em>soon in your cup.</em></h2>
-          <blockquote className="ct-coffee-quote ct-film-quote">“From the best plants to your best mornings and evenings.”</blockquote>
-        </div>
-
         <div className="ct-vs__finale" ref={finRef}>
           <div className="ct-pj__layer ct-sf__emblem">
             <img className="ct-sf__emblem-bg" src="/images/ct-scene-emblem.webp" alt="" aria-hidden="true" />

@@ -200,3 +200,4 @@
   .ct-scene--stay .ct-scene__shade { background: linear-gradient(180deg, rgba(11,10,9,.15) 0%, rgba(11,10,9,0) 18%, rgba(11,10,9,.35) 42%, rgba(11,10,9,.88) 70%, rgba(11,10,9,.95) 100%) !important; }
 }
 @keyframes ct-stay-drift { from { transform: scale(1); } to { transform: scale(1.1); } }
+.ct-scene__quote--top { margin-bottom: -4px !important; } @media (max-width: 749px) { .ct-scene__quote--top { font-size: 16px; } }
