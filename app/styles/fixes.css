@@ -991,3 +991,11 @@ html.ct-nav-hide .nx-header-wrap { transform: translateY(-100%); }
 @media (max-aspect-ratio: 4/5) { .ct-sv { height: 300vh; } }
 @media (max-width: 749px) { .ct-say { height: 180vh; } .ct-reveal { height: 230vh !important; } }
 .ct-signoff.is-typed .ct-signoff__rule { transition-duration: 1s; transition-delay: 0s; }
+/* 58 — phone place cards: all the same height, badges + buttons lined up at the bottom */
+@media (max-width: 899px) {
+  .ct-ex__list { align-items: stretch !important; }
+  .ct-ex__card { display: flex; flex-direction: column; height: auto; }
+  .ct-ex__text { margin-bottom: 16px; }
+  .ct-ex__card .ct-ex__meta { margin-top: auto !important; }
+  .ct-ex__btns { margin-top: 0 !important; }
+}
