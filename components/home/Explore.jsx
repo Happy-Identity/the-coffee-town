@@ -44,6 +44,10 @@ export default function Explore() {
   const [cat, setCat] = useState('all');
   const [active, setActive] = useState(PLACES[0].id);
   const [inView, setInView] = useState(false);
+  const [isPhone, setIsPhone] = useState(false);
+  const [showAll, setShowAll] = useState(false);
+  const svgRef = useRef(null);
+  const vbRef = useRef([0, 0, VIEW.w, VIEW.h]);
 
   const home = useMemo(() => project(HOME.lat, HOME.lng), []);
   const pts = useMemo(() => Object.fromEntries(PLACES.map((p) => [p.id, project(p.lat, p.lng)])), []);
@@ -69,7 +73,7 @@ export default function Explore() {
       if (io) io.disconnect();
       if (!mq.matches) return;
       io = new IntersectionObserver((entries) => {
-        entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.dataset.id); });
+        entries.forEach((e) => { if (e.isIntersecting) { setActive(e.target.dataset.id); setShowAll(false); } });
       }, { root: list, threshold: 0.6 });
       list.querySelectorAll('.ct-ex__card').forEach((c) => io.observe(c));
     };
@@ -82,6 +86,46 @@ export default function Explore() {
   useEffect(() => {
     if (!shown.find((p) => p.id === active) && shown[0]) setActive(shown[0].id);
   }, [cat]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // phones: the map zooms to show the homestay and the place you are looking at (tween the SVG viewBox)
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 899px)');
+    const on = () => setIsPhone(mq.matches);
+    on();
+    mq.addEventListener ? mq.addEventListener('change', on) : mq.addListener(on);
+    return () => { mq.removeEventListener ? mq.removeEventListener('change', on) : mq.removeListener(on); };
+  }, []);
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg) return;
+    const R = 0.82; // map height / width on phones
+    let target;
+    if (!isPhone) target = [0, 0, VIEW.w, VIEW.h];
+    else {
+      const q = showAll ? null : pts[active];
+      const xs = q ? [home.x, q.x] : [0, VIEW.w], ys = q ? [home.y, q.y] : [0, VIEW.h];
+      const dx = Math.max(...xs) - Math.min(...xs), dy = Math.max(...ys) - Math.min(...ys);
+      // leave room around both points so pins and long names never touch the edges
+      let w = q ? Math.max(dx * 1.9, (dy * 1.9) / R, 380) : VIEW.w + 20;
+      let h = w * R;
+      const cx = (Math.max(...xs) + Math.min(...xs)) / 2, cy = (Math.max(...ys) + Math.min(...ys)) / 2;
+      target = [cx - w / 2, cy - h / 2, w, h];
+    }
+    const from = vbRef.current.slice();
+    const t0 = performance.now(), dur = isPhone ? 750 : 0;
+    let raf = 0;
+    const ease = (t) => 1 - Math.pow(1 - t, 3);
+    const step = (now) => {
+      const t = dur ? Math.min(1, (now - t0) / dur) : 1;
+      const v = from.map((f, i) => f + (target[i] - f) * ease(t));
+      vbRef.current = v;
+      svg.setAttribute('viewBox', v.map((n) => n.toFixed(1)).join(' '));
+      svg.style.setProperty('--z', isPhone ? (v[2] / 440).toFixed(3) : '1');
+      if (t < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [active, isPhone, showAll, home, pts]);
 
   const goTo = (id) => {
     setActive(id);
@@ -120,7 +164,7 @@ export default function Explore() {
           {/* ---------- the map ---------- */}
           <div className="ct-ex__mapwrap">
             <figure className="ct-ex__map" aria-label="Map of places around Moonlit Homestay">
-              <svg viewBox={`0 0 ${VIEW.w} ${VIEW.h}`} role="img" aria-hidden="true">
+              <svg ref={svgRef} viewBox={`0 0 ${VIEW.w} ${VIEW.h}`} role="img" aria-hidden="true">
                 <defs>
                   <radialGradient id="ctExGlow" cx="50%" cy="50%" r="50%">
                     <stop offset="0" stopColor="#e0a43a" stopOpacity=".22" />
@@ -130,7 +174,7 @@ export default function Explore() {
                     <circle cx="1.5" cy="1.5" r="1" fill="#f2c25f" opacity=".08" />
                   </pattern>
                 </defs>
-                <rect width={VIEW.w} height={VIEW.h} fill="url(#ctExDots)" />
+                <rect x={-600} y={-600} width={VIEW.w + 1200} height={VIEW.h + 1200} fill="url(#ctExDots)" />
                 <circle cx={home.x} cy={home.y} r="230" fill="url(#ctExGlow)" />
                 {/* distance rings (straight-line) */}
                 {[10, 25, 50].map((km, i) => (
@@ -157,13 +201,13 @@ export default function Explore() {
                   return (
                     <g key={p.id} className={`ct-ex__pin${p.id === active ? ' is-active' : ''}${on ? '' : ' is-dim'}`}
                       transform={`translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})`} style={{ '--d': `${0.5 + i * 0.07}s` }}
-                      onClick={() => on && goTo(p.id)} onMouseEnter={() => on && setActive(p.id)}>
+                      onClick={() => { if (!on) return; setShowAll(false); goTo(p.id); }} onMouseEnter={() => on && setActive(p.id)}>
                       <g className="ct-ex__pinbody"><g className="ct-ex__pinscale">
                         <circle className="ct-ex__pinhit" r="24" />
                         <circle className="ct-ex__pinhalo" r="22" />
                         <circle className="ct-ex__pindot" r="13" />
                         <g className="ct-ex__pinicon" transform="translate(-8 -8) scale(.6667)" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">{ICONS[p.cat]}</g>
-                        <text className="ct-ex__pinlabel" y="-22">{p.name.split(/[,(&]/)[0].trim()}</text>
+                        <text className="ct-ex__pinlabel" y="-22">{p.short || p.name}</text>
                       </g></g>
                     </g>
                   );
@@ -182,6 +226,10 @@ export default function Explore() {
                   <text y="-26">N</text>
                 </g>
               </svg>
+              <span className="ct-ex__ncompass" aria-hidden="true">N</span>
+              <button type="button" className="ct-ex__allbtn" onClick={() => setShowAll((v) => !v)}>
+                {showAll ? 'Zoom to place' : 'All places'}
+              </button>
               {a && (
                 <figcaption className="ct-ex__mapcap" aria-live="polite">
                   <span className="ct-ex__mapcap-ic"><Icon cat={a.cat} /></span>
