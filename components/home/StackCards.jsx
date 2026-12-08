@@ -44,8 +44,7 @@ const SCENES = [
       { value: '4th', label: 'Generation growers' },
       { value: 'Small', label: 'Batch roasted' },
     ],
-    image: '/images/estate-coffee-cherries-hd.jpg',
-    imageMobile: '/images/estate-coffee-cherries-m.jpg',
+    image: '/images/estate-coffee-cherries.jpg',
     imageAlt: 'Ripe coffee cherries on the estate',
     primary: { label: 'Get notified', href: '/pages/coffee#NxNotify' },
     secondary: {
