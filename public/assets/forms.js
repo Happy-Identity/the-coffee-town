@@ -2,7 +2,7 @@
   Form handling for the static site (Shopify used to receive these).
   - Enquiry form: nx.js sends it to WhatsApp when a number is set in site.config.js.
     Otherwise it is sent with Formspree (if set) or opens the visitor's email app.
-  - "Notify me" and newsletter forms: Formspree (if set) or the visitor's email app.
+  - "Notify me" and newsletter forms: Formspree (if set), otherwise WhatsApp (if a number is set), otherwise the visitor's email app.
 */
 (() => {
   const cfg = window.siteConfig || {};
@@ -26,6 +26,18 @@
         data.append('_subject', kind + ' · The Coffee Town');
         fetch('https://formspree.io/f/' + cfg.formspreeId, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
           .then(() => done(form, ok), () => done(form, ok));
+        return;
+      }
+      // No Formspree: "Notify me" and newsletter sign-ups go to the homestay's WhatsApp (reliable, nothing to set up)
+      const waNum = String((window.nxWA && window.nxWA.n) || cfg.whatsapp || '').replace(/\D/g, '');
+      if (waNum && form.id !== 'NxEnquiry') {
+        const email = String(data.get('contact[email]') || '').trim();
+        const isCoffee = /coffee/.test(String(data.get('contact[tags]') || '')) || form.id === 'NxNotify';
+        const msg = (isCoffee
+          ? 'Hello, please let me know when your estate coffee powder is available.'
+          : 'Hello, I would like to receive updates from Moonlit Homestay.') + (email ? '\nMy email: ' + email : '');
+        window.open('https://wa.me/' + waNum + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+        done(form, 'Thank you! Please press send in WhatsApp to confirm.');
         return;
       }
       const lines = [];
