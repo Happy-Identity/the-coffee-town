@@ -18,7 +18,7 @@ export default function Hero() {
               <em>to your cup.</em>
             </h1>
             {" "}
-            <blockquote className="ct-coffee-quote" data-nx-reveal="" style={{ "--i": "2" }}>“Made from the best beans, by the best hands.”</blockquote>
+            <blockquote className="ct-coffee-quote" data-nx-reveal="" style={{ "--i": "2" }}>“Made from the best beans to the best hands.”</blockquote>
             {" "}
             <p className="nx-body-l" data-nx-reveal="" style={{ "--i": "3" }}>Single-origin Chikmagalur coffee, grown at 3,400 ft on our own estate and roasted in small batches. Our online coffee shop is coming soon.</p>
           </div>
