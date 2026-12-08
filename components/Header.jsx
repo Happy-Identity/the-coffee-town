@@ -83,10 +83,13 @@ export default function Header({ current = '/' }) {
             <li>
               <a href="/pages/contact" aria-current={isCurrent(current, "/pages/contact")}>Contact</a>
             </li>
+            {" "}
+            <li>
+              <a href="/pages/contact?via=whatsapp">Book now</a>
+            </li>
           </ul>
-          <a className="nx-menu__book" href="/pages/contact?via=whatsapp">Book your stay <span aria-hidden="true">→</span></a>
           {" "}
-          <div className="nx-menu__foot"><ContactLinks only={["call","whatsapp","instagram","map"]} /><p>Moonlit Homestay · Joladalu, Chikmagalur<br /><a href="tel:+918884440537">+91 88844 40537</a></p></div>
+          <div className="nx-menu__foot"><p>Joladalu · Chikmagalur · Karnataka · <a href="tel:+918884440537">+91 88844 40537</a></p><ContactLinks only={["call","whatsapp","instagram","map"]} /></div>
         </div>
       </div>
     </>
